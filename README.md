@@ -1,0 +1,264 @@
+# Exact single-machine SSP, stage 1
+
+C++17 implements deterministic PI-style insertion branch-and-bound with `baseline`,
+`tsb`, and `mlsb` job selection. Python 3.11+ standard-library scripts acquire,
+normalize, catalog, and audit the classical SSP benchmarks. No ML training or
+training-label generation is included.
+
+## Objective and algorithms
+
+Minimize tool insertions **after the initial free magazine loading**. The initial
+magazine can contain up to `c` tools for free; retained tools and tool removals
+have zero cost. Every job's required tools must fit in the magazine. Empty
+requirements and repeated jobs are preserved. Job/tool IDs are zero-based.
+
+KTNS uses future-use eviction, deterministic tool-ID ties, and supports full
+permutations or distinct-job subsequences. Initial loading selects the `c` tools
+with earliest first use. Each later missing required tool costs one insertion;
+eviction never removes a tool required by the current job.
+
+The common incumbent appends the job minimizing the partial KTNS cost, then
+accepts at most three first-improving relocations. Each DFS decision chooses one
+remaining job and explores **every** insertion position in ascending order.
+The only pruning bound is
+`max(KTNS(partial_order), max(0, distinct_required_tools - c))`; its proof is in
+`src/bounds.cpp`. This implements the specified exact insertion baseline and
+does not reproduce Locatelli–Côté–Coelho's complete C-B&B algorithm.
+
+- `baseline`: largest requirement cardinality, then smallest job ID.
+- `tsb`: the specified multiway self-similar tree recurrence, evaluated using
+  log-space dynamic programming. Artificial gains of at least one affect only
+  this branching score. This is an adaptation of tree-model principles, not
+  SCIP's binary SVTS formula.
+- `mlsb`: rank all first-level jobs by TSB; retain exactly the first `min(3,r)`;
+  choose second-level jobs by TSB; minimize the specified live depth-two count,
+  residual-gap sum, live depth-one count, first-level TSB score, and job ID tuple.
+  Complete permutations are terminal in lookahead. This is the specified
+  selective two-level policy, not SCIP's complete MIP lookahead implementation.
+
+Both experts freeze the incumbent during each decision. Ordered-state bounds
+are reused within that decision, including overlap between tentative paths;
+there is no cross-decision/search cache or subset-state memoization. Actual
+child-bound evaluations alone count as expert probes. A single remaining job
+requires no expert simulation. All modes share the same incumbent construction,
+KTNS evaluator, admissible bounds, pruning rule, and insertion children.
+
+## Build and tests
+
+Requirements: a C++17 compiler, CMake 3.16+, git, and Python 3.11+. No external
+C++ libraries or Python packages are required.
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j
+ctest --test-dir build --output-on-failure
+python3 -m unittest discover -s tests -p 'test_*.py'
+```
+
+For a multi-configuration CMake generator, build/test with `--config Release`
+and `-C Release`, and use its `build/Release/ssp_solver` executable path.
+
+The Windows verification here used GCC 14.2.0, CMake 3.29.5, and Python 3.12.14,
+with the `MinGW Makefiles` generator. In this workstation's PowerShell session:
+
+```powershell
+$env:Path = 'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin;C:\msys64\ucrt64\bin;' + $env:Path
+$sspPython = 'C:\Users\aliab\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe'
+cmake -S . -B build -G 'MinGW Makefiles' -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j
+ctest --test-dir build --output-on-failure
+& $sspPython -m unittest discover -s tests -p 'test_*.py'
+```
+
+`ssp_tests` uses throwing checks, so checks remain active in Release builds:
+
+- 300 seeded random KTNS cases, plus random subsequences, compared against an
+  independent exhaustive magazine-state DP (`m <= 6`).
+- At least 100 seeded valid instances (`n <= 7`, `m <= 6`), enumerating every
+  complete permutation with the independent DP and checking all three solvers.
+- 500 partial-order bound checks against all order-preserving completions.
+- Exactly `n!` unique leaves with pruning disabled for every `n=1..6` and policy.
+- 100 independent integer-recurrence comparisons of expert decisions, MLSB
+  tuples, local bound reuse, and unique expert-probe counts.
+- Required fixed fixtures and edge cases; malformed input; feasible incumbents
+  on time/node limits; root optimality with all DFS counters zero; disjoint
+  leaf/prune/decision accounting. RNG seed: `20261030`.
+
+Python's nine tests cover canonical round trips and invalid inputs, raw header
+and matrix orientation, deterministic splits, collisions, checkout integrity,
+locked-commit restoration, CLI JSON/error codes, and full data coverage. The
+full dataset test runs fetch/prepare/audit **twice** and verifies hashes and
+timestamps are unchanged. Dataset and CLI integration tests explicitly skip
+when their acquired data or built executable is absent; both ran here without
+skips. Acquire data before running the complete acceptance suite.
+
+## Benchmark acquisition and provenance
+
+```sh
+python3 scripts/fetch_benchmarks.py
+python3 scripts/prepare_benchmarks.py
+python3 scripts/audit_benchmarks.py
+```
+
+The scripts locate our repository from their own file paths. On the workstation
+above, replace `python3` with `& $sspPython` in PowerShell. They never edit README.
+
+Source: <https://github.com/jordanamecler/HGS-SSP.git>, `Instances/` only.
+The acquisition used for the results below is:
+
+```json
+{
+  "upstream_url": "https://github.com/jordanamecler/HGS-SSP.git",
+  "commit": "075705c5463c26a48a8f812153aad747fe15ce6b",
+  "retrieved_utc": "2026-10-30T19:48:29.807072+00:00"
+}
+```
+
+This metadata is stored in generated `data/source.lock.json`. Preserve it to
+reproduce this revision: if the raw checkout is absent and this lock exists,
+fetch restores exactly the locked commit. With neither checkout nor lock,
+the first invocation shallow-clones upstream and records the acquired revision.
+To reproduce these results in a fresh project checkout, restore the lock above
+at `data/source.lock.json` before acquisition.
+
+Every invocation checks HEAD, the exact origin URL, and tracked, staged,
+untracked, and ignored changes under `Instances/`. It rejects discrepancies
+without resetting, cleaning, overwriting user edits, or silently changing the
+pin. Changes outside `Instances/` do not invalidate the data. Network/git
+failures exit nonzero with the failed command and its error.
+
+Parsing follows `Parameters.cpp`, `Parameters::readFile()`, and `Parameters.h`
+from that revision: Yanasse's first line is `n m c`; the other three families
+put these values on three lines. In every family the next `m` raw rows are tools,
+each with `n` job entries (`lines[i][j]` in the upstream reader). Normalization
+preserves index order and writes `n` job rows with `m` tool columns.
+
+The only metadata exclusion is
+`data/raw/hgs_ssp/Instances/Crama/LINK.txt`. It is directory documentation
+containing only the original source URL
+`http://www.econ.kuleuven.ac.be/public/NDBAE03/instancesIJFMS.htm`, not a matrix.
+Upstream `getFiles()` selects instance prefixes within the chosen directory;
+its README example uses `Instances/Crama/Tabela1` and prefix `s1n001`.
+The exact exclusion is reported and its link contents verified on each run.
+No failed instance parse is skipped.
+
+| Family | Instance records |
+| --- | ---: |
+| Yanasse | 1,350 |
+| Crama | 160 |
+| Catanzaro | 160 |
+| Mecler | 60 |
+| Total | 1,730 |
+
+These are discovered counts, not hard-coded expectations. All 1,730 are in
+`data/catalog.csv`. The split counts are train **1,204**, validation **162**,
+test **364**. There are six duplicate canonical-content groups, each containing
+two source records; all records are preserved and each group stays in one split.
+
+Normalized files use `SSP1`, a line `n m c`, and exactly `n` binary rows of width
+`m`, with LF line endings and a final newline. Raw and canonical SHA-256 hashes
+are cataloged. Splits use the first 16 hex digits of the canonical hash modulo
+10: 0–6 train, 7 validation, 8–9 test. Catalog paths are repository-relative
+POSIX paths. Instance IDs use the family plus the extension-free path relative
+to the family directory, replacing separators with `__`. Path/ID collisions
+fail explicitly. Audit verifies full source coverage, every normalized file,
+source and canonical hashes, dimensions, feasibility, mappings, and splits.
+
+Generated `data/raw/`, `data/normalized/`, catalog, provenance lock, `build/`, and
+`results/` are gitignored. No upstream solver code is linked or vendored into
+our solver, and its heuristic is never used as an optimality oracle.
+
+## Run the solver
+
+Three verified catalog paths and policies:
+
+```sh
+./build/ssp_solver --instance data/normalized/Yanasse/Tabela1/L1-1.ssp --policy baseline --time-limit-s 60 --node-limit 0
+./build/ssp_solver --instance data/normalized/Crama/Tabela1/s1n001.ssp --policy tsb --time-limit-s 60 --node-limit 0
+./build/ssp_solver --instance data/normalized/Catanzaro/Tabela1/datA1.ssp --policy mlsb --time-limit-s 60 --node-limit 0
+```
+
+`--help` prints usage. Normal solver invocations write exactly one JSON object
+to stdout. Success/limit records contain, in order: `instance`, `policy`,
+`status`, `objective`, `permutation`, `search_nodes`, `search_leaves`,
+`bound_prunes`, `expert_probe_nodes`, `branch_decisions`, `elapsed_ms`.
+Errors emit `status`, `error`, and `instance`.
+
+| Status | Exit code | Meaning |
+| --- | ---: | --- |
+| OPTIMAL | 0 | Exact proof completed, including an immediate root-bound proof |
+| TIME_LIMIT | 2 | Feasible incumbent; optimality uncertified |
+| NODE_LIMIT | 3 | Feasible incumbent; optimality uncertified |
+| INVALID_INPUT | 4 | Invalid instance or command-line input |
+| ERROR | 5 | Other execution error |
+
+Default time limit is 60 seconds; default node limit is zero. Zero means
+unlimited for either limit. At DFS entry, time is checked first, then the node
+limit, before incrementing `search_nodes`. A limit of `N` permits at most `N`
+entered DFS states. Complete permutations are evaluated and counted as leaves
+before any bound pruning, never as bound prunes. Nonterminal entered states
+either prune or make a branching decision. Expert probes are separate from DFS
+nodes and do not consume the node budget. An initial root-bound proof returns
+with all DFS/probe counters zero. `elapsed_ms` includes incumbent construction
+and expert overhead, measured with a steady clock.
+
+## Smoke results
+
+For each family, sort its catalog records by
+`(n_jobs, n_tools, capacity, normalized_path)` and select the first. This selected:
+
+| Family | Representative | n | m | c |
+| --- | --- | ---: | ---: | ---: |
+| Yanasse | `data/normalized/Yanasse/Tabela1/L1-1.ssp` | 8 | 15 | 5 |
+| Crama | `data/normalized/Crama/Tabela1/s1n001.ssp` | 10 | 10 | 4 |
+| Catanzaro | `data/normalized/Catanzaro/Tabela1/datA1.ssp` | 10 | 10 | 4 |
+| Mecler | `data/normalized/Mecler/Tabela1/F1001.ssp` | 50 | 75 | 25 |
+
+Each policy ran independently with a 60-second limit and no node limit. The
+complete JSON objects, including incumbent permutations, are saved locally as
+`results/<family>_<policy>.json`.
+
+| Family | Policy | Objective | Status | DFS nodes | Expert probes | Elapsed ms |
+| --- | --- | ---: | --- | ---: | ---: | ---: |
+| Yanasse | baseline | 13 | OPTIMAL | 822 | 0 | 2.7099 |
+| Yanasse | tsb | 13 | OPTIMAL | 2,672 | 6,134 | 17.4002 |
+| Yanasse | mlsb | 13 | OPTIMAL | 2,422 | 23,578 | 42.7779 |
+| Crama | baseline | 7 | OPTIMAL | 840 | 0 | 1.7207 |
+| Crama | tsb | 7 | OPTIMAL | 6,012 | 20,084 | 33.1706 |
+| Crama | mlsb | 7 | OPTIMAL | 2,762 | 64,968 | 87.8340 |
+| Catanzaro | baseline | 10 | OPTIMAL | 17,846 | 0 | 31.5906 |
+| Catanzaro | tsb | 10 | OPTIMAL | 36,654 | 89,416 | 175.4485 |
+| Catanzaro | mlsb | 10 | OPTIMAL | 11,858 | 239,828 | 353.7403 |
+| Mecler | baseline | 299 | TIME_LIMIT | 336,356 | 0 | 60000.1541 |
+| Mecler | tsb | 299 | TIME_LIMIT | 33,563 | 618,230 | 60052.0922 |
+| Mecler | mlsb | 299 | TIME_LIMIT | 32 | 904,112 | 63231.0389 |
+
+For each of the first three families, all policies proved the same objective.
+Mecler's objective 299 is a feasible upper bound with no optimality certificate.
+Times and finite-budget node counts are machine-dependent observations from
+one smoke run per configuration, not a general performance benchmark.
+
+The solver has factorial worst-case search, deliberately simple bounds, and
+expensive expert decisions. Limits are checked at DFS entries; incumbent
+construction and an in-progress expert decision run to completion. Therefore
+wall time can exceed the nominal limit, as in the Mecler MLSB run. These tests
+do not establish an overall expert speedup or suitability as a labeling policy.
+
+Implementation and acceptance checks completed: canonical reader/fixtures,
+independently verified KTNS, exact baseline, both experts, provenance-aware
+fetch/normalization/catalog/audit, CTest, nine Python tests without skips,
+and all 12 saved smoke runs. Source acquisition has no outstanding blocker.
+
+## Larger branching campaign
+
+With the build tools and Python 3.11+ on PATH, run from the repository root:
+
+```sh
+python scripts/run_branching_campaign.py
+```
+
+This runs the fixed 80-instance / 240-run training-only campaign sequentially,
+with a 30-second solver limit and 90-second watchdog. Repeating the command
+verifies provenance and resumes only missing attempts. See
+[the measured campaign report](results/branching_campaign_v1/REPORT.md) after
+completion; selection, manifest, flat CSV, and raw wrappers are saved beside it.

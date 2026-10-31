@@ -1,0 +1,49 @@
+#include "ktns.hpp"
+#include <algorithm>
+#include <cstdint>
+#include <limits>
+#include <numeric>
+#include <stdexcept>
+
+int ktns_cost(const Instance& instance, const std::vector<int>& permutation) {
+    std::vector<std::uint8_t> seen(instance.n, 0);
+    for (int job : permutation) {
+        if (job < 0 || job >= instance.n || seen[job]) throw std::invalid_argument("invalid or repeated job ID");
+        seen[job] = 1;
+    }
+    if (permutation.empty()) return 0;
+    const int length = static_cast<int>(permutation.size());
+    const int infinity = std::numeric_limits<int>::max();
+    // next[p][t] is the first use at or after p; next[p+1] is strictly after p.
+    std::vector<std::vector<int>> next(length + 1, std::vector<int>(instance.m, infinity));
+    for (int p = length - 1; p >= 0; --p) {
+        next[p] = next[p + 1];
+        for (int t = 0; t < instance.m; ++t)
+            if (instance.requirements[permutation[p]][t]) next[p][t] = p;
+    }
+    std::vector<int> tools(instance.m);
+    std::iota(tools.begin(), tools.end(), 0);
+    std::sort(tools.begin(), tools.end(), [&](int a, int b) {
+        return next[0][a] != next[0][b] ? next[0][a] < next[0][b] : a < b;
+    });
+    std::vector<std::uint8_t> loaded(instance.m, 0);
+    for (int k = 0; k < instance.c; ++k) loaded[tools[k]] = 1;
+    int cost = 0;
+    for (int p = 0; p < length; ++p) {
+        const auto& required = instance.requirements[permutation[p]];
+        for (int t = 0; t < instance.m; ++t) {
+            if (!required[t] || loaded[t]) continue;
+            int victim = -1;
+            for (int u = 0; u < instance.m; ++u) {
+                if (!loaded[u] || required[u]) continue;
+                if (victim < 0 || next[p + 1][u] > next[p + 1][victim] ||
+                    (next[p + 1][u] == next[p + 1][victim] && u > victim)) victim = u;
+            }
+            if (victim < 0) throw std::logic_error("no legal eviction; invalid instance");
+            loaded[victim] = 0;
+            loaded[t] = 1;
+            ++cost;
+        }
+    }
+    return cost;
+}
