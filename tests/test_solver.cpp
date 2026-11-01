@@ -12,6 +12,8 @@
 
 void check(bool, const char*);
 void test_ktns();
+void test_initializer();
+void test_experiment_A();
 int magazine_oracle(const Instance&, const std::vector<int>&);
 Instance random_instance(std::mt19937&, int);
 
@@ -203,6 +205,8 @@ void test_search(const std::vector<BranchPolicy>& policies) {
 int main() {
     try {
         test_ktns();
+        test_initializer();
+        test_experiment_A();
         test_expert_scores();
         test_search({BranchPolicy::Baseline, BranchPolicy::TSB, BranchPolicy::MLSB});
         return 0;

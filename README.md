@@ -1,5 +1,24 @@
 # Exact single-machine SSP, stage 1
 
+Experiment A adds completion ablations and deterministic multistart controls.
+Its contract is `CODEX_SSP_EXPERIMENT_A_GRAPH_VS_MULTISTART_ABLATIONS.md`.
+With Python 3.11+, CMake and the C++17 compiler on PATH, run
+`python scripts/run_initializer_experiment_A.py` for audit, checks, the fixed
+48-by-11 initializer-only campaign, reporting and safe resume. New artifacts
+are in `results/initializer_experiment_A/`. Prior V1 artifacts remain untouched.
+
+The initializer-only comparison is specified in
+`Codex_Magazine_Aware_Shortest_Path_Plan.md`. Build `ssp_initializer` with the
+commands below, then run `python scripts/run_initializer_campaign.py` using
+Python 3.11+. The runner verifies the fixed 48 training inputs, runs checks,
+and sequentially measures baseline, Dijkstra, A*, and hybrid initializers.
+It never invokes the exact solver on campaign instances. Results and the
+detailed report are saved in `results/initializer_campaign_v1/`; repeating
+the command resumes matching saved attempts. The searches are bounded
+heuristics with no optimality guarantee. On equal candidate cost, the first
+discovery and its source are retained. Terminal selections are deduplicated
+without replacing overlapping prefixes, so fewer than eight may be evaluated.
+
 C++17 implements deterministic PI-style insertion branch-and-bound with `baseline`,
 `tsb`, and `mlsb` job selection. Python 3.11+ standard-library scripts acquire,
 normalize, catalog, and audit the classical SSP benchmarks. No ML training or

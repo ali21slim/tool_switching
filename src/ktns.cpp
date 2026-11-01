@@ -5,7 +5,26 @@
 #include <numeric>
 #include <stdexcept>
 
+namespace {
+thread_local KtnsCounts* active_counts=nullptr;
+thread_local KtnsPhase active_phase=KtnsPhase::Baseline;
+}
+KtnsScope::KtnsScope(KtnsCounts& counts,KtnsPhase phase): previous(active_counts), previous_phase(active_phase) {
+    active_counts=&counts; active_phase=phase;
+}
+KtnsScope::~KtnsScope() { active_counts=previous; active_phase=previous_phase; }
 int ktns_cost(const Instance& instance, const std::vector<int>& permutation) {
+    if(active_counts) {
+        ++active_counts->total;
+        switch(active_phase) {
+            case KtnsPhase::Baseline: ++active_counts->baseline; break;
+            case KtnsPhase::Prefix: ++active_counts->prefix; break;
+            case KtnsPhase::Completion: ++active_counts->completion; break;
+            case KtnsPhase::Goal: ++active_counts->goal; break;
+            case KtnsPhase::Refinement: ++active_counts->refinement; break;
+            case KtnsPhase::Verification: ++active_counts->verification; break;
+        }
+    }
     std::vector<std::uint8_t> seen(instance.n, 0);
     for (int job : permutation) {
         if (job < 0 || job >= instance.n || seen[job]) throw std::invalid_argument("invalid or repeated job ID");
