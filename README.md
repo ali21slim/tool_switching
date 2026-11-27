@@ -295,3 +295,40 @@ are immutable. `ssp_solver --initial-order-file FILE` accepts a validated
 full job permutation; omitting it preserves the original solver behavior.
 
 Gap-aware MLSB scoring uses `mlsb_linear`, `mlsb_quadratic`, and `mlsb_balanced` with the historical top-three, depth-two lookahead. `python3 scripts/run_mlsb_gap_scoring_v1.py prepare` authenticates the 21-instance historical selection and references, builds Release, runs tiny correctness tests, freezes hashes, and stops with zero benchmark runs. The user later invokes `python3 scripts/run_mlsb_gap_scoring_v1.py run` to execute or resume exactly 63 new slots using the existing ms40 orders; it never reruns historical policies or generates a report. No arguments shows safe help; `status` reads saved progress. A later explicit `report` reads saved evidence only. Preparation and future results are under `results/mlsb_gap_scoring_v1/`.
+
+## Targeted Depth-1 label generation
+
+The targeted runner uses the normalized benchmark catalog in `data/catalog.csv`
+and the frozen E11 `split_assignments.csv`. The default split location is
+`results/pi_depth1_dataset_v1/e11_audit/split_assignments.csv`. Use `--split-file`
+if the split is elsewhere. Add `--dry-run` to check the available inputs and
+eligible training parents before launching workers.
+
+```powershell
+python scripts/run_pi_depth1_targeted_11_13.py --engine legacy
+python scripts/run_pi_depth1_targeted_11_13.py --engine optimized --workers 4
+```
+
+Legacy is the default and uses two evaluation workers. Optimized defaults to
+up to four evaluation workers and writes to a separate
+`results/pi_depth1_dataset_v1/online/target_11_13_optimized_v1/` directory.
+Resume with the same engine and output directory. You can adjust `--workers`
+on resume. Optimized runs can retry snapshots interrupted by the invocation
+deadline or a stopped controller. Check `RUN_REVIEW.md` for complete labels
+per hour and completion rates by remaining-job count.
+
+Both modes use the published PI traversal and the same exact `Q1` definition,
+insertion order, tie-breaking and features. The optimized mode accelerates
+discovery with early pruning outside the snapshot window. It also reuses
+arrays for tool-switch costs and avoids a per-candidate bounds cache in
+rollouts. Under a wall-clock cap, the set of states that finish can differ.
+
+Select an ARM64 Release build on Windows with CMake and the Visual Studio 2022
+ARM64 C++ tools installed.
+
+```powershell
+python scripts/run_pi_depth1_targeted_11_13.py --engine optimized --cmake-generator "Visual Studio 17 2022" --cmake-platform ARM64
+```
+
+Use `--worker-binary PATH` to run with an existing
+`ssp_pi_depth1_targeted` executable built from this checkout.

@@ -1,10 +1,12 @@
-"""Controller tests using saved JSONL and fake native workers only."""
+"""Controller tests and optional parity checks using the built native worker."""
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 import contextlib
 import io
 import json
+import os
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -70,6 +72,78 @@ class ControllerTests(unittest.TestCase):
 
     def store(self, history=None):
         return targeted.Store(self.directory, history or {}, CONFIG)
+
+    def test_optimized_results_keep_evaluator_on_resume(self):
+        config = dict(CONFIG, evaluator="optimized")
+        store = targeted.Store(self.directory, {}, config)
+        first, second = enqueue(store, self.parent, [snapshot(), snapshot(rolled=1)])
+        for row, evaluator in ((first, "optimized"), (second, "legacy")):
+            attempt = store.begin("evaluate", self.parent["parent_id"], 45, "VECTOR_TIME_LIMIT", row=row)
+            result = dict(completion(row), evaluator=evaluator)
+            store.finish_evaluation(attempt, targeted.Outcome(1, [result]), self.budget, 1000)
+        resumed = targeted.Store(self.directory, {}, config)
+        self.assertEqual(resumed.keys, {first["state_sha256"]: 11})
+        self.assertEqual(resumed.rows[targeted.COMPLETE][0]["evaluator"], "optimized")
+        self.assertEqual(resumed.rows[targeted.CENSORED][0]["failure_reason"], "INVALID_VECTOR")
+
+    def test_optimized_resume_retries_interrupted_snapshots(self):
+        config = dict(CONFIG, evaluator="optimized")
+        store = targeted.Store(self.directory, {}, config)
+        deadline, interrupted = enqueue(store, self.parent, [snapshot(), snapshot(rolled=1)])
+        attempt = store.begin("evaluate", self.parent["parent_id"], 45, "VECTOR_TIME_LIMIT", row=deadline)
+        store.finish_evaluation(attempt, targeted.Outcome(1, reason="GLOBAL_DEADLINE"), self.budget, 2)
+        store.begin("evaluate", self.parent["parent_id"], 45, "VECTOR_TIME_LIMIT", row=interrupted)
+        resumed = targeted.Store(self.directory, {}, config)
+        targeted.recover(resumed, self.budget, 2)
+
+        def launch(mode, _, original, row, checkpoint, cap, reason):
+            self.assertEqual(mode, "evaluate")
+            result = dict(completion(row), evaluator="optimized")
+            return Mock(**{"poll.return_value": targeted.Outcome(1, [result])})
+
+        self.assertEqual(targeted.run_workers(resumed, [self.parent], self.budget, 2, CAPS, launch, workers=4),
+                         "TARGET_REACHED")
+        reopened = targeted.Store(self.directory, {}, config)
+        self.assertEqual(set(reopened.keys), {row["state_sha256"] for row in (deadline, interrupted)})
+        self.assertEqual([row["failure_reason"] for row in reopened.rows[targeted.CENSORED]],
+                         ["GLOBAL_DEADLINE", "CONTROLLER_INTERRUPTED"])
+
+    def test_optimized_waits_for_reserved_parent_budget(self):
+        store = targeted.Store(self.directory, {}, dict(CONFIG, evaluator="optimized"))
+        enqueue(store, self.parent, [snapshot(11), snapshot(11, rolled=1)])
+        store.parent_state(self.parent["parent_id"])["charged"] = targeted.campaign.PARENT_CAPS["MEDIUM"] - 55
+        caps = []
+
+        def launch(mode, _, original, row, checkpoint, cap, reason):
+            self.assertEqual(mode, "evaluate")
+            caps.append(cap)
+            result = dict(completion(row), evaluator="optimized")
+            return Mock(**{"poll.return_value": targeted.Outcome(1, [result])})
+
+        self.assertEqual(targeted.run_workers(store, [self.parent], self.budget, 2, CAPS, launch, workers=4),
+                         "TARGET_REACHED")
+        self.assertEqual(caps, [45, 45])
+
+    def test_optimized_prebuilt_worker_must_advertise_protocol(self):
+        for final in ({"status": "ERROR"}, {"status": "CAPABILITIES", "protocol": targeted.WORKER_PROTOCOL,
+                                           "evaluators": ["legacy"]}):
+            process = Mock(**{"poll.return_value": targeted.Outcome(.1, [final])})
+            with patch.object(targeted, "Process", return_value=process):
+                with self.assertRaisesRegex(RuntimeError, "does not support the optimized evaluator"):
+                    targeted.check_optimized_worker("old-worker", self.directory, self.budget, 4096)
+                process.stop.assert_called_once()
+
+    def test_optimized_launch_error_leaves_snapshot_retryable(self):
+        config = dict(CONFIG, evaluator="optimized")
+        store = targeted.Store(self.directory, {}, config)
+        row, = enqueue(store, self.parent, [snapshot()])
+        launch = Mock(side_effect=OSError("worker could not start"))
+        with self.assertRaisesRegex(OSError, "could not start"):
+            targeted.run_workers(store, [self.parent], self.budget, 2, CAPS, launch)
+        reopened = targeted.Store(self.directory, {}, config)
+        self.assertFalse(reopened.ledger["active"])
+        self.assertNotIn(row["state_sha256"], reopened.evaluated)
+        self.assertEqual(reopened.rows[targeted.CENSORED][0]["failure_reason"], "PROCESS_START_ERROR")
 
     def test_preferred_turns_and_redistribution(self):
         scheduler = targeted.Scheduler()
@@ -344,6 +418,51 @@ class ControllerTests(unittest.TestCase):
         for flag, value in (("--min-remaining", "10"), ("--max-remaining", "14")):
             with self.subTest(flag=flag), contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
                 targeted.main([flag, value, "--dry-run"])
+
+
+class NativeParityTests(unittest.TestCase):
+    def test_discovery_checkpoint_and_exact_label_parity(self):
+        filename = "ssp_pi_depth1_targeted.exe" if os.name == "nt" else "ssp_pi_depth1_targeted"
+        binary = Path(os.environ.get("SSP_TARGETED_TEST_WORKER", targeted.ROOT / "build" / filename)).resolve()
+        if not binary.is_file():
+            self.skipTest("Build the targeted worker or set SSP_TARGETED_TEST_WORKER")
+        with tempfile.TemporaryDirectory() as temp:
+            instance = Path(temp) / "parity.ssp"
+            instance.write_text(
+                "SSP1\n13 4 2\n1 0 0 0\n1 0 1 0\n0 0 0 1\n0 1 0 1\n0 1 0 1\n0 0 1 0\n"
+                "0 0 1 0\n0 1 0 0\n0 1 0 0\n0 0 1 0\n0 0 0 1\n0 0 1 0\n1 1 0 0\n",
+                encoding="ascii",
+            )
+
+            def run(mode, evaluator, **params):
+                request = dict(mode=mode, evaluator=evaluator, instance=str(instance), seconds=20,
+                               memory_bytes=1024**3, memo_limit=10000, min_remaining=11, max_remaining=13,
+                               **params)
+                result = subprocess.run([str(binary)], input=json.dumps(request), text=True,
+                                        capture_output=True, timeout=25, check=True)
+                return [json.loads(line) for line in result.stdout.splitlines()]
+
+            checkpoint = None
+            snapshots = []
+            for expected_nodes in (64, 128):
+                params = dict(checkpoint=checkpoint, batch_size=20, node_limit=64)
+                legacy, = run("discover", "legacy", **params)
+                optimized, = run("discover", "optimized", **params)
+                self.assertEqual(optimized, legacy)
+                self.assertEqual(legacy["reason"], "NODE_LIMIT")
+                checkpoint = legacy["checkpoint"]
+                self.assertEqual(checkpoint["state_visit_id"], expected_nodes)
+                snapshots.extend(legacy["snapshots"])
+
+            self.assertTrue(snapshots)
+            legacy = run("evaluate", "legacy", snapshot=snapshots[0])
+            optimized = run("evaluate", "optimized", snapshot=snapshots[0])
+            self.assertEqual(optimized[-1]["status"], "COMPLETE")
+            self.assertEqual(optimized[-1].pop("evaluator"), "optimized")
+            for events in (legacy, optimized):
+                for event in events:
+                    event.pop("probe_seconds")
+            self.assertEqual(optimized, legacy)
 
 
 if __name__ == "__main__":

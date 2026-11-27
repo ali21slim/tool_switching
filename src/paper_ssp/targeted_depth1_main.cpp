@@ -1,6 +1,8 @@
 #include "online_depth1.hpp"
+#include "targeted_rollout.hpp"
 #include <cmath>
 #include <iostream>
+#include <optional>
 #ifndef _WIN32
 #include <sys/resource.h>
 #endif
@@ -24,7 +26,7 @@ P checked_jobs(const J& value, int n, bool complete = false) {
     P order = ints(value);
     S distinct(order.begin(), order.end());
     if (distinct.size() != order.size() || (complete && order.size() != static_cast<std::size_t>(n))
-        || (!distinct.empty() && *distinct.rbegin() >= n)) {
+        || (!distinct.empty() && (*distinct.begin() < 0 || *distinct.rbegin() >= n))) {
         throw std::invalid_argument("invalid original job IDs");
     }
     return order;
@@ -47,7 +49,7 @@ J snapshot(const Engine& engine, const P& prefix, const P& rest, const P& bounds
     });
 }
 
-J discover(Engine& engine, const J& request, int minimum, int maximum) {
+J discover(Engine& engine, const J& request, int minimum, int maximum, bool optimized) {
     // A LIFO frontier with reverse pushes visits exactly ascending insertion
     // positions. Checkpoint only between nodes, including incumbent improvements.
     std::vector<P> frontier{engine.model.seed()};
@@ -63,17 +65,36 @@ J discover(Engine& engine, const J& request, int minimum, int maximum) {
     }
     J states = J::array();
     const auto available = request.at("batch_size").u();
+    const auto node_limit = request.o.count("node_limit") ? request.at("node_limit").u()
+                                                         : std::numeric_limits<U64>::max();
+    const auto start_nodes = engine.nodes;
     std::string reason = "BATCH_LIMIT";
+    std::optional<targeted_depth1::Rollout> rollout;
     while (!frontier.empty() && states.a.size() < available) {
         try {
+            if (engine.nodes - start_nodes >= node_limit) {
+                reason = "NODE_LIMIT";
+                break;
+            }
             Existing::safety(engine);
+            if (optimized && !rollout) rollout.emplace(engine);
             const P& prefix = frontier.back();
             const int remaining = engine.model.in.n - static_cast<int>(prefix.size());
+            const bool in_window = remaining >= minimum && remaining <= maximum;
             P bounds;
-            if (remaining) bounds = engine.bounds(prefix);
+            bool pruned = false;
+            if (remaining) {
+                // Candidate-window snapshots retain every diagnostic bound.
+                if (!rollout || in_window) {
+                    bounds = engine.bounds(prefix);
+                    pruned = bounds.back() >= engine.U;
+                } else {
+                    pruned = rollout->pruned(prefix);
+                }
+            }
             engine.nodes = add(engine.nodes, 1);
             if (!remaining) {
-                const int objective = engine.model.iga(prefix);
+                const int objective = rollout ? rollout->objective(prefix) : engine.model.iga(prefix);
                 if (objective < engine.U) {
                     engine.U = objective;
                     engine.best = prefix;
@@ -81,13 +102,12 @@ J discover(Engine& engine, const J& request, int minimum, int maximum) {
                 frontier.pop_back();
                 continue;
             }
-            if (bounds.back() >= engine.U) {
+            if (pruned) {
                 frontier.pop_back();
                 continue;
             }
-            const auto rest = engine.model.rest(prefix);
-            if (remaining >= minimum && remaining <= maximum) {
-                states.a.push_back(snapshot(engine, prefix, rest, bounds));
+            if (in_window) {
+                states.a.push_back(snapshot(engine, prefix, engine.model.rest(prefix), bounds));
             }
             const int job = engine.model.job(prefix);
             P current = std::move(frontier.back());
@@ -110,7 +130,7 @@ J discover(Engine& engine, const J& request, int minimum, int maximum) {
     });
 }
 
-J evaluate(Engine& engine, const J& request, int minimum, int maximum) {
+J evaluate(Engine& engine, const J& request, int minimum, int maximum, bool optimized) {
     const auto& state = request.at("snapshot");
     restore_incumbent(engine, state);
     const auto prefix = checked_jobs(state.at("prefix"), engine.model.in.n);
@@ -123,28 +143,41 @@ J evaluate(Engine& engine, const J& request, int minimum, int maximum) {
     const auto begun = depth1::Clock::now();
     std::vector<std::pair<int, U64>> exact;
     std::string reason;
+    std::optional<targeted_depth1::Rollout> rollout;
+    if (optimized) rollout.emplace(engine);
     for (const int job : remaining) {
         U64 counted = 0;
+        U64 cost = 0;
         try {
             Existing::safety(engine);
-            Engine probe(engine.model.in);
-            probe.start = engine.start;
-            probe.seconds = engine.seconds;
-            probe.maxmemo = engine.maxmemo;
-            probe.U = engine.U;
-            probe.best = engine.best;
-            probe.nodes = 1; // The forced choice's root, as in online Depth-1.
-            try {
-                for (int position = 0; position <= static_cast<int>(prefix.size()); ++position) {
-                    Existing::continuation(probe, Engine::insert(prefix, job, position));
+            if (rollout) {
+                try {
+                    cost = rollout->count(prefix, job);
+                } catch (...) {
+                    counted = engine.nodes;
+                    throw;
                 }
-                probe.check();
-            } catch (...) {
-                counted = probe.nodes;
-                throw;
+            } else {
+                Engine probe(engine.model.in);
+                probe.start = engine.start;
+                probe.seconds = engine.seconds;
+                probe.maxmemo = engine.maxmemo;
+                probe.U = engine.U;
+                probe.best = engine.best;
+                probe.nodes = 1; // The forced choice's root, as in online Depth-1.
+                try {
+                    for (int position = 0; position <= static_cast<int>(prefix.size()); ++position) {
+                        Existing::continuation(probe, Engine::insert(prefix, job, position));
+                    }
+                    probe.check();
+                } catch (...) {
+                    counted = probe.nodes;
+                    throw;
+                }
+                cost = probe.nodes;
             }
-            exact.emplace_back(job, probe.nodes);
-            emit(J::object({{"status", "CANDIDATE_COMPLETE"}, {"job", job}, {"Q1", probe.nodes},
+            exact.emplace_back(job, cost);
+            emit(J::object({{"status", "CANDIDATE_COMPLETE"}, {"job", job}, {"Q1", cost},
                             {"probe_seconds", depth1::real(depth1::seconds(begun))}}));
         } catch (const Limit& error) {
             reason = error.what();
@@ -170,6 +203,7 @@ J evaluate(Engine& engine, const J& request, int minimum, int maximum) {
     for (const auto& name : mlp::names) result["feature_names"].a.emplace_back(name);
     engine.check(); // A complete record must fit inside the whole-vector clock.
     result["status"] = "COMPLETE";
+    if (optimized) result["evaluator"] = "optimized";
     result["probe_seconds"] = depth1::real(depth1::seconds(begun));
     return result;
 }
@@ -190,6 +224,15 @@ int main() {
         const rlimit limit{memory, memory};
         if (setrlimit(RLIMIT_AS, &limit)) throw std::runtime_error("cannot enforce worker memory limit");
 #endif
+        const auto mode = request.at("mode").s();
+        if (mode == "capabilities") {
+            J evaluators = J::array();
+            evaluators.a.emplace_back("legacy");
+            evaluators.a.emplace_back("optimized");
+            emit(J::object({{"status", "CAPABILITIES"}, {"protocol", "targeted_depth1_v2"},
+                            {"evaluators", evaluators}}));
+            return 0;
+        }
         const int low = request.at("min_remaining").i();
         const int high = request.at("max_remaining").i();
         if (low < 11 || low > high || high > 13) throw std::invalid_argument("invalid remaining-job window");
@@ -199,9 +242,12 @@ int main() {
         engine.seconds = std::stod(request.at("seconds").text);
         engine.maxmemo = request.at("memo_limit").u();
         if (!std::isfinite(engine.seconds) || engine.seconds <= 0) throw Limit("TIME_LIMIT");
-        const auto mode = request.at("mode").s();
-        if (mode == "discover") emit(discover(engine, request, low, high));
-        else if (mode == "evaluate") emit(evaluate(engine, request, low, high));
+        const auto evaluator = request.o.count("evaluator") ? request.at("evaluator").s() : "legacy";
+        if (evaluator != "legacy" && evaluator != "optimized") {
+            throw std::invalid_argument("unknown targeted evaluator");
+        }
+        if (mode == "discover") emit(discover(engine, request, low, high, evaluator == "optimized"));
+        else if (mode == "evaluate") emit(evaluate(engine, request, low, high, evaluator == "optimized"));
         else throw std::invalid_argument("unknown targeted worker mode");
         return 0;
     } catch (const Limit& error) {

@@ -21,6 +21,8 @@ inline U64 add(U64 a,U64 b){if(a>std::numeric_limits<U64>::max()-b)throw std::ov
 struct Limit:std::runtime_error{using std::runtime_error::runtime_error;};
 struct Model {
  Instance in;std::vector<S> tools;S all;
+ std::vector<int> pair_unions;
+ std::vector<std::tuple<int,int,int>> sorted_edges;
  explicit Model(Instance input):in(std::move(input)){for(auto&r:in.requirements){S s;for(int t=0;t<in.m;++t)if(r[t])s.insert(t);tools.push_back(s);all=join(all,s);}}
  P rest(const P&p)const{P r;for(int j=0;j<in.n;++j)if(std::find(p.begin(),p.end(),j)==p.end())r.push_back(j);return r;}
  S used(const P&p)const{S r;for(int j:p)r=join(r,tools[j]);return r;}
@@ -36,8 +38,32 @@ struct Model {
   for(int k=0;k<int(p.size());++k){for(int t:tools[p[k]])if(!loaded.count(t)){int victim=-1;for(int u:loaded)if(!tools[p[k]].count(u) && (victim<0 || std::make_pair(next(u,k+1),u)>std::make_pair(next(victim,k+1),victim)))victim=u;if(victim<0)throw std::logic_error("KTNS no victim");loaded.erase(victim);loaded.insert(t);++cost;}mags.push_back(loaded);}return {cost,mags};
  }
  P seed()const{if(in.n<2)return {0};int best=-1;P p;for(int a=0;a<in.n;++a)for(int b=a+1;b<in.n;++b){int v=sz(minus(tools[a],tools[b]))+sz(minus(tools[b],tools[a]));if(v>best){best=v;p={a,b};}}return p;}
- int job(const P&p)const{int best=-1,value=-1;for(int j:rest(p)){int score=std::numeric_limits<int>::max();for(int i:p)score=std::min(score,sz(join(tools[i],tools[j])));if(score>value){best=j;value=score;}}return best;}
+ int union_size(int i,int j)const{
+  return pair_unions.empty()?sz(join(tools[i],tools[j])):pair_unions[std::size_t(i)*in.n+j];
+ }
+ template<class Check>
+ void prepare_pair_costs(Check check){
+  if(!pair_unions.empty())return;
+  check();
+  std::vector<int> unions(std::size_t(in.n)*in.n);
+  std::vector<std::tuple<int,int,int>> edges;
+  edges.reserve(std::size_t(in.n)*(in.n-1)/2);
+  for(int i=0;i<in.n;++i){
+   check();
+   for(int j=0;j<=i;++j){
+    const int count=sz(join(tools[i],tools[j]));
+    unions[std::size_t(i)*in.n+j]=unions[std::size_t(j)*in.n+i]=count;
+    if(j<i)edges.emplace_back(std::max(0,count-in.c),j,i);
+   }
+  }
+  std::sort(edges.begin(),edges.end());
+  check();
+  pair_unions.swap(unions);
+  sorted_edges.swap(edges);
+ }
+ int job(const P&p)const{int best=-1,value=-1;for(int j:rest(p)){int score=std::numeric_limits<int>::max();for(int i:p)score=std::min(score,union_size(i,j));if(score>value){best=j;value=score;}}return best;}
 };
+
 struct Engine {
  Model model;std::map<P,std::vector<int>> bounds_cache;std::map<P,U64> memo;std::map<P,std::vector<std::pair<int,U64>>> labels;
  U64 bound_evals=0,mst_evals=0,cache_hits=0,nodes=0,prunes=0,dom5=0,dom6=0,heuristic_fathoms=0;
@@ -53,10 +79,36 @@ struct Engine {
  double elapsed()const{return std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count();}
  void check(){if(elapsed()>=seconds)throw Limit("TIME_LIMIT");if(memo.size()>=maxmemo)throw Limit("MEMORY_LIMIT");}
  std::pair<int,std::vector<std::tuple<int,int,int>>> mst(const P&p,const P&omega){
+  if(!model.pair_unions.empty()){
+   ++mst_evals;
+   const std::size_t count=p.size()+omega.size();
+   if(count<2)return {0,{}};
+   // Prefix positions are nonnegative. -1 marks an eligible remaining job.
+   P positions(model.in.n,-2);
+   for(std::size_t i=0;i<p.size();++i)positions[p[i]]=static_cast<int>(i);
+   for(int job:omega)positions[job]=-1;
+   P parent(model.in.n);
+   std::iota(parent.begin(),parent.end(),0);
+   auto root=[&](int x){while(parent[x]!=x)x=parent[x];return x;};
+   std::vector<std::tuple<int,int,int>> chosen;
+   chosen.reserve(count-1);
+   int weight=0;
+   for(auto [w,u,v]:model.sorted_edges){
+    if(positions[u]==-2||positions[v]==-2)continue;
+    if(positions[u]>=0&&positions[v]>=0&&std::abs(positions[u]-positions[v])!=1)continue;
+    const int a=root(u),b=root(v);
+    if(a==b)continue;
+    parent[a]=b;
+    weight+=w;
+    chosen.emplace_back(w,u,v);
+    if(chosen.size()==count-1)return {weight,std::move(chosen)};
+   }
+   throw std::logic_error("disconnected MST");
+  }
   ++mst_evals;P vertices=p;vertices.insert(vertices.end(),omega.begin(),omega.end());if(vertices.size()<2)return {0,{}};std::map<int,int> pos;for(int k=0;k<int(p.size());++k)pos[p[k]]=k;
-  std::vector<std::tuple<int,int,int>> edges,chosen;for(int u:vertices)for(int v:vertices)if(u<v){if(pos.count(u)&&pos.count(v)&&std::abs(pos[u]-pos[v])!=1)continue;edges.emplace_back(std::max(0,sz(join(model.tools[u],model.tools[v]))-model.in.c),u,v);}std::sort(edges.begin(),edges.end());P parent(model.in.n);std::iota(parent.begin(),parent.end(),0);auto root=[&](int x){while(parent[x]!=x)x=parent[x];return x;};int weight=0;for(auto [w,u,v]:edges){int a=root(u),b=root(v);if(a!=b){parent[a]=b;weight+=w;chosen.emplace_back(w,u,v);}}if(chosen.size()+1!=vertices.size())throw std::logic_error("disconnected MST");return {weight,chosen};
+  std::vector<std::tuple<int,int,int>> edges,chosen;for(int u:vertices)for(int v:vertices)if(u<v){if(pos.count(u)&&pos.count(v)&&std::abs(pos[u]-pos[v])!=1)continue;edges.emplace_back(std::max(0,model.union_size(u,v)-model.in.c),u,v);}std::sort(edges.begin(),edges.end());P parent(model.in.n);std::iota(parent.begin(),parent.end(),0);auto root=[&](int x){while(parent[x]!=x)x=parent[x];return x;};int weight=0;for(auto [w,u,v]:edges){int a=root(u),b=root(v);if(a!=b){parent[a]=b;weight+=w;chosen.emplace_back(w,u,v);}}if(chosen.size()+1!=vertices.size())throw std::logic_error("disconnected MST");return {weight,chosen};
  }
- int l3(const P&p){P omega=model.rest(p);int best=0;for(;;){auto [w,tree]=mst(p,omega);best=std::max(best,w);if(omega.empty())break;if(tree.empty()){omega.erase(omega.begin());continue;}int star=std::numeric_limits<int>::max();for(auto [v,a,b]:tree)if(std::find(omega.begin(),omega.end(),a)!=omega.end()||std::find(omega.begin(),omega.end(),b)!=omega.end())star=std::min(star,v);int chosen=omega.front(),delta=-1;for(int j:omega){int d=0;for(auto [v,a,b]:tree)if(v==star&&(a==j||b==j))++d;if(d>delta){delta=d;chosen=j;}}omega.erase(std::find(omega.begin(),omega.end(),chosen));}return best;}
+ int l3(const P&p,int cutoff=std::numeric_limits<int>::max()){P omega=model.rest(p);int best=0;for(;;){auto [w,tree]=mst(p,omega);best=std::max(best,w);if(best>=cutoff||omega.empty())break;if(tree.empty()){omega.erase(omega.begin());continue;}int star=std::numeric_limits<int>::max();for(auto [v,a,b]:tree)if(std::find(omega.begin(),omega.end(),a)!=omega.end()||std::find(omega.begin(),omega.end(),b)!=omega.end())star=std::min(star,v);int chosen=omega.front(),delta=-1;for(int j:omega){int d=0;for(auto [v,a,b]:tree)if(v==star&&(a==j||b==j))++d;if(d>delta){delta=d;chosen=j;}}omega.erase(std::find(omega.begin(),omega.end(),chosen));}return best;}
  std::vector<int> bounds(const P&p){
   bound_calls=add(bound_calls,1);check();auto it=bounds_cache.find(p);if(it!=bounds_cache.end()){++cache_hits;bound_cache_hits=add(bound_cache_hits,1);return it->second;}++bound_evals;int z=model.iga(p),c=model.in.c;S used=model.used(p);int one=z+std::min(sz(minus(model.all,used)),std::max(0,sz(model.all)-c)),two=z;P rem=model.rest(p);std::vector<P> subsets(1);for(int j:rem)subsets.push_back({j});for(std::size_t a=0;a<rem.size();++a)for(std::size_t b=a+1;b<rem.size();++b)subsets.push_back({rem[a],rem[b]});
   for(int pivot=0;pivot<int(p.size());++pivot){S left,right;for(int k=0;k<=pivot;++k)left=join(left,model.tools[p[k]]);for(int k=pivot;k<int(p.size());++k)right=join(right,model.tools[p[k]]);int gamma=std::max(0,sz(minus(meet(left,right),model.tools[p[pivot]]))-(z-sz(used)+c));for(const auto& omega:subsets){int minimum=std::numeric_limits<int>::max();for(unsigned mask=0;mask<(1u<<omega.size());++mask){S a,b;for(unsigned k=0;k<omega.size();++k){if(mask&(1u<<k))a=join(a,model.tools[omega[k]]);else b=join(b,model.tools[omega[k]]);}minimum=std::min(minimum,sz(minus(meet(a,right),left))+sz(minus(meet(b,left),right))+sz(minus(meet(a,b),used)));}two=std::max(two,z+std::max(0,sz(model.tools[p[pivot]])+minimum+gamma-c));}}

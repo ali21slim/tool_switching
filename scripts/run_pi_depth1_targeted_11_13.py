@@ -25,6 +25,7 @@ a1, a2 = online.a1, online.a2
 ROOT = online.ROOT
 DEFAULT_SPLIT = online.OUT.parent / "e11_audit/split_assignments.csv"
 DEFAULT_OUTPUT = online.OUT / "target_11_13_v1"
+OPTIMIZED_OUTPUT = online.OUT / "target_11_13_optimized_v1"
 ARCHIVES = (online.OUT, online.OUT / "instance_cap_calibration", campaign.OUT)
 REMAINING = (11, 12, 13)
 TURNS = (11,) * 6 + (12,) * 2 + (13,)
@@ -34,6 +35,8 @@ SNAPSHOTS = "snapshots.jsonl"
 STREAMS = (COMPLETE, CENSORED, SNAPSHOTS)
 POLICY = "published_PI"
 WORKERS = 2
+WORKER_PROTOCOL = "targeted_depth1_v2"
+RETRYABLE_INTERRUPTS = {"GLOBAL_DEADLINE", "CONTROLLER_INTERRUPTED", "PROCESS_START_ERROR"}
 DISCOVERY_BATCH = len(TURNS)
 DISCOVERY_SLICE = 5.0
 KEEP_QUEUED = 2 * len(TURNS)
@@ -259,6 +262,7 @@ class Store:
     def __init__(self, out, history, config):
         self.out = out
         self.config = config
+        self.optimized = config.get("evaluator") == "optimized"
         self.lock = threading.Lock()
         self.path = out / "label_commit.json"
         self.keys = dict(history)
@@ -267,7 +271,7 @@ class Store:
         if self.path.exists():
             self.ledger = a1.read(self.path)
             if self.ledger["config"] != config:
-                raise ValueError("Targeted output was created from a different split or remaining-job window")
+                raise ValueError("Targeted output was created from a different evaluator, split or remaining-job window")
         else:
             if any((out / name).exists() for name in STREAMS):
                 raise ValueError("Targeted streams exist without a commit ledger")
@@ -286,12 +290,15 @@ class Store:
                         raise ValueError("Committed snapshot differs from its original instance or canonical key")
                     self.snapshots[key] = row
                     continue
-                if key in self.evaluated or key not in self.snapshots:
+                retryable = name == CENSORED and self.retryable(row.get("failure_reason"))
+                if key not in self.snapshots or (key in self.evaluated and not retryable):
                     raise ValueError("Invalid or duplicate committed evaluation")
-                self.evaluated.add(key)
+                if not retryable:
+                    self.evaluated.add(key)
                 self.rows[name].append(row)
                 r = row["remaining_n"]
                 if (name == COMPLETE and (not acceptable_completion(row, self.snapshots[key])
+                                          or row.get("evaluator", "legacy") != config.get("evaluator", "legacy")
                                           or any(row.get(k) != value for k, value in self.snapshots[key].items())
                                           or r not in REMAINING or not config["min_remaining"] <= r <= config["max_remaining"])):
                     raise ValueError("Invalid committed targeted complete label")
@@ -317,6 +324,9 @@ class Store:
                 self.ledger[name] = stream.tell()
         durable_save(self.path, self.ledger)
 
+    def retryable(self, reason):
+        return self.optimized and reason in RETRYABLE_INTERRUPTS
+
     def begin(self, mode, parent, cap, cap_reason, *, row=None, cursor=None):
         if row is not None:
             key = row["state_sha256"]
@@ -341,9 +351,10 @@ class Store:
             "charged": 0., "discovery_seconds": 0., "discovery_done": False, "checkpoint": None,
         })
 
-    def parent_left(self, parent):
-        active = sum(a["cap"] for a in self.ledger["active"].values() if a["parent"] == parent)
-        used = self.parent_state(parent)["charged"] + active
+    def parent_left(self, parent, *, reserve_active=True):
+        used = self.parent_state(parent)["charged"]
+        if reserve_active:
+            used += sum(a["cap"] for a in self.ledger["active"].values() if a["parent"] == parent)
         return max(0., campaign.PARENT_CAPS["MEDIUM"] - used)
 
     def settle_parent(self, number, wall):
@@ -368,7 +379,7 @@ class Store:
                     self.snapshots[key] = row
                     saved.append(row)
         elif outcome.reason not in ("GLOBAL_DEADLINE", "DISCOVERY_SLICE", "CONTROLLER_INTERRUPTED",
-                                     "TARGET_REACHED"):
+                                     "TARGET_REACHED", "PROCESS_START_ERROR"):
             recorded["discovery_done"] = True
         recorded["last_discovery_reason"] = outcome.reason or outcome.final.get("reason")
         self.save(SNAPSHOTS, saved)
@@ -393,7 +404,8 @@ class Store:
                     reason = "DUPLICATE"
                 elif len(self.keys) >= target:
                     reason = "TARGET_REACHED"
-                elif not acceptable_completion(final, snapshot):
+                elif (not acceptable_completion(final, snapshot)
+                      or final.get("evaluator", "legacy") != self.config.get("evaluator", "legacy")):
                     reason = final.get("failure_reason", "INVALID_VECTOR")
                     if reason == "TIME_LIMIT":
                         reason = attempt["cap_reason"]
@@ -406,6 +418,8 @@ class Store:
                        attempt_wall_seconds=outcome.wall, probe_seconds=probe_seconds,
                        probe_seconds_lower_bound=probe_lower_bound,
                        effective_vector_cap_seconds=attempt["cap"], timing_is_estimate=outcome.estimated)
+            if "evaluator" in self.config:
+                row["evaluator"] = self.config["evaluator"]
             if reason:
                 row.update(status="CENSORED", failure_reason=reason,
                            **partial_information(outcome.events, final, snapshot))
@@ -417,7 +431,8 @@ class Store:
                 row["status"] = "COMPLETE"
                 name = COMPLETE
                 self.keys[key] = row["remaining_n"]
-            self.evaluated.add(key)
+            if not self.retryable(reason):
+                self.evaluated.add(key)
             self.rows[name].append(row)
             self.save(name, [row])
 
@@ -523,16 +538,21 @@ def memory_limit():
     return limit
 
 
-def build_worker(out, budget, memory):
+def build_worker(out, budget, memory, *, generator=None, platform=None):
     """Build only the new target, counting build time in invocation wall time."""
-    a1.tools_env()
+    if generator is None:
+        a1.tools_env()
     cmake = shutil.which("cmake")
     if cmake is None:
         raise RuntimeError("CMake is required to build the targeted PI worker")
-    build = out / "build"
+    # CMake binds a build tree to its generator and platform.
+    build = out / (f"build-{a1.digest([generator, platform])[:12]}" if generator else "build")
     configure = [cmake, "-S", str(ROOT), "-B", str(build), "-DCMAKE_BUILD_TYPE=Release"]
-    if os.name == "nt":
-        configure += ["-G", "MinGW Makefiles"]
+    generator = generator or ("MinGW Makefiles" if os.name == "nt" else None)
+    if generator:
+        configure += ["-G", generator]
+    if platform:
+        configure += ["-A", platform]
     for name, command in (
         ("configure", configure),
         ("compile", [cmake, "--build", str(build), "--config", "Release", "--target", "ssp_pi_depth1_targeted"]),
@@ -558,9 +578,26 @@ def build_worker(out, budget, memory):
     return path
 
 
+def check_optimized_worker(binary, out, budget, memory):
+    process = Process([str(binary)], out / "worker_check", {"mode": "capabilities"},
+                      5., "WORKER_CHECK_TIMEOUT", budget, memory)
+    try:
+        while (outcome := process.poll()) is None:
+            time.sleep(.01)
+        if outcome.reason == "GLOBAL_DEADLINE":
+            raise BudgetExpired
+        evaluators = outcome.final.get("evaluators")
+        if (outcome.reason or outcome.final.get("status") != "CAPABILITIES"
+                or outcome.final.get("protocol") != WORKER_PROTOCOL
+                or not isinstance(evaluators, list) or "optimized" not in evaluators):
+            raise RuntimeError(f"Worker does not support the optimized evaluator. Rebuild {binary} from this checkout.")
+    finally:
+        process.stop()
+
+
 def recover(store, budget, target):
     # A previous invocation cannot safely infer the exact completion instant of
-    # its uncommitted process. Preserve flushed partial progress as censorship.
+    # its uncommitted process. Keep the attempt as censored evidence.
     for number, attempt in list(store.ledger["active"].items()):
         events = read_events(store.out / "raw" / number / "stdout.jsonl")
         outcome = Outcome(attempt["cap"], events, "CONTROLLER_INTERRUPTED", estimated=True)
@@ -570,7 +607,7 @@ def recover(store, budget, target):
             store.finish_discovery(number, None, outcome)
 
 
-def run_workers(store, parents, budget, target, caps, launch):
+def run_workers(store, parents, budget, target, caps, launch, *, workers=WORKERS):
     parent_by_id = {parent["parent_id"]: parent for parent in parents}
     scheduler = Scheduler(store.ledger["cursor"])
     for key, row in store.snapshots.items():
@@ -580,14 +617,25 @@ def run_workers(store, parents, budget, target, caps, launch):
     evaluation_count = 0
     discovery_running = False
 
+    def has_parent_capacity(parent, requested):
+        available = store.parent_left(parent)
+        if available <= 0:
+            return False
+        if not store.optimized:
+            return True
+        # A concurrent worker's reserved cap may be returned when it finishes.
+        # Avoid spending a snapshot on an artificially short cap in that case.
+        return available >= min(requested, store.parent_left(parent, reserve_active=False),
+                                budget.work_deadline - budget.clock())
+
     def parent_available(row):
-        return store.parent_left(row["parent_id"]) > 0
+        return has_parent_capacity(row["parent_id"], caps[row["remaining_n"]])
 
     def next_parent():
         for index in range(len(parents)):
             slot = (store.ledger["parent_cursor"] + index) % len(parents)
             parent = parents[slot]["parent_id"]
-            if not store.parent_state(parent)["discovery_done"] and store.parent_left(parent) > 0:
+            if not store.parent_state(parent)["discovery_done"] and has_parent_capacity(parent, DISCOVERY_SLICE):
                 store.ledger["parent_cursor"] = (slot + 1) % len(parents)
                 return parent
         return None
@@ -596,11 +644,13 @@ def run_workers(store, parents, budget, target, caps, launch):
         budget.check()
         number = store.begin(mode, parent, cap, cap_reason, row=snapshot,
                              cursor=scheduler.cursor if snapshot is not None else None)
+        begun = budget.clock()
         try:
             process = launch(mode, number, parent_by_id[parent], snapshot,
                              store.parent_state(parent)["checkpoint"], cap, cap_reason)
-        except BudgetExpired:
-            outcome = Outcome(0., reason="GLOBAL_DEADLINE")
+        except (BudgetExpired, OSError) as error:
+            outcome = Outcome(budget.clock() - begun, reason="GLOBAL_DEADLINE" if isinstance(error, BudgetExpired)
+                              else "PROCESS_START_ERROR")
             if mode == "discover":
                 store.finish_discovery(number, parent_by_id[parent], outcome)
             else:
@@ -629,7 +679,7 @@ def run_workers(store, parents, budget, target, caps, launch):
                 return "TIME_LIMIT"
 
             outstanding = target - len(store.keys)
-            while evaluation_count < min(WORKERS, outstanding):
+            while evaluation_count < min(workers, outstanding):
                 row = scheduler.pop(parent_available)
                 if row is None:
                     break
@@ -638,7 +688,7 @@ def run_workers(store, parents, budget, target, caps, launch):
                 dispatch("evaluate", parent, cap, reason, row)
                 evaluation_count += 1
 
-            desired = min(KEEP_QUEUED, max(0, outstanding - evaluation_count))
+            desired = min(max(KEEP_QUEUED, 2 * workers), max(0, outstanding - evaluation_count))
             if not discovery_running and scheduler.size(parent_available) < desired:
                 parent = next_parent()
                 if parent is not None:
@@ -714,7 +764,7 @@ def statistics(store, start_parents, invocation, elapsed):
     return result, discovery, all_new
 
 
-def write_review(store, budget, initial, target, reason, start_parents, start_serial, caps):
+def write_review(store, budget, initial, target, reason, start_parents, start_serial, caps, workers=WORKERS):
     elapsed = max(0., budget.clock() - budget.start)
     invocation = store.ledger["invocation"]
     by_r, discovery, new = statistics(store, start_parents, invocation, elapsed)
@@ -724,7 +774,9 @@ def write_review(store, budget, initial, target, reason, start_parents, start_se
         key for key, state in store.ledger["parents"].items()
         if state.get("last_attempt_serial", 0) > start_serial
     }
-    status = dict(trajectory_policy=POLICY, stop_reason=reason, invocation=invocation,
+    evaluator = store.config.get("evaluator", "legacy")
+    status = dict(trajectory_policy=POLICY, evaluator=evaluator, evaluation_workers=workers,
+                  stop_reason=reason, invocation=invocation,
                   initial_distinct_by_r=initial_counts, final_distinct_by_r=final_counts,
                   initial_distinct=len(initial), final_distinct=len(store.keys),
                   new_unique_complete=new, target_total=target, target_met=len(store.keys) >= target,
@@ -740,6 +792,7 @@ def write_review(store, budget, initial, target, reason, start_parents, start_se
     lines = [
         "# Targeted online Depth-1 run review", "",
         f"The trajectory policy was `{POLICY}`. Stop reason was **{reason}**.",
+        f"The `{evaluator}` evaluator used up to {workers} evaluation workers.",
         f"The cumulative union contains **{len(store.keys):,}** distinct complete labels. "
         f"This invocation added **{new:,}**. The {target:,}-label target "
         f"{'was achieved' if status['target_met'] else 'was not achieved'}.", "",
@@ -817,7 +870,14 @@ def main(argv=None):
     parser.add_argument("--target-total", type=int, default=1000)
     parser.add_argument("--max-wall-seconds", type=float, default=10800)
     parser.add_argument("--split-file", type=Path, default=DEFAULT_SPLIT)
-    parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--engine", choices=("legacy", "optimized"), default="legacy",
+                        help="choose the exact evaluator (default: legacy)")
+    parser.add_argument("--workers", type=int,
+                        help="parallel label evaluations (default: 2 legacy, up to 4 optimized)")
+    parser.add_argument("--cmake-generator", help="override the default CMake generator")
+    parser.add_argument("--cmake-platform", help="CMake platform for generators supporting -A, e.g. ARM64")
+    parser.add_argument("--worker-binary", type=Path, help="use a prebuilt ssp_pi_depth1_targeted executable")
     for r, cap in ((11, 45), (12, 120), (13, 180)):
         parser.add_argument(f"--vector-cap-{r}", type=float, default=cap)
     parser.add_argument("--dry-run", action="store_true")
@@ -831,20 +891,38 @@ def main(argv=None):
     caps = {r: getattr(args, f"vector_cap_{r}") for r in REMAINING}
     if any(not math.isfinite(cap) or cap <= 0 for cap in caps.values()):
         parser.error("per-vector caps must be positive and finite")
+    optimized = args.engine == "optimized"
+    workers = args.workers
+    if workers is None:
+        workers = min(4, max(1, (os.cpu_count() or 1) - 1)) if optimized else WORKERS
+    if workers < 1:
+        parser.error("--workers must be positive")
+    if args.cmake_platform and not args.cmake_generator:
+        parser.error("--cmake-platform requires --cmake-generator")
+    if args.worker_binary and args.cmake_generator:
+        parser.error("--worker-binary cannot be combined with CMake options")
+    binary_override = args.worker_binary.resolve() if args.worker_binary else None
+    if binary_override and not binary_override.is_file():
+        parser.error(f"worker executable does not exist: {binary_override}")
 
     budget = Budget(ENTRY if argv is None else time.monotonic(), args.max_wall_seconds)
     split_file = args.split_file.resolve()
-    out = validate_output(args.output_dir, split_file)
+    if not split_file.is_file():
+        parser.error(f"E11 split file is missing: {split_file}. Restore it or use --split-file.")
+    out = validate_output(args.output_dir or (OPTIMIZED_OUTPUT if optimized else DEFAULT_OUTPUT), split_file)
     config = dict(schema_version=1, trajectory_policy=POLICY, min_remaining=args.min_remaining,
                   max_remaining=args.max_remaining, split_sha256=a1.sha(split_file))
+    if optimized:
+        config["evaluator"] = args.engine
     if args.dry_run:
         keys = target_keys()
         if (out / "label_commit.json").exists():
             if a1.read(out / "label_commit.json")["config"] != config:
-                raise ValueError("Targeted output has a different split or remaining-job window")
+                raise ValueError("Targeted output has a different evaluator, split or remaining-job window")
             keys.update(target_keys((out,)))
         parents = eligible_parents(split_file, args.min_remaining)
-        print(json.dumps(dict(trajectory_policy=POLICY, distinct_by_r=counts_by_r(keys), distinct_total=len(keys),
+        print(json.dumps(dict(trajectory_policy=POLICY, evaluator=args.engine, evaluation_workers=workers,
+                              distinct_by_r=counts_by_r(keys), distinct_total=len(keys),
                               new_labels_needed=max(0, args.target_total - len(keys)),
                               eligible_training_parent_count=len(parents),
                               eligible_training_parents=[p["parent_id"] for p in parents]), indent=2))
@@ -855,6 +933,7 @@ def main(argv=None):
             historic = target_keys(check=budget.check)
         except BudgetExpired:
             message = {"stop_reason": "TIME_LIMIT", "trajectory_policy": POLICY, "initial_distinct": None,
+                       "evaluator": args.engine, "evaluation_workers": workers,
                        "elapsed_wall_seconds": budget.clock() - budget.start}
             a1.atomic(out / "RUN_REVIEW.md", b"# Targeted online Depth-1 run review\n\n"
                       b"TIME_LIMIT during startup. The historical recount is unavailable. No worker was started.\n")
@@ -879,17 +958,22 @@ def main(argv=None):
                         raise ValueError("Committed snapshot is outside the verified training parent pool")
                 if parents:
                     memory = memory_limit()
-                    binary = build_worker(out, budget, memory)
+                    binary = binary_override or build_worker(out, budget, memory, generator=args.cmake_generator,
+                                                             platform=args.cmake_platform)
+                    if optimized and binary_override:
+                        check_optimized_worker(binary, out, budget, memory)
 
                     def launch(mode, number, parent, snapshot, checkpoint, cap, cap_reason):
                         request = dict(mode=mode, instance=str(ROOT / parent["path"]), checkpoint=checkpoint,
                                        snapshot=snapshot, min_remaining=args.min_remaining,
                                        max_remaining=args.max_remaining, batch_size=DISCOVERY_BATCH,
                                        memo_limit=campaign.MEMO_LIMIT)
+                        if optimized:
+                            request["evaluator"] = args.engine
                         return Process([str(binary)], out / "raw" / number, request, cap, cap_reason, budget,
-                                       memory // (WORKERS + 1))
+                                       memory // (workers + 1))
 
-                    reason = run_workers(store, parents, budget, args.target_total, caps, launch)
+                    reason = run_workers(store, parents, budget, args.target_total, caps, launch, workers=workers)
         except BudgetExpired:
             if reason != "TARGET_REACHED":
                 reason = "TIME_LIMIT"
@@ -900,7 +984,8 @@ def main(argv=None):
             reason = "CONTROLLER_ERROR"
             raise
         finally:
-            status = write_review(store, budget, initial, args.target_total, reason, start_parents, start_serial, caps)
+            status = write_review(store, budget, initial, args.target_total, reason, start_parents, start_serial,
+                                  caps, workers)
             print(f"{reason}: {status['final_distinct']} complete labels in the union.")
 
 
