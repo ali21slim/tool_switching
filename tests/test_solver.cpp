@@ -14,6 +14,10 @@ void check(bool, const char*);
 void test_ktns();
 void test_initializer();
 void test_experiment_A();
+void test_research_v2();
+void test_mlsb_gap();
+void test_mlsb_width5();
+void test_mlsb_diagnostic();
 int magazine_oracle(const Instance&, const std::vector<int>&);
 Instance random_instance(std::mt19937&, int);
 
@@ -207,6 +211,10 @@ int main() {
         test_ktns();
         test_initializer();
         test_experiment_A();
+        test_research_v2();
+        test_mlsb_gap();
+        test_mlsb_width5();
+        test_mlsb_diagnostic();
         test_expert_scores();
         test_search({BranchPolicy::Baseline, BranchPolicy::TSB, BranchPolicy::MLSB});
         return 0;

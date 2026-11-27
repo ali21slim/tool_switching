@@ -34,6 +34,15 @@ struct InitializerResult {
     std::uint64_t prefix_candidates_examined=0, prefix_duplicates_skipped=0, unique_prefixes_emitted=0;
     bool prefix_generator_exhausted=false, safety_cap_hit=false;
     double candidate_generation_elapsed_ms=0, time_budget_overrun_ms=0;
+    int depth_limit=0, width_limit=0;
+    std::uint64_t pops=0, cutoff_pops=0, cutoff_greedy_completions=0, completed_prefix_count=0;
+    std::uint64_t reject_depth=0, reject_pop_quota=0, discard_width=0, discard_global_frontier=0, dominated=0, discard_pop_quota=0;
+    std::uint64_t prefix_cache_hits=0, interrupted_rollouts=0, aborted_prefixes=0;
+    bool budget_exceeded_while_inflight=false;
+    std::vector<std::uint64_t> per_depth_pops, per_depth_waiting_max;
+    std::vector<std::vector<int>> completion_prefixes, completion_orders;
+    std::vector<std::string> completion_sources;
+    std::vector<int> method_best_prefix;
 };
 InitializerResult run_initializer(const Instance&, const InitializerOptions&);
 
@@ -43,6 +52,7 @@ struct State {
     std::string visited, magazine;
     std::vector<int> order, demand;
     int g = 0, h = 0;
+    std::uint64_t serial=0;
 };
 bool ranked_before(const State&, const State&, bool use_h);
 void rank_frontier(std::vector<State>&, bool use_h, int cap, InitializerResult&);

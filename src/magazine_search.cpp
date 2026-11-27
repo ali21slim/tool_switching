@@ -2,6 +2,7 @@
 #include "initial_solution.hpp"
 #include "ktns.hpp"
 #include "multistart.hpp"
+#include "research_initializer.hpp"
 #include <cmath>
 #include <iomanip>
 #include <sstream>
@@ -166,9 +167,10 @@ bool consider_candidate(InitializerResult& r,const std::vector<int>& p,int cost,
 InitializerResult run_initializer(const Instance& in,const InitializerOptions& options) {
     const auto start=Clock::now(); in.validate();
     std::string core=options.method;
+    bool research=research_method(core);
     bool ms=core.rfind("ms_",0)==0;
     bool count_match=core=="ms_count_dijkstra" || core=="ms_count_astar";
-    bool time_match=core=="ms_time_dijkstra" || core=="ms_time_astar";
+    bool time_match=core=="ms_time_dijkstra" || core=="ms_time_astar" || core=="ms_corrected_time_dijkstra" || core=="ms_corrected_time_astar";
     bool anytime=true, terminal=true;
     for(const auto& suffix:{std::string("_full"),std::string("_no_anytime"),std::string("_goal_only")}) {
         if(core=="dijkstra"+suffix || core=="astar"+suffix) {
@@ -176,7 +178,7 @@ InitializerResult run_initializer(const Instance& in,const InitializerOptions& o
             core=core.substr(0,core.find('_')); break;
         }
     }
-    if(core!="baseline" && core!="dijkstra" && core!="astar" && core!="hybrid" && !count_match && !time_match)
+    if(core!="baseline" && core!="dijkstra" && core!="astar" && core!="hybrid" && !count_match && !time_match && !research)
         throw std::invalid_argument("unknown initializer method");
     if((count_match && (options.target_completions<0 || options.target_search_ms!=-1)) ||
        (time_match && (options.target_completions!=-1 || !std::isfinite(options.target_search_ms) || options.target_search_ms<=0)) ||
@@ -184,6 +186,8 @@ InitializerResult run_initializer(const Instance& in,const InitializerOptions& o
         throw std::invalid_argument("missing, wrong or inapplicable multistart target");
     if(options.max_expansions<1 || options.frontier_cap<1 || options.eviction_limit<1 || options.eviction_limit>3 ||
        options.hybrid_warmup_expansions<1 || options.greedy_completion_stride<1) throw std::invalid_argument("invalid initializer limits");
+    if(research && (options.max_expansions!=3000 || options.frontier_cap!=256 || options.eviction_limit!=3 || options.greedy_completion_stride!=100))
+        throw std::invalid_argument("research configurations have fixed budgets");
     InitializerResult r;
     KtnsScope baseline_count(r.ktns,KtnsPhase::Baseline);
     auto baseline_start=Clock::now();
@@ -206,6 +210,7 @@ InitializerResult run_initializer(const Instance& in,const InitializerOptions& o
         r.search_elapsed_ms=elapsed(search_start); r.total_elapsed_ms=elapsed(start);
         if(time_match) r.time_budget_overrun_ms=std::max(0.0,r.search_elapsed_ms-options.target_search_ms);
     };
+    if(research) {research_generate(in,options,r,search_start);finish();return r;}
     if(ms) {
         PrefixGenerator generator;
         while(!multistart_stop(r.multistart_completions,options.target_completions,options.target_search_ms,elapsed(search_start),r.safety_cap_hit)) {
@@ -228,7 +233,7 @@ InitializerResult run_initializer(const Instance& in,const InitializerOptions& o
     auto goal=[&](const magazine_detail::State& s) {
         ++r.goal_states_found; KtnsScope count(r.ktns,KtnsPhase::Goal); int cost=ktns_cost(in,s.order);
         if(cost>s.g) throw std::logic_error("KTNS exceeds goal route cost");
-        magazine_detail::consider_candidate(r,s.order,cost,"goal");
+        if(magazine_detail::consider_candidate(r,s.order,cost,"goal"))r.method_best_prefix=s.order;
     };
     auto complete=[&](const magazine_detail::State& s,bool anytime) {
         auto completion_start=Clock::now();
@@ -236,17 +241,22 @@ InitializerResult run_initializer(const Instance& in,const InitializerOptions& o
         auto p=greedy_complete(in,s.order); int cost=ktns_cost(in,p);
         r.completion_elapsed_ms+=elapsed(completion_start);
         bool improved=magazine_detail::consider_candidate(r,p,cost,anytime?"anytime":"terminal");
+        if(improved)r.method_best_prefix=s.order;
+        r.completion_prefixes.push_back(s.order);r.completion_orders.push_back(p);r.completion_sources.push_back(anytime?"anytime":"terminal");++r.completed_prefix_count;
         if(anytime) {
             ++r.anytime_greedy_completions; r.anytime_greedy_improvements+=improved;
             if(r.anytime_greedy_best_U<0 || cost<r.anytime_greedy_best_U) r.anytime_greedy_best_U=cost;
         } else ++r.terminal_greedy_completions;
     };
     std::vector<magazine_detail::State> frontier;
+    r.per_depth_pops.assign(in.n+1,0);r.per_depth_waiting_max.assign(in.n+1,0);
+    auto waiting_stats=[&](){std::vector<std::uint64_t> counts(in.n+1,0);for(const auto& s:frontier)++counts[s.order.size()];for(int d=0;d<=in.n;++d)r.per_depth_waiting_max[d]=std::max(r.per_depth_waiting_max[d],counts[d]);};
     for(auto& seed:magazine_detail::initial_states(in)) {
         if(in.n==1) goal(seed); else frontier.push_back(std::move(seed));
     }
     bool use_h=core=="astar";
     magazine_detail::rank_frontier(frontier,use_h,options.frontier_cap,r);
+    waiting_stats();
     std::vector<bool> milestones(in.n/5+1,false);
     while(!frontier.empty() && r.expansions<static_cast<std::uint64_t>(options.max_expansions)) {
         auto s=std::move(frontier.front()); frontier.erase(frontier.begin());
@@ -260,6 +270,7 @@ InitializerResult run_initializer(const Instance& in,const InitializerOptions& o
         int expansion=static_cast<int>(r.expansions)+1;
         if(anytime && magazine_detail::completion_due(expansion,static_cast<int>(s.order.size()),options.greedy_completion_stride,milestones)) complete(s,true);
         ++r.popped_states; ++r.expansions;
+        ++r.per_depth_pops[s.order.size()];
         r.maximum_popped_depth=std::max(r.maximum_popped_depth,static_cast<int>(s.order.size()));
         for(int j=0;j<in.n;++j) if(!s.visited[j]) {
             auto children=magazine_detail::successors(in,required,s,j,options.eviction_limit);
@@ -270,6 +281,7 @@ InitializerResult run_initializer(const Instance& in,const InitializerOptions& o
             }
         }
         magazine_detail::rank_frontier(frontier,use_h,options.frontier_cap,r);
+        waiting_stats();
         if(core=="hybrid" && r.expansions==static_cast<std::uint64_t>(options.hybrid_warmup_expansions)) {
             use_h=true; r.hybrid_switched_at_expansion=static_cast<int>(r.expansions);
             magazine_detail::rank_frontier(frontier,use_h,options.frontier_cap,r);
@@ -282,5 +294,6 @@ InitializerResult run_initializer(const Instance& in,const InitializerOptions& o
     }
     std::ostringstream digest; digest << std::hex << std::setw(16) << std::setfill('0') << r.pop_hash;
     r.pop_digest=digest.str();
+    r.pops=r.popped_states;
     finish(); return r;
 }

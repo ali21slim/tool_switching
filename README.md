@@ -281,3 +281,17 @@ with a 30-second solver limit and 90-second watchdog. Repeating the command
 verifies provenance and resumes only missing attempts. See
 [the measured campaign report](results/branching_campaign_v1/REPORT.md) after
 completion; selection, manifest, flat CSV, and raw wrappers are saved beside it.
+
+## Initializer research V2
+
+With the documented Python 3.11+, CMake and compiler setup, run
+`python scripts/run_initializer_research_v2.py all` (no arguments also means
+`all`). This executes the frozen 2688-slot training screen, train-only winner
+freeze, 144-slot validation confirmation and 252 warm-started baseline/MLSB
+B&B slots. New artifacts are under `results/initializer_research_v2/`.
+Subcommands: `screen`, `confirm`, `bb`, `report`, `status`. Repeating the
+command verifies fingerprints and resumes missing slots; existing attempts
+are immutable. `ssp_solver --initial-order-file FILE` accepts a validated
+full job permutation; omitting it preserves the original solver behavior.
+
+Gap-aware MLSB scoring uses `mlsb_linear`, `mlsb_quadratic`, and `mlsb_balanced` with the historical top-three, depth-two lookahead. `python3 scripts/run_mlsb_gap_scoring_v1.py prepare` authenticates the 21-instance historical selection and references, builds Release, runs tiny correctness tests, freezes hashes, and stops with zero benchmark runs. The user later invokes `python3 scripts/run_mlsb_gap_scoring_v1.py run` to execute or resume exactly 63 new slots using the existing ms40 orders; it never reruns historical policies or generates a report. No arguments shows safe help; `status` reads saved progress. A later explicit `report` reads saved evidence only. Preparation and future results are under `results/mlsb_gap_scoring_v1/`.

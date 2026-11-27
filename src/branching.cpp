@@ -1,11 +1,42 @@
 #include "branching.hpp"
 #include "bounds.hpp"
+#include "mlsb_diagnostic.hpp"
+#include "mlsb_capture.hpp"
+#include <memory>
 #include <algorithm>
 #include <cmath>
 #include <limits>
 #include <numeric>
 #include <stdexcept>
 #include <tuple>
+
+namespace mlsb_scoring {
+std::uint64_t checked_add(std::uint64_t a,std::uint64_t b) {
+    if(a>std::numeric_limits<std::uint64_t>::max()-b)throw std::overflow_error("MLSB score uint64 addition overflow");
+    return a+b;
+}
+std::uint64_t checked_multiply(std::uint64_t a,std::uint64_t b) {
+    if(b && a>std::numeric_limits<std::uint64_t>::max()/b)throw std::overflow_error("MLSB score uint64 multiplication overflow");
+    return a*b;
+}
+void add_gap(Statistics& s,std::uint64_t gap) {
+    if(!gap)throw std::logic_error("MLSB surviving grandchild gap must be positive");
+    s.n2=checked_add(s.n2,1);s.l1=checked_add(s.l1,gap);
+    s.l2=checked_add(s.l2,checked_multiply(gap,gap));
+}
+std::uint64_t balanced(const Statistics& s,std::uint64_t gap) {
+    if(!gap)throw std::logic_error("MLSB parent gap must be positive");
+    return checked_add(checked_multiply(s.n2,checked_multiply(gap,gap)),s.l2);
+}
+bool before(const Statistics& a,const Statistics& b,BranchPolicy policy,std::uint64_t gap) {
+    if(!gap)throw std::logic_error("MLSB parent gap must be positive");
+    if(policy==BranchPolicy::MLSBLinear)return std::tie(a.l1,a.n2,a.n1,a.tsb,a.job)<std::tie(b.l1,b.n2,b.n1,b.tsb,b.job);
+    if(policy==BranchPolicy::MLSBQuadratic || policy==BranchPolicy::MLSBW5Quadratic)return std::tie(a.l2,a.l1,a.n2,a.n1,a.tsb,a.job)<std::tie(b.l2,b.l1,b.n2,b.n1,b.tsb,b.job);
+    if(policy==BranchPolicy::MLSBBalanced)return std::make_tuple(balanced(a,gap),a.n2,a.l1,a.n1,a.tsb,a.job)<std::make_tuple(balanced(b,gap),b.n2,b.l1,b.n1,b.tsb,b.job);
+    if(policy==BranchPolicy::MLSB || policy==BranchPolicy::MLSBW5Count)return std::tie(a.n2,a.l1,a.n1,a.tsb,a.job)<std::tie(b.n2,b.l1,b.n1,b.tsb,b.job);
+    throw std::invalid_argument("not an MLSB score policy");
+}
+}
 
 std::vector<InsertionChild> insertion_children(const Instance& instance,
                                              const std::vector<int>& partial_order, int job,
@@ -71,14 +102,45 @@ std::vector<Candidate> rank_candidates(const Instance& instance, const std::vect
     });
     return candidates;
 }
+mlsb_scoring::Statistics score_candidate(const Instance& instance,const Candidate& candidate,
+        const std::vector<int>& remaining_jobs,int incumbent_cost,std::uint64_t& expert_probe_nodes,
+        std::map<std::vector<int>,int>& local_bounds) {
+    mlsb_scoring::Statistics score;
+    score.job=candidate.job;score.tsb=candidate.score;
+    std::vector<int> remaining;
+    for(int job:remaining_jobs)if(job!=candidate.job)remaining.push_back(job);
+    for(const auto& child:candidate.children) {
+        if(child.bound>=incumbent_cost || child.order.size()==static_cast<std::size_t>(instance.n))continue;
+        score.n1=mlsb_scoring::checked_add(score.n1,1);
+        std::vector<InsertionChild> second_children;
+        if(remaining.size()==1)second_children=insertion_children(instance,child.order,remaining.front(),&expert_probe_nodes,&local_bounds);
+        else second_children=std::move(rank_candidates(instance,child.order,remaining,child.bound,incumbent_cost,expert_probe_nodes,local_bounds).front().children);
+        for(const auto& grandchild:second_children)
+            if(grandchild.bound<incumbent_cost && grandchild.order.size()<static_cast<std::size_t>(instance.n))
+                mlsb_scoring::add_gap(score,static_cast<std::uint64_t>(incumbent_cost-grandchild.bound));
+    }
+    return score;
 }
+}
+
+std::vector<int> mlsb_scoring::ranked_job_ids(const Instance& instance,const std::vector<int>& order,const std::vector<int>& remaining,int upper) {
+    std::uint64_t probes=0;std::map<std::vector<int>,int> cache;
+    int parent=lower_bound(instance,order);cache.emplace(order,parent);
+    auto ranked=rank_candidates(instance,order,remaining,parent,upper,probes,cache);
+    std::vector<int> ids;for(const auto& candidate:ranked)ids.push_back(candidate.job);return ids;
+}
+long double mlsb_scoring::probe_tree_score(const std::vector<InsertionChild>& children,int parent,int upper){return tree_score(children,parent,upper);}
 
 int choose_next_job(const Instance& instance, const std::vector<int>& partial_order,
                     const std::vector<int>& remaining_jobs, int incumbent_cost,
-                    BranchPolicy policy, std::uint64_t& expert_probe_nodes) {
+                    BranchPolicy policy, std::uint64_t& expert_probe_nodes, MlsbScoringDiagnostic* diagnostic, MlsbStateCapture* capture) {
+    if(capture && (policy!=BranchPolicy::MLSB || diagnostic))throw std::invalid_argument("capture requires original MLSB without another diagnostic mode");
+    if(diagnostic && policy!=BranchPolicy::MLSB)throw std::invalid_argument("MLSB diagnostic requires policy mlsb");
     if (remaining_jobs.empty()) throw std::invalid_argument("no remaining job");
     if (remaining_jobs.size() == 1) return remaining_jobs.front();
-    if (policy == BranchPolicy::TSB || policy == BranchPolicy::MLSB) {
+    const bool gap_policy=policy==BranchPolicy::MLSBLinear || policy==BranchPolicy::MLSBQuadratic || policy==BranchPolicy::MLSBBalanced;
+    const bool width5=policy==BranchPolicy::MLSBW5Count || policy==BranchPolicy::MLSBW5Quadratic;
+    if (policy == BranchPolicy::TSB || policy == BranchPolicy::MLSB || gap_policy || width5) {
         // Exact ordered-state bounds are reused only within this decision.
         // This is not subset-state memoization or a search/dominance cache.
         std::map<std::vector<int>, int> local_bounds;
@@ -87,38 +149,31 @@ int choose_next_job(const Instance& instance, const std::vector<int>& partial_or
         auto candidates = rank_candidates(instance, partial_order, remaining_jobs,
                                           parent_bound, incumbent_cost, expert_probe_nodes, local_bounds);
         if (policy == BranchPolicy::TSB) return candidates.front().job;
-        using Score = std::tuple<std::uint64_t, std::uint64_t, std::uint64_t, long double, int>;
-        Score best;
         bool have_best = false;
         int best_job = -1;
-        for (std::size_t k = 0; k < std::min<std::size_t>(3, candidates.size()); ++k) {
-            const auto& candidate = candidates[k];
-            std::uint64_t live_two = 0, residual_gap = 0, live_one = 0;
-            std::vector<int> remaining;
-            for (int job : remaining_jobs) if (job != candidate.job) remaining.push_back(job);
-            for (const auto& child : candidate.children) {
-                if (child.bound >= incumbent_cost || child.order.size() == static_cast<std::size_t>(instance.n)) continue;
-                ++live_one;
-                std::vector<InsertionChild> second_children;
-                if (remaining.size() == 1) {
-                    second_children = insertion_children(instance, child.order, remaining.front(),
-                                                         &expert_probe_nodes, &local_bounds);
-                } else {
-                    auto ranked = rank_candidates(instance, child.order, remaining, child.bound,
-                                                  incumbent_cost, expert_probe_nodes, local_bounds);
-                    // Reuse the chosen job's already evaluated children.
-                    second_children = std::move(ranked.front().children);
-                }
-                for (const auto& grandchild : second_children) {
-                    if (grandchild.bound < incumbent_cost && grandchild.order.size() < static_cast<std::size_t>(instance.n)) {
-                        ++live_two;
-                        residual_gap += static_cast<std::uint64_t>(incumbent_cost - grandchild.bound);
-                    }
-                }
-            }
-            Score score{live_two, residual_gap, live_one, candidate.score, candidate.job};
-            if (!have_best || score < best) { best = score; best_job = candidate.job; have_best = true; }
+        mlsb_scoring::Statistics best_gap;
+        std::uint64_t parent_gap=0;
+        std::unique_ptr<std::vector<mlsb_scoring::Statistics>> records;
+        const bool capturing=capture && remaining_jobs.size()>=5;
+        if(diagnostic || capturing){records=std::make_unique<std::vector<mlsb_scoring::Statistics>>();records->reserve(3);}
+        if(gap_policy || width5 || diagnostic || capturing) {
+            if(incumbent_cost<=parent_bound)throw std::logic_error("MLSB scoring at a pruned parent");
+            parent_gap=static_cast<std::uint64_t>(incumbent_cost-parent_bound);
+            if(policy==BranchPolicy::MLSBBalanced)(void)mlsb_scoring::checked_multiply(parent_gap,parent_gap);
         }
+        for (std::size_t k = 0; k < std::min<std::size_t>(width5?5:3, candidates.size()); ++k) {
+            const auto& candidate = candidates[k];
+            auto gaps=score_candidate(instance,candidate,remaining_jobs,incumbent_cost,expert_probe_nodes,local_bounds);
+            if(diagnostic || capturing)records->push_back(gaps);
+            if(gap_policy || width5) {
+                if(policy==BranchPolicy::MLSBBalanced)(void)mlsb_scoring::balanced(gaps,parent_gap);
+                if(!have_best || mlsb_scoring::before(gaps,best_gap,policy,parent_gap)){best_gap=gaps;best_job=candidate.job;have_best=true;}
+            } else {
+                if(!have_best || mlsb_scoring::before(gaps,best_gap,BranchPolicy::MLSB,1)){best_gap=gaps;best_job=candidate.job;have_best=true;}
+            }
+        }
+        if(diagnostic)diagnostic->record(partial_order,remaining_jobs,incumbent_cost,parent_bound,*records,best_job);
+        if(capturing){std::vector<std::pair<int,long double>> top5;for(std::size_t k=0;k<5;++k)top5.emplace_back(candidates[k].job,candidates[k].score);capture->decision(partial_order,remaining_jobs,incumbent_cost,parent_bound,*records,top5,best_job,expert_probe_nodes);}
         return best_job;
     }
     if (policy != BranchPolicy::Baseline) throw std::invalid_argument("invalid branching policy");

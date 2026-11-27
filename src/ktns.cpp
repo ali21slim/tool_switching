@@ -8,12 +8,25 @@
 namespace {
 thread_local KtnsCounts* active_counts=nullptr;
 thread_local KtnsPhase active_phase=KtnsPhase::Baseline;
+thread_local KtnsDeadline* active_deadline=nullptr;
+int checked_result(int value) {
+    if(active_deadline && active_deadline->elapsed()>=active_deadline->limit) {
+        *active_deadline->inflight=true;if(active_deadline->enforce)throw DeadlineExpired();
+    }
+    return value;
+}
+}
+KtnsDeadline::KtnsDeadline(std::function<double()> clock,double budget,bool& flag,bool enforce_checks):previous(active_deadline),elapsed(std::move(clock)),limit(budget),inflight(&flag),enforce(enforce_checks) { active_deadline=this; }
+KtnsDeadline::~KtnsDeadline() { active_deadline=previous; }
+void ktns_deadline_checkpoint() {
+    if(active_deadline && active_deadline->enforce && active_deadline->elapsed()>=active_deadline->limit) throw DeadlineExpired();
 }
 KtnsScope::KtnsScope(KtnsCounts& counts,KtnsPhase phase): previous(active_counts), previous_phase(active_phase) {
     active_counts=&counts; active_phase=phase;
 }
 KtnsScope::~KtnsScope() { active_counts=previous; active_phase=previous_phase; }
 int ktns_cost(const Instance& instance, const std::vector<int>& permutation) {
+    ktns_deadline_checkpoint();
     if(active_counts) {
         ++active_counts->total;
         switch(active_phase) {
@@ -23,6 +36,7 @@ int ktns_cost(const Instance& instance, const std::vector<int>& permutation) {
             case KtnsPhase::Goal: ++active_counts->goal; break;
             case KtnsPhase::Refinement: ++active_counts->refinement; break;
             case KtnsPhase::Verification: ++active_counts->verification; break;
+            case KtnsPhase::PrefixScoring: ++active_counts->prefix_scoring; break;
         }
     }
     std::vector<std::uint8_t> seen(instance.n, 0);
@@ -30,7 +44,7 @@ int ktns_cost(const Instance& instance, const std::vector<int>& permutation) {
         if (job < 0 || job >= instance.n || seen[job]) throw std::invalid_argument("invalid or repeated job ID");
         seen[job] = 1;
     }
-    if (permutation.empty()) return 0;
+    if (permutation.empty()) return checked_result(0);
     const int length = static_cast<int>(permutation.size());
     const int infinity = std::numeric_limits<int>::max();
     // next[p][t] is the first use at or after p; next[p+1] is strictly after p.
@@ -64,5 +78,5 @@ int ktns_cost(const Instance& instance, const std::vector<int>& permutation) {
             ++cost;
         }
     }
-    return cost;
+    return checked_result(cost);
 }

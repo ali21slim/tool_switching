@@ -8,6 +8,7 @@ bool PrefixGenerator::next(const Instance& in,std::vector<int>& prefix) {
     while(std::gcd(step,in.n)!=1) ++step;
     constexpr int depths[]={1,2,3,5,8,13};
     for(int misses=0;misses<20000;++misses) {
+        ktns_deadline_checkpoint();
         const auto index=q++; ++examined;
         prefix={static_cast<int>((in.n/2 + step*(index%in.n))%in.n)};
         auto round=index/in.n;

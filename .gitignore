@@ -7,3 +7,4 @@
 /results/
 __pycache__/
 *.pyc
+/.campaign_deps/
