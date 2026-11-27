@@ -36,6 +36,7 @@ sys.dont_write_bytecode = True
 import numpy as np
 from pi_mlp_training import FEATURE_NAMES
 from run_pi_depth1_online_data_v1 import a1, state_key
+from run_pi_depth1_targeted_11_13 import archive_paths, committed
 
 
 def save(path, value):
@@ -63,17 +64,19 @@ def assignment_index(path):
 
 
 def archive_rows(directory):
-    path = directory / "completed_labels.jsonl"
-    checkpoint = directory / "label_commit.json"
-    limit = a1.read(checkpoint)[path.name] if checkpoint.exists() else path.stat().st_size
-    if path.stat().st_size < limit:
-        raise ValueError(f"Truncated committed archive {path}")
-    with path.open("rb") as stream:
-        while stream.tell() < limit:
-            line = stream.readline()
-            if stream.tell() > limit or not line.endswith(b"\n"):
-                raise ValueError(f"Committed boundary cuts a JSONL row in {path}")
-            yield json.loads(line)
+    return committed(directory, "completed_labels.jsonl", legacy=True)
+
+
+def archive_sha(path):
+    parts = archive_paths(path)
+    if not parts:
+        raise FileNotFoundError(path)
+    digest = hashlib.sha256()
+    for part in parts:
+        with part.open("rb") as stream:
+            for block in iter(lambda: stream.read(1024 * 1024), b""):
+                digest.update(block)
+    return digest.hexdigest()
 
 
 @dataclass
@@ -98,7 +101,7 @@ def load_data():
     normalized_folds = {}
     for directory in ARCHIVES:
         path = directory / "completed_labels.jsonl"
-        hashes[a1.rel(path)] = a1.sha(path)
+        hashes[a1.rel(path)] = archive_sha(path)
         checkpoint = directory / "label_commit.json"
         if checkpoint.is_file():
             hashes[a1.rel(checkpoint)] = a1.sha(checkpoint)
@@ -1042,10 +1045,7 @@ The published Extra Trees model files use Git LFS. Run `git lfs pull` to retriev
 $studentPython = '{env['executable']}'
 & $studentPython -m pip install {packages}
 & $studentPython -m pip install torch=={versions['torch']}{torch_index}
-{build_setup}& $studentPython -m zipfile -e results/e11_depth1_training_inputs.zip .
-& $studentPython -B scripts/fetch_benchmarks.py
-& $studentPython -B scripts/prepare_benchmarks.py
-& $studentPython -B -u scripts/run_pi_depth1_students_v1.py train 2>&1 | Tee-Object -FilePath results/pi_depth1_students_v1/train_console.log
+{build_setup}& $studentPython -B -u scripts/run_pi_depth1_students_v1.py train 2>&1 | Tee-Object -FilePath results/pi_depth1_students_v1/train_console.log
 & $studentPython -B -u scripts/run_pi_depth1_students_v1.py benchmark 2>&1 | Tee-Object -FilePath results/pi_depth1_students_v1/benchmark_console.log
 & $studentPython -B scripts/run_pi_depth1_students_v1.py report
 & $studentPython -B -m unittest discover -s tests -p test_pi_depth1_students_v1.py -v

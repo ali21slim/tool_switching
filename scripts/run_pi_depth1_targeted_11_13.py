@@ -58,28 +58,58 @@ def durable_save(path, value):
             os.close(directory)
 
 
-def committed(directory, name, *, legacy=False):
-    """Read through the durable byte offset. The two legacy archives use EOF."""
+def archive_paths(path):
+    """Resolve the original file or its ordered, byte-for-byte repository parts."""
+    if path.is_file():
+        return (path,)
+    parts = tuple(sorted(path.parent.glob(f"{path.stem}.part-*{path.suffix}")))
+    for index, part in enumerate(parts, 1):
+        if part.name != f"{path.stem}.part-{index:04d}{path.suffix}":
+            raise ValueError(f"Missing or misnumbered archive part for {path}")
+    return parts
+
+
+def committed_extent(directory, name, *, legacy=False):
+    """Resolve the files and their shared durable byte offset."""
     ledger = directory / "label_commit.json"
     path = directory / name
+    parts = archive_paths(path)
+    size = sum(part.stat().st_size for part in parts)
     if ledger.exists():
         offset = a1.read(ledger)[name]
-    elif legacy:
-        offset = path.stat().st_size
-    elif not path.exists():
-        return
+    elif legacy and parts:
+        offset = size
+    elif not parts:
+        offset = 0
     else:
         raise ValueError(f"Committed offset missing for {path}")
-    if not offset and not path.exists():
-        return
-    if type(offset) is not int or offset < 0 or path.stat().st_size < offset:
+    if type(offset) is not int or not 0 <= offset <= size:
         raise ValueError(f"Invalid committed offset for {path}")
-    with path.open("rb") as stream:
-        while stream.tell() < offset:
-            line = stream.readline()
-            if stream.tell() > offset or not line.endswith(b"\n"):
-                raise ValueError(f"Commit offset cuts a JSONL row in {path}")
-            yield json.loads(line)
+    return parts, offset
+
+
+def committed_lines(parts, offset):
+    remaining = offset
+    for part in parts:
+        with part.open("rb") as stream:
+            while remaining:
+                line = stream.readline()
+                if not line:
+                    break
+                remaining -= len(line)
+                if remaining < 0 or not line.endswith(b"\n"):
+                    raise ValueError(f"Committed boundary cuts a JSONL row in {part}")
+                yield line
+        if not remaining:
+            return
+    if remaining:
+        raise ValueError("Committed archive was truncated while it was being read")
+
+
+def committed(directory, name, *, legacy=False):
+    """Read through the durable byte offset. The two legacy archives use EOF."""
+    for line in committed_lines(*committed_extent(directory, name, legacy=legacy)):
+        yield json.loads(line)
 
 
 def exact_vector(vector, remaining):
@@ -567,11 +597,20 @@ def build_worker(out, budget, memory, *, generator=None, platform=None, logs=Non
         a1.tools_env()
     cmake = shutil.which("cmake")
     if cmake is None:
+        try:
+            from cmake import CMAKE_BIN_DIR
+        except ImportError:
+            pass
+        else:
+            cmake = shutil.which("cmake", path=str(CMAKE_BIN_DIR))
+    if cmake is None:
         raise RuntimeError("CMake is required to build the targeted PI worker")
+    generator = generator or os.environ.get("CMAKE_GENERATOR")
     # CMake binds a build tree to its generator and platform.
     build = out / (f"build-{a1.digest([generator, platform])[:12]}" if generator else "build")
     configure = [cmake, "-S", str(ROOT), "-B", str(build), "-DCMAKE_BUILD_TYPE=Release"]
-    generator = generator or ("MinGW Makefiles" if os.name == "nt" else None)
+    if not generator and os.name == "nt" and shutil.which("mingw32-make"):
+        generator = "MinGW Makefiles"
     if generator:
         configure += ["-G", generator]
     if platform:

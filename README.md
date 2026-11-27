@@ -183,9 +183,10 @@ to the family directory, replacing separators with `__`. Path/ID collisions
 fail explicitly. Audit verifies full source coverage, every normalized file,
 source and canonical hashes, dimensions, feasibility, mappings, and splits.
 
-Generated `data/raw/`, `data/normalized/`, catalog, provenance lock, `build/`, and
-`results/` are gitignored. No upstream solver code is linked or vendored into
-our solver, and its heuristic is never used as an optimality oracle.
+The frozen catalog, normalized instances and published experiment inputs are tracked.
+Git ignores the upstream checkout, local provenance lock, builds and new results.
+No upstream solver code is linked or vendored into our solver, and its heuristic is
+never used as an optimality oracle.
 
 ## Run the solver
 
@@ -343,23 +344,22 @@ charged worker time, including censored probes and discovery, with initial weigh
 25% and 20% across those four buckets. By default it runs up to four evaluation workers and
 one bounded discovery worker.
 
-The runner requires Python with `psutil`. The default build uses CMake and the existing native target.
+The runner builds the existing native target with CMake and requires a C++17 toolchain on the host.
+On Windows, it uses MinGW when available or CMake's default generator.
 The same `--workers`, `--worker-binary`, `--cmake-generator` and `--cmake-platform` options are
 available. A prebuilt worker must advertise selective snapshot quotas. Use `--vector-cap-10`,
 `--vector-cap-11`, `--vector-cap-12` or `--vector-cap-13` to override a whole-vector cap.
 
-On a fresh clone, extract both input archives from the repository root. The E11 archive supplies the
-frozen assignments and audited labels. The balanced archive supplies the normalized catalog,
-benchmark exclusions and committed labels from the earlier targeted run.
+Run these commands from the repository root after cloning or pulling. The normalized instances,
+frozen exclusions and committed labels are tracked in `data/` and `results/`. The runner reads
+the larger E11 label file as ordered JSONL parts.
 
 ```powershell
-python -m pip install psutil
-python -m zipfile -e results/e11_depth1_training_inputs.zip .
-python -m zipfile -e results/balanced_15h_inputs.zip .
-python -B -u scripts/run_pi_depth1_balanced_15h_v1.py --dry-run
+python -m pip install -r requirements.txt
+python -B -u scripts/run_pi_depth1_balanced_15h_v1.py --max-wall-seconds 54000 --split-file results/pi_depth1_dataset_v1/e11_audit/split_assignments.csv --output-dir results/pi_depth1_dataset_v1/online/balanced_15h_v1
 ```
 
-The dry run reads the frozen E11 assignments, committed labels and benchmark exclusions, and prints
+Add `--dry-run` to check the frozen E11 assignments, committed labels and benchmark exclusions and print
 eligible parent counts, cumulative coverage and the initial budget shares. The extension
 enrolls eligible unassigned catalog originals with at least 15 jobs. The frozen 100-instance
 benchmark, cross-size cohorts and explicitly held-out originals and their input aliases are

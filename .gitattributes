@@ -1,2 +1,8 @@
 results/pi_depth1_students_v1/models/extratrees.joblib filter=lfs diff=lfs merge=lfs -text
 results/pi_depth1_students_v1/models/extratrees.sspmodel filter=lfs diff=lfs merge=lfs -text
+data/catalog.csv -text
+data/normalized/** -text
+results/pi_depth1_dataset_v1/e11_audit/split_assignments.csv -text
+results/pi_depth1_dataset_v1/online/** -text
+results/pi_depth1_cross_size_2h_v1/** -text
+results/pi_depth1_mlp_campaign_v1/split_manifest.json -text

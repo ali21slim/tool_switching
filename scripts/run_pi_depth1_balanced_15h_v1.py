@@ -187,54 +187,46 @@ def archive_index(inputs, budget):
             targeted_status[a1.rel(directory)] = dict(stop_reason=status.get("stop_reason"),
                                                        exists=bool(ledger), pending_attempts=len(ledger.get("active", {})))
             pending_keys.update(attempt["key"] for attempt in ledger.get("active", {}).values() if "key" in attempt)
-        if not path.is_file():
+        parts, offset = targeted.committed_extent(directory, targeted.COMPLETE, legacy=legacy)
+        if not parts:
             if historical:
                 raise ValueError(f"Missing audited archive: {path}")
-            if ledger_path.is_file() and a1.read(ledger_path)[targeted.COMPLETE]:
-                raise ValueError(f"Missing committed targeted archive: {path}")
             continue
-        if not legacy and not ledger_path.is_file():
-            raise ValueError(f"Missing byte-offset ledger: {ledger_path}")
-        offset = a1.read(ledger_path)[targeted.COMPLETE] if ledger_path.is_file() else path.stat().st_size
-        if type(offset) is not int or offset < 0 or path.stat().st_size < offset:
-            raise ValueError(f"Invalid committed byte count in {path}")
         source = a1.rel(path)
         digest = hashlib.sha256()
-        with path.open("rb") as stream:
-            while stream.tell() < offset:
-                budget.check()
-                line = stream.readline()
-                if not line.endswith(b"\n") or stream.tell() > offset:
-                    raise ValueError(f"Invalid committed byte boundary in {path}")
-                digest.update(line)
-                row = json.loads(line)
-                key, parent_id = row["state_sha256"], row["parent_id"]
-                parent = inputs["catalog"][parent_id]
-                assignment = inputs["assignments"].get(key)
-                r = row["remaining_n"]
-                remaining = row["remaining"]
-                if (row["status"] != "COMPLETE" or row["fallback"] is not False
-                        or row["source"] != "online_depth1_trajectory" or row["incumbent_mode"] != "evolving"
-                        or r != len(remaining) or remaining != sorted(set(remaining))
-                        or not targeted.exact_vector(row["Q1"], remaining)
-                        or key != online.state_key(parent, row) or row["parent_sha"] != parent["parent_sha"]
-                        or row["requirements"] != parent["requirements"] or row["family"] != parent["family"]
-                        or row["original_n"] != parent["n"] or row["m"] != parent["m"] or row["c"] != parent["c"]
-                        or sorted(row["prefix"] + remaining) != list(range(parent["n"]))):
-                    raise ValueError(f"Invalid complete label in {path}: {key}")
-                if historical:
-                    if not assignment or assignment["original_instance_id"] != parent_id:
-                        raise ValueError(f"Historical row differs from its frozen assignment: {key}")
-                    audited.add(key)
-                elif (row.get("trajectory_policy") != targeted.POLICY or row.get("split") != "train"
-                      or inputs["folds"].get(parent_id) != "train"
-                      or not targeted.acceptable_completion(row, row)):
-                    raise ValueError(f"Invalid targeted archive row: {key}")
-                # Prefer the original audited row when the same key is in several archives.
-                records.setdefault(key, dict(r=r, n=parent["n"], family=parent["family"], parent=parent_id,
-                                             source=source, historical=historical))
+        for line in targeted.committed_lines(parts, offset):
+            budget.check()
+            digest.update(line)
+            row = json.loads(line)
+            key, parent_id = row["state_sha256"], row["parent_id"]
+            parent = inputs["catalog"][parent_id]
+            assignment = inputs["assignments"].get(key)
+            r = row["remaining_n"]
+            remaining = row["remaining"]
+            if (row["status"] != "COMPLETE" or row["fallback"] is not False
+                    or row["source"] != "online_depth1_trajectory" or row["incumbent_mode"] != "evolving"
+                    or r != len(remaining) or remaining != sorted(set(remaining))
+                    or not targeted.exact_vector(row["Q1"], remaining)
+                    or key != online.state_key(parent, row) or row["parent_sha"] != parent["parent_sha"]
+                    or row["requirements"] != parent["requirements"] or row["family"] != parent["family"]
+                    or row["original_n"] != parent["n"] or row["m"] != parent["m"] or row["c"] != parent["c"]
+                    or sorted(row["prefix"] + remaining) != list(range(parent["n"]))):
+                raise ValueError(f"Invalid complete label in {path}: {key}")
+            if historical:
+                if not assignment or assignment["original_instance_id"] != parent_id:
+                    raise ValueError(f"Historical row differs from its frozen assignment: {key}")
+                audited.add(key)
+            elif (row.get("trajectory_policy") != targeted.POLICY or row.get("split") != "train"
+                  or inputs["folds"].get(parent_id) != "train"
+                  or not targeted.acceptable_completion(row, row)):
+                raise ValueError(f"Invalid targeted archive row: {key}")
+            # Prefer the original audited row when the same key is in several archives.
+            records.setdefault(key, dict(r=r, n=parent["n"], family=parent["family"], parent=parent_id,
+                                         source=source, historical=historical))
         sources[source] = dict(committed_bytes=offset, sha256_of_committed_prefix=digest.hexdigest(),
                                commit_ledger=a1.rel(ledger_path) if ledger_path.is_file() else None)
+        if parts != (path,):
+            sources[source]["parts"] = [a1.rel(part) for part in parts]
     if audited != inputs["assignments"].keys():
         raise ValueError("Historical archive union differs from the frozen split assignments")
     return records, sources, targeted_status, pending_keys
@@ -706,7 +698,8 @@ def training_union(inputs, records, sources, store):
     validation = Counter(row["split"] for row in inputs["assignments"].values())
     manifest = dict(
         schema_version=1, feature_names=targeted.FEATURE_NAMES,
-        key="state_sha256", selection="Read the committed prefix for each source and select its listed keys.",
+        key="state_sha256", selection=("Read the committed prefix for each source and select its listed keys. "
+                                       "For a source with parts, read those files in the listed order."),
         source_path_base="Repository root, except completed_labels.jsonl which is adjacent to this manifest.",
         sources=[dict(path=path, state_sha256=sorted(ids), **sources[path]) for path, ids in sorted(keys.items())],
         frozen_e11={fold: dict(original_ids=E11_PARENT_COUNTS[fold], states=validation[fold])

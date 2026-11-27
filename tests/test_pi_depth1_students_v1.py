@@ -1,5 +1,6 @@
 """Frozen E11 and native student contract checks."""
 import csv
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -32,6 +33,22 @@ class InputTests(unittest.TestCase):
             self.assertEqual(list(students.archive_rows(root)), [{"status": "COMPLETE"}])
             (root / "label_commit.json").write_text(
                 json.dumps({"completed_labels.jsonl": len(payload) - 1}), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "boundary"):
+                list(students.archive_rows(root))
+
+    def test_ordered_archive_parts_preserve_frozen_hash_and_commit_boundary(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / "completed_labels.jsonl"
+            first, second = b'{"row":1}\n', b'{"row":2}\n'
+            tail = b'{"row":3}\n'
+            (root / "completed_labels.part-0001.jsonl").write_bytes(first)
+            (root / "completed_labels.part-0002.jsonl").write_bytes(second + tail)
+            ledger = root / "label_commit.json"
+            ledger.write_text(json.dumps({path.name: len(first + second)}), encoding="utf-8")
+            self.assertEqual(list(students.archive_rows(root)), [{"row": 1}, {"row": 2}])
+            self.assertEqual(students.archive_sha(path), hashlib.sha256(first + second + tail).hexdigest())
+            ledger.write_text(json.dumps({path.name: len(first + second) - 1}), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "boundary"):
                 list(students.archive_rows(root))
 

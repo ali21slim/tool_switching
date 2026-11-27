@@ -11,9 +11,6 @@ $studentPython = 'C:\Users\jawad\Desktop\Projects\tool_switching\.tools\students
 & $studentPython -m pip install cmake ninja
 $env:Path = (Split-Path $studentPython) + [IO.Path]::PathSeparator + $env:Path
 $env:CMAKE_GENERATOR = 'Ninja'
-& $studentPython -m zipfile -e results/e11_depth1_training_inputs.zip .
-& $studentPython -B scripts/fetch_benchmarks.py
-& $studentPython -B scripts/prepare_benchmarks.py
 & $studentPython -B -u scripts/run_pi_depth1_students_v1.py train 2>&1 | Tee-Object -FilePath results/pi_depth1_students_v1/train_console.log
 & $studentPython -B -u scripts/run_pi_depth1_students_v1.py benchmark 2>&1 | Tee-Object -FilePath results/pi_depth1_students_v1/benchmark_console.log
 & $studentPython -B scripts/run_pi_depth1_students_v1.py report
