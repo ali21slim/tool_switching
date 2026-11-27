@@ -332,3 +332,42 @@ python scripts/run_pi_depth1_targeted_11_13.py --engine optimized --cmake-genera
 
 Use `--worker-binary PATH` to run with an existing
 `ssp_pi_depth1_targeted` executable built from this checkout.
+
+### Balanced 15-hour Depth-1 training expansion
+
+The balanced runner uses the optimized targeted worker and collects snapshots along published PI's
+evolving-incumbent trajectory. Independent whole-vector probes use caps of 30, 45, 120 and 180 seconds
+for 10, 11, 12 and 13 remaining jobs, respectively. The cumulative waterline starts at 1,000
+distinct complete labels per bucket and doubles when all four buckets reach it. Dispatch uses
+charged worker time, including censored probes and discovery, with initial weights of 15%, 40%,
+25% and 20% across those four buckets. By default it runs up to four evaluation workers and
+one bounded discovery worker.
+
+The runner requires Python with `psutil`. The default build uses CMake and the existing native target.
+The same `--workers`, `--worker-binary`, `--cmake-generator` and `--cmake-platform` options are
+available. A prebuilt worker must advertise selective snapshot quotas. Use `--vector-cap-10`,
+`--vector-cap-11`, `--vector-cap-12` or `--vector-cap-13` to override a whole-vector cap.
+
+On a fresh clone, extract both input archives from the repository root. The E11 archive supplies the
+frozen assignments and audited labels. The balanced archive supplies the normalized catalog,
+benchmark exclusions and committed labels from the earlier targeted run.
+
+```powershell
+python -m pip install psutil
+python -m zipfile -e results/e11_depth1_training_inputs.zip .
+python -m zipfile -e results/balanced_15h_inputs.zip .
+python -B -u scripts/run_pi_depth1_balanced_15h_v1.py --dry-run
+```
+
+The dry run reads the frozen E11 assignments, committed labels and benchmark exclusions, and prints
+eligible parent counts, cumulative coverage and the initial budget shares. The extension
+enrolls eligible unassigned catalog originals with at least 15 jobs. The frozen 100-instance
+benchmark, cross-size cohorts and explicitly held-out originals and their input aliases are
+excluded from sampling and from the expanded training manifest.
+
+An invocation without `--dry-run` has a 54,000-second total monotonic budget and reserves 60 seconds
+for shutdown and reporting. Deliberate reinvocation starts a fresh budget and resumes from the
+committed byte offsets in `label_commit.json`. Training consumers can use the canonical keys and
+committed source prefixes in `training_union_manifest.json` to select the expanded training rows.
+The output directory also contains the frozen extension and eligibility manifests, the source
+inventory, attempt and scheduler ledgers, and per-invocation reports and budget records.

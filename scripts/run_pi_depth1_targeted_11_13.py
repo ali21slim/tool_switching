@@ -259,6 +259,12 @@ def elapsed_or_none(value):
 
 class Store:
     """One locked writer process and a serialized transaction for every batch/result."""
+    complete_stream = COMPLETE
+    censored_stream = CENSORED
+    snapshot_stream = SNAPSHOTS
+    remaining = REMAINING
+    extra_streams = ()
+
     def __init__(self, out, history, config):
         self.out = out
         self.config = config
@@ -267,42 +273,46 @@ class Store:
         self.path = out / "label_commit.json"
         self.keys = dict(history)
         self.snapshots, self.evaluated = {}, set()
-        self.rows = {COMPLETE: [], CENSORED: []}
+        self.rows = {self.complete_stream: [], self.censored_stream: []}
+        streams = (self.snapshot_stream, self.complete_stream, self.censored_stream, *self.extra_streams)
         if self.path.exists():
             self.ledger = a1.read(self.path)
             if self.ledger["config"] != config:
                 raise ValueError("Targeted output was created from a different evaluator, split or remaining-job window")
         else:
-            if any((out / name).exists() for name in STREAMS):
+            if any((out / name).exists() for name in streams):
                 raise ValueError("Targeted streams exist without a commit ledger")
-            self.ledger = {**dict.fromkeys(STREAMS, 0), "config": config, "cursor": 0,
+            self.ledger = {**dict.fromkeys(streams, 0), "config": config, "cursor": 0,
                            "active": {}, "parents": {}, "serial": 0, "parent_cursor": 0, "invocation": 0}
             durable_save(self.path, self.ledger)
-        for name in (SNAPSHOTS, COMPLETE, CENSORED):
+        for name in streams:
             for row in committed(out, name):
+                if name in self.extra_streams:
+                    self.load_extra(name, row)
+                    continue
                 key = row["state_sha256"]
-                if name == SNAPSHOTS:
+                if name == self.snapshot_stream:
                     if key in self.snapshots:
                         raise ValueError("Duplicate committed snapshot")
                     parent = dict(n=row["original_n"], m=row["m"], c=row["c"], requirements=row["requirements"],
                                   parent_id=row["parent_id"], family=row["family"], parent_sha=row["parent_sha"])
-                    if tagged_snapshot(parent, row, config) != row:
+                    if self.tag_snapshot(parent, row) != row:
                         raise ValueError("Committed snapshot differs from its original instance or canonical key")
                     self.snapshots[key] = row
                     continue
-                retryable = name == CENSORED and self.retryable(row.get("failure_reason"))
+                retryable = name == self.censored_stream and self.retryable(row.get("failure_reason"))
                 if key not in self.snapshots or (key in self.evaluated and not retryable):
                     raise ValueError("Invalid or duplicate committed evaluation")
                 if not retryable:
                     self.evaluated.add(key)
                 self.rows[name].append(row)
                 r = row["remaining_n"]
-                if (name == COMPLETE and (not acceptable_completion(row, self.snapshots[key])
+                if (name == self.complete_stream and (not self.completion_valid(row, self.snapshots[key])
                                           or row.get("evaluator", "legacy") != config.get("evaluator", "legacy")
                                           or any(row.get(k) != value for k, value in self.snapshots[key].items())
-                                          or r not in REMAINING or not config["min_remaining"] <= r <= config["max_remaining"])):
+                                          or r not in self.remaining or not config["min_remaining"] <= r <= config["max_remaining"])):
                     raise ValueError("Invalid committed targeted complete label")
-                if name == COMPLETE:
+                if name == self.complete_stream:
                     self.keys[key] = r
             path = self.out / name
             with path.open("ab") as stream:
@@ -311,8 +321,16 @@ class Store:
                     stream.flush()
                     os.fsync(stream.fileno())
 
-    def save(self, name=None, rows=()):
-        if name is not None and rows:
+    def tag_snapshot(self, parent, row):
+        return tagged_snapshot(parent, row, self.config)
+
+    def completion_valid(self, row, snapshot):
+        return acceptable_completion(row, snapshot)
+
+    def save(self, name=None, rows=(), *, extra=()):
+        for name, rows in ((name, rows), *extra):
+            if name is None or not rows:
+                continue
             with (self.out / name).open("ab") as stream:
                 if stream.tell() != self.ledger[name]:
                     raise ValueError(f"Unrecovered JSONL tail in {name}")
@@ -327,7 +345,7 @@ class Store:
     def retryable(self, reason):
         return self.optimized and reason in RETRYABLE_INTERRUPTS
 
-    def begin(self, mode, parent, cap, cap_reason, *, row=None, cursor=None):
+    def begin(self, mode, parent, cap, cap_reason, *, row=None, cursor=None, metadata=None):
         if row is not None:
             key = row["state_sha256"]
             if (key in self.keys or key in self.evaluated or key not in self.snapshots
@@ -337,7 +355,7 @@ class Store:
         number = str(self.ledger["serial"])
         self.parent_state(parent)["last_attempt_serial"] = self.ledger["serial"]
         attempt = dict(mode=mode, parent=parent, cap=cap, cap_reason=cap_reason,
-                       invocation=self.ledger["invocation"])
+                       invocation=self.ledger["invocation"], **(metadata or {}))
         if row is not None:
             attempt["key"] = row["state_sha256"]
         if cursor is not None:
@@ -373,7 +391,7 @@ class Store:
             recorded["checkpoint"] = final["checkpoint"]
             recorded["discovery_done"] = final["reason"] in ("SOURCE_EXHAUSTED", "MEMORY_LIMIT")
             for row in final["snapshots"]:
-                row = tagged_snapshot(parent, dict(row, initial_incumbent=final["initial_incumbent"]), self.config)
+                row = self.tag_snapshot(parent, dict(row, initial_incumbent=final["initial_incumbent"]))
                 key = row["state_sha256"]
                 if key not in self.keys and key not in self.snapshots:
                     self.snapshots[key] = row
@@ -382,7 +400,7 @@ class Store:
                                      "TARGET_REACHED", "PROCESS_START_ERROR"):
             recorded["discovery_done"] = True
         recorded["last_discovery_reason"] = outcome.reason or outcome.final.get("reason")
-        self.save(SNAPSHOTS, saved)
+        self.save(self.snapshot_stream, saved)
         return saved
 
     def finish_evaluation(self, number, outcome, budget, target):
@@ -402,9 +420,9 @@ class Store:
                     reason = attempt["cap_reason"]
                 elif key in self.keys:
                     reason = "DUPLICATE"
-                elif len(self.keys) >= target:
+                elif target is not None and len(self.keys) >= target:
                     reason = "TARGET_REACHED"
-                elif (not acceptable_completion(final, snapshot)
+                elif (not self.completion_valid(final, snapshot)
                       or final.get("evaluator", "legacy") != self.config.get("evaluator", "legacy")):
                     reason = final.get("failure_reason", "INVALID_VECTOR")
                     if reason == "TIME_LIMIT":
@@ -423,13 +441,13 @@ class Store:
             if reason:
                 row.update(status="CENSORED", failure_reason=reason,
                            **partial_information(outcome.events, final, snapshot))
-                name = CENSORED
+                name = self.censored_stream
             else:
                 for field in ("Q1", "Q1_min", "B_PI", "minimizing_jobs", "tie_count", "selected_job",
                               "features", "feature_names"):
                     row[field] = final[field]
                 row["status"] = "COMPLETE"
-                name = COMPLETE
+                name = self.complete_stream
                 self.keys[key] = row["remaining_n"]
             if not self.retryable(reason):
                 self.evaluated.add(key)
@@ -471,6 +489,7 @@ class Process:
         self.error = directory / "stderr.txt"
         self.cap_reason = cap_reason
         self.clock = budget.clock
+        self.budget = budget
         self.begun = self.clock()
         self.deadline = min(budget.work_deadline, self.begun + cap)
         if self.deadline == budget.work_deadline:
@@ -492,6 +511,8 @@ class Process:
         try:
             with input_path.open("rb") as stdin, self.output.open("wb") as stdout, self.error.open("wb") as stderr:
                 self.child = subprocess.Popen(command, cwd=ROOT, stdin=stdin, stdout=stdout, stderr=stderr, **options)
+                if hasattr(budget, "track"):
+                    budget.track(self)
                 self.job = a2.process_tree(self.child, memory)
         except BaseException:
             self.stop()
@@ -506,6 +527,8 @@ class Process:
                     self.job[0].CloseHandle(self.job[1])
                     self.job = None
                 self.child = None
+                if hasattr(self.budget, "untrack"):
+                    self.budget.untrack(self)
 
     def poll(self):
         now = self.clock()
@@ -538,7 +561,7 @@ def memory_limit():
     return limit
 
 
-def build_worker(out, budget, memory, *, generator=None, platform=None):
+def build_worker(out, budget, memory, *, generator=None, platform=None, logs=None):
     """Build only the new target, counting build time in invocation wall time."""
     if generator is None:
         a1.tools_env()
@@ -553,12 +576,13 @@ def build_worker(out, budget, memory, *, generator=None, platform=None):
         configure += ["-G", generator]
     if platform:
         configure += ["-A", platform]
+    logs = logs or out / "build_logs"
     for name, command in (
         ("configure", configure),
         ("compile", [cmake, "--build", str(build), "--config", "Release", "--target", "ssp_pi_depth1_targeted"]),
     ):
         budget.check()
-        process = Process(command, out / "build_logs" / name, None, budget.work_deadline - budget.clock(),
+        process = Process(command, logs / name, None, budget.work_deadline - budget.clock(),
                           "GLOBAL_DEADLINE", budget, memory)
         try:
             child = process.child
@@ -578,7 +602,7 @@ def build_worker(out, budget, memory, *, generator=None, platform=None):
     return path
 
 
-def check_optimized_worker(binary, out, budget, memory):
+def check_optimized_worker(binary, out, budget, memory, *, selective=False):
     process = Process([str(binary)], out / "worker_check", {"mode": "capabilities"},
                       5., "WORKER_CHECK_TIMEOUT", budget, memory)
     try:
@@ -589,7 +613,8 @@ def check_optimized_worker(binary, out, budget, memory):
         evaluators = outcome.final.get("evaluators")
         if (outcome.reason or outcome.final.get("status") != "CAPABILITIES"
                 or outcome.final.get("protocol") != WORKER_PROTOCOL
-                or not isinstance(evaluators, list) or "optimized" not in evaluators):
+                or not isinstance(evaluators, list) or "optimized" not in evaluators
+                or (selective and outcome.final.get("selective_snapshot_quotas") is not True)):
             raise RuntimeError(f"Worker does not support the optimized evaluator. Rebuild {binary} from this checkout.")
     finally:
         process.stop()

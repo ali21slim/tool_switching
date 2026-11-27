@@ -1,9 +1,15 @@
 #include "online_depth1.hpp"
 #include "targeted_rollout.hpp"
 #include <cmath>
+#include <ctime>
 #include <iostream>
 #include <optional>
-#ifndef _WIN32
+#ifdef _WIN32
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#else
 #include <sys/resource.h>
 #endif
 #ifdef __linux__
@@ -16,8 +22,24 @@ namespace {
 using namespace paper_ssp;
 using Existing = online_depth1::Context;
 using diagnostic_json::ints;
+bool report_cpu = false;
 
-void emit(const J& event) {
+double cpu_seconds() {
+#ifdef _WIN32
+    FILETIME created, exited, kernel, user;
+    if (!GetProcessTimes(GetCurrentProcess(), &created, &exited, &kernel, &user)) return -1.;
+    auto ticks = [](FILETIME t) { return (U64(t.dwHighDateTime) << 32) | t.dwLowDateTime; };
+    return (ticks(kernel) + ticks(user)) * 1e-7;
+#else
+    return static_cast<double>(std::clock()) / CLOCKS_PER_SEC;
+#endif
+}
+
+void emit(J event) {
+    if (report_cpu) {
+        const double cpu = cpu_seconds();
+        if (cpu >= 0.) event["cpu_seconds"] = depth1::real(cpu);
+    }
     std::cout << event.dump() << '\n' << std::flush;
     if (!std::cout) throw std::runtime_error("targeted worker output failed");
 }
@@ -65,12 +87,27 @@ J discover(Engine& engine, const J& request, int minimum, int maximum, bool opti
     }
     J states = J::array();
     const auto available = request.at("batch_size").u();
+    std::map<int, U64> quota;
+    U64 slots = available;
+    const bool selective = request.o.count("snapshot_quotas");
+    if (selective) {
+        slots = 0;
+        for (const auto& [key, value] : request.at("snapshot_quotas").o) {
+            const int r = std::stoi(key);
+            if (std::to_string(r) != key || r < minimum || r > maximum || value.u() > available) {
+                throw std::invalid_argument("invalid remaining-job quota");
+            }
+            quota[r] = value.u();
+            slots = add(slots, value.u());
+        }
+        if (!slots || slots > available) throw std::invalid_argument("invalid snapshot quota total");
+    }
     const auto node_limit = request.o.count("node_limit") ? request.at("node_limit").u()
                                                          : std::numeric_limits<U64>::max();
     const auto start_nodes = engine.nodes;
     std::string reason = "BATCH_LIMIT";
     std::optional<targeted_depth1::Rollout> rollout;
-    while (!frontier.empty() && states.a.size() < available) {
+    while (!frontier.empty() && states.a.size() < slots) {
         try {
             if (engine.nodes - start_nodes >= node_limit) {
                 reason = "NODE_LIMIT";
@@ -80,7 +117,8 @@ J discover(Engine& engine, const J& request, int minimum, int maximum, bool opti
             if (optimized && !rollout) rollout.emplace(engine);
             const P& prefix = frontier.back();
             const int remaining = engine.model.in.n - static_cast<int>(prefix.size());
-            const bool in_window = remaining >= minimum && remaining <= maximum;
+            const bool in_window = remaining >= minimum && remaining <= maximum
+                && (!selective || (quota.count(remaining) && quota.at(remaining) > 0));
             P bounds;
             bool pruned = false;
             if (remaining) {
@@ -108,6 +146,7 @@ J discover(Engine& engine, const J& request, int minimum, int maximum, bool opti
             }
             if (in_window) {
                 states.a.push_back(snapshot(engine, prefix, engine.model.rest(prefix), bounds));
+                if (selective) --quota.at(remaining);
             }
             const int job = engine.model.job(prefix);
             P current = std::move(frontier.back());
@@ -219,6 +258,7 @@ int main() {
         std::string line;
         std::getline(std::cin, line);
         const auto request = diagnostic_json::parse(line);
+        report_cpu = request.o.count("report_cpu");
 #ifndef _WIN32
         const auto memory = static_cast<rlim_t>(request.at("memory_bytes").u());
         const rlimit limit{memory, memory};
@@ -230,12 +270,12 @@ int main() {
             evaluators.a.emplace_back("legacy");
             evaluators.a.emplace_back("optimized");
             emit(J::object({{"status", "CAPABILITIES"}, {"protocol", "targeted_depth1_v2"},
-                            {"evaluators", evaluators}}));
+                            {"evaluators", evaluators}, {"selective_snapshot_quotas", true}}));
             return 0;
         }
         const int low = request.at("min_remaining").i();
         const int high = request.at("max_remaining").i();
-        if (low < 11 || low > high || high > 13) throw std::invalid_argument("invalid remaining-job window");
+        if (low < 10 || low > high || high > 13) throw std::invalid_argument("invalid remaining-job window");
         Existing context(load_instance(request.at("instance").s()));
         auto& engine = context.actual;
         engine.start = begun;
