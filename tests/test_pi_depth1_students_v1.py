@@ -37,9 +37,13 @@ class InputTests(unittest.TestCase):
 
     def test_loader_rejects_censored_record_in_complete_file(self):
         state = dict(status="CENSORED", remaining_n=2, remaining=[0, 1], original_n=2)
-        with patch.object(students, "archive_rows", return_value=iter([state])):
-            with self.assertRaisesRegex(ValueError, "invalid provenance"):
-                students.load_data()
+        with tempfile.TemporaryDirectory(dir=ROOT) as directory:
+            path = Path(directory)
+            (path / "split_assignments.csv").write_text("state_id,original_instance_id,split\n", encoding="utf-8")
+            (path / "completed_labels.jsonl").write_text(json.dumps(state) + "\n", encoding="utf-8")
+            with patch.object(students, "E11", path), patch.object(students, "ARCHIVES", (path,)):
+                with self.assertRaisesRegex(ValueError, "invalid provenance"):
+                    students.load_data()
 
     def test_exact_score_ties_prefer_pi_then_original_id(self):
         self.assertEqual(students.pick([9, 4, 1], 4, [3., 3., 1.]), 4)

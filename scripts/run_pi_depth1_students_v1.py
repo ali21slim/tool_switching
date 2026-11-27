@@ -490,7 +490,7 @@ def build_solver():
         raise RuntimeError("CMake is unavailable")
     folder = OUT / "build"
     command = [executable, "-S", str(ROOT), "-B", str(folder), "-DCMAKE_BUILD_TYPE=Release"]
-    if os.name == "nt":
+    if os.name == "nt" and not os.environ.get("CMAKE_GENERATOR"):
         command += ["-G", "MinGW Makefiles"]
     with (OUT / "solver_build.log").open("w", encoding="utf-8") as log:
         for args in [command, [executable, "--build", str(folder), "--config", "Release", "--target", "ssp_paper"]]:
@@ -1019,15 +1019,34 @@ def report():
 
 def write_readme(env):
     versions = env["libraries"]
+    python_version = env["python"].split()[0]
+    packages = " ".join(f"{name}=={versions[name]}" for name in
+                        ("numpy", "scipy", "scikit-learn", "joblib", "xgboost") if versions[name])
+    torch_index = " --index-url https://download.pytorch.org/whl/cpu" if versions["torch"].endswith("+cpu") else ""
+    generator = os.environ.get("CMAKE_GENERATOR")
+    build_setup = ""
+    if generator == "Ninja":
+        build_setup = "\n".join((
+            "& $studentPython -m pip install cmake ninja",
+            "$env:Path = (Split-Path $studentPython) + [IO.Path]::PathSeparator + $env:Path",
+            "$env:CMAKE_GENERATOR = 'Ninja'",
+            "",
+        ))
     body = f"""# Reproduce the Depth-1 student benchmark
 
-Run from the repository root with Python 3.10 and a C++17 toolchain available to CMake. The measured run used NumPy {versions['numpy']}, scikit-learn {versions['scikit-learn']}, PyTorch {versions['torch']} and XGBoost {versions['xgboost']}.
+Run from the repository root with Python {python_version} and a C++17 compiler available to CMake. The benchmark uses the exact existing E11 assignments and checks the normalized instance hashes.
+
+The published Extra Trees model files use Git LFS. Run `git lfs pull` to retrieve the fitted Python and native artifacts after cloning.
 
 ```powershell
 $studentPython = '{env['executable']}'
-& $studentPython -m pip install --target results/pi_depth1_students_v1/dependencies --no-deps xgboost=={versions['xgboost']}
-& $studentPython -B -u scripts/run_pi_depth1_students_v1.py train
-& $studentPython -B -u scripts/run_pi_depth1_students_v1.py benchmark
+& $studentPython -m pip install {packages}
+& $studentPython -m pip install torch=={versions['torch']}{torch_index}
+{build_setup}& $studentPython -m zipfile -e results/e11_depth1_training_inputs.zip .
+& $studentPython -B scripts/fetch_benchmarks.py
+& $studentPython -B scripts/prepare_benchmarks.py
+& $studentPython -B -u scripts/run_pi_depth1_students_v1.py train 2>&1 | Tee-Object -FilePath results/pi_depth1_students_v1/train_console.log
+& $studentPython -B -u scripts/run_pi_depth1_students_v1.py benchmark 2>&1 | Tee-Object -FilePath results/pi_depth1_students_v1/benchmark_console.log
 & $studentPython -B scripts/run_pi_depth1_students_v1.py report
 & $studentPython -B -m unittest discover -s tests -p test_pi_depth1_students_v1.py -v
 ```

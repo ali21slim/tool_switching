@@ -1,0 +1,27 @@
+pi native parity passed on 222 saved states
+svmrank native parity passed on 222 saved states
+xgboost native parity passed on 222 saved states
+extratrees native parity passed on 222 saved states
+mlp native parity passed on 222 saved states
+Benchmark round 1: 1/100 originals
+Benchmark round 1: 5/100 originals
+Benchmark round 1: 10/100 originals
+Benchmark round 1: 15/100 originals
+Benchmark round 1: 20/100 originals
+Benchmark round 1: 25/100 originals
+Benchmark round 1: 30/100 originals
+Benchmark round 1: 35/100 originals
+Benchmark round 1: 40/100 originals
+Benchmark round 1: 45/100 originals
+Benchmark round 1: 50/100 originals
+Benchmark round 1: 55/100 originals
+Benchmark round 1: 60/100 originals
+Benchmark round 1: 65/100 originals
+Benchmark round 1: 70/100 originals
+Benchmark round 1: 75/100 originals
+Benchmark round 1: 80/100 originals
+Benchmark round 1: 85/100 originals
+Benchmark round 1: 90/100 originals
+Benchmark round 1: 95/100 originals
+Benchmark round 1: 100/100 originals
+Measured 500 solver runs; repeat=False

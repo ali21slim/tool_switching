@@ -1,0 +1,10 @@
+{
+  "test/extratrees": 0.4776175000006333,
+  "test/mlp": 0.04595600000175182,
+  "test/svmrank": 0.0038703000027453527,
+  "test/xgboost": 0.01322559999243822,
+  "validation/extratrees": 0.22632739999971818,
+  "validation/mlp": 0.00817329999699723,
+  "validation/svmrank": 0.0028366000042296946,
+  "validation/xgboost": 0.009163800001260825
+}

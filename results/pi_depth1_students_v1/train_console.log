@@ -1,0 +1,25 @@
+Frozen E11 input verified: {'train': {'states': 27805, 'instances': 472}, 'validation': {'states': 5209, 'instances': 102}, 'test': {'states': 6359, 'instances': 100}}
+Training svmrank
+svmrank trained in 0.424s
+Training xgboost
+xgboost trained in 1.080s
+Training extratrees
+extratrees trained in 6.611s
+Training mlp
+mlp epoch 1: validation loss 0.555020
+mlp epoch 2: validation loss 0.537387
+mlp epoch 3: validation loss 0.533280
+mlp epoch 4: validation loss 0.540465
+mlp epoch 5: validation loss 0.534267
+mlp epoch 6: validation loss 0.532571
+mlp epoch 7: validation loss 0.535299
+mlp epoch 8: validation loss 0.535979
+mlp epoch 9: validation loss 0.537923
+mlp epoch 10: validation loss 0.542397
+mlp epoch 11: validation loss 0.543621
+mlp epoch 12: validation loss 0.537433
+mlp epoch 13: validation loss 0.543181
+mlp epoch 14: validation loss 0.544719
+mlp epoch 15: validation loss 0.543784
+mlp epoch 16: validation loss 0.549054
+mlp trained in 15.048s

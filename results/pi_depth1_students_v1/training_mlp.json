@@ -1,0 +1,167 @@
+{
+  "direction": "higher",
+  "feature_names": [
+    "n",
+    "r",
+    "prefix_length",
+    "m",
+    "capacity",
+    "capacity_over_m",
+    "r_over_n",
+    "prefix_tools_over_m",
+    "remaining_tools_over_m",
+    "remaining_count_mean_over_m",
+    "remaining_count_min_over_m",
+    "remaining_count_max_over_m",
+    "candidate_count_over_m",
+    "candidate_count_over_capacity",
+    "prefix_overlap_over_m",
+    "prefix_union_over_m",
+    "prefix_jaccard",
+    "first_overlap_over_m",
+    "first_jaccard",
+    "last_overlap_over_m",
+    "last_jaccard",
+    "other_overlap_min_over_m",
+    "other_overlap_mean_over_m",
+    "other_overlap_max_over_m",
+    "other_union_mean_over_m",
+    "candidate_tool_frequency",
+    "absent_count_over_m",
+    "absent_fraction",
+    "PI_score_over_m",
+    "PI_rank_fraction",
+    "PI_margin_over_m"
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6783860562558374,
+      "validation_loss": 0.5550199655272886
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.6027678650888357,
+      "validation_loss": 0.5373869355254763
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5870108567039367,
+      "validation_loss": 0.5332803709185884
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.575141938790657,
+      "validation_loss": 0.5404649176744774
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.5667916586946027,
+      "validation_loss": 0.5342674663035295
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.5607105403780709,
+      "validation_loss": 0.5325706550981902
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.5547342721594231,
+      "validation_loss": 0.5352986628898143
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.5498413696739628,
+      "validation_loss": 0.5359787771378209
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.5436827452456975,
+      "validation_loss": 0.5379233774228515
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.5382271812813078,
+      "validation_loss": 0.5423968397625955
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.534767172974922,
+      "validation_loss": 0.543620518655246
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.5315977679567863,
+      "validation_loss": 0.5374330291881976
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.525609782082955,
+      "validation_loss": 0.5431811261555809
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.5221629695751261,
+      "validation_loss": 0.5447191131260316
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.518282494287278,
+      "validation_loss": 0.5437843722549713
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.5175410106209649,
+      "validation_loss": 0.549054112975296
+    }
+  ],
+  "parameters": {
+    "activation": "ReLU",
+    "batch_states": 128,
+    "best_epoch": 6,
+    "dtype": "float64",
+    "layers": [
+      31,
+      64,
+      32,
+      1
+    ],
+    "learning_rate": 0.001,
+    "max_epochs": 100,
+    "optimizer": "AdamW",
+    "patience": 10,
+    "seed": 42,
+    "weight_decay": 0.0001
+  },
+  "portable_sha256": "8365a165793492ce00284ce68c2374eb24c38728742f9349cc2162acfc1564fc",
+  "seed": 42,
+  "train": {
+    "exact_minimum_hit_rate": 0.7976982557094048,
+    "gain_mean": -0.09114352952189272,
+    "gain_median": 0.0,
+    "n_states": 27805,
+    "pct_better_than_pi": 5.48102859197986,
+    "pct_worse_than_pi": 7.272073368099264,
+    "pi_agreement": 0.8057903254810286,
+    "prediction_seconds": 0.07010539999464527,
+    "regret_mean": 1.0677376213544763,
+    "regret_median": 0.0,
+    "regret_p90": 0.88
+  },
+  "train_only_standard_scaling": true,
+  "training_wall_seconds": 15.048298599998816,
+  "validation": {
+    "exact_minimum_hit_rate": 0.8036091380303321,
+    "gain_mean": -0.08910395924033435,
+    "gain_median": 0.0,
+    "n_states": 5209,
+    "pct_better_than_pi": 6.315991553081206,
+    "pct_worse_than_pi": 7.045498176233441,
+    "pi_agreement": 0.7972739489345364,
+    "prediction_seconds": 0.009050100008607842,
+    "regret_mean": 0.3154943025210124,
+    "regret_median": 0.0,
+    "regret_p90": 0.5585934596804154
+  },
+  "warnings": []
+}
