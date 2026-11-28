@@ -26,9 +26,12 @@ struct Model {
  explicit Model(Instance input):in(std::move(input)){for(auto&r:in.requirements){S s;for(int t=0;t<in.m;++t)if(r[t])s.insert(t);tools.push_back(s);all=join(all,s);}}
  P rest(const P&p)const{P r;for(int j=0;j<in.n;++j)if(std::find(p.begin(),p.end(),j)==p.end())r.push_back(j);return r;}
  S used(const P&p)const{S r;for(int j:p)r=join(r,tools[j]);return r;}
- int iga(const P&p)const{
-  if(p.empty())return 0;std::vector<S> mag;for(int j:p)mag.push_back(tools[j]);std::map<int,int> prev;int full=-1,intervals=0,total=0;
+ // The optional trace contains required tools and IGA's inserted pipes.
+ // Unused slots remain empty. This does not run the ToFullMag phase.
+ int iga(const P&p,std::vector<S>* trace=nullptr)const{
+  if(p.empty()){if(trace)trace->clear();return 0;}std::vector<S> mag;for(int j:p)mag.push_back(tools[j]);std::map<int,int> prev;int full=-1,intervals=0,total=0;
   for(int e=0;e<int(p.size());++e){for(int t:tools[p[e]]){++total;auto it=prev.find(t);if(it!=prev.end() && full<=it->second){++intervals;for(int k=it->second+1;k<e;++k){mag[k].insert(t);if(sz(mag[k])==in.c)full=k;}}prev[t]=e;}if(sz(mag[e])==in.c)full=e;}
+  if(trace)*trace=std::move(mag);
   return total-intervals-std::min(in.c,sz(used(p)));
  }
  std::pair<int,std::vector<S>> ktns(const P&p)const{

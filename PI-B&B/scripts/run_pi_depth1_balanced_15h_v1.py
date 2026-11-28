@@ -45,15 +45,20 @@ def input_fingerprint(parent):
     return a1.digest({k: parent[k] for k in ("n", "m", "c", "requirements")})
 
 
-def enrollment(catalog, folds, reserved_ids, reserved_hashes):
+def enrollment(catalog, folds, reserved_ids, reserved_hashes, *, e11_train_precedence=False):
     """Return eligible E11 IDs and one deterministic ID per new input."""
     blocked_ids = set(reserved_ids)
     blocked_ids.update(key for key, split in folds.items() if split != "train")
-    blocked_ids.update(key for key, row in catalog.items() if row["catalog_split"] != "train")
     blocked_hashes = set(reserved_hashes)
 
     def fingerprints(row):
         return {row["parent_sha"], row["input_fingerprint"], row["raw_sha256"]}
+
+    frozen_train = set()
+    if e11_train_precedence:
+        frozen_train.update(*(fingerprints(catalog[key]) for key, fold in folds.items() if fold == "train"))
+    blocked_ids.update(key for key, row in catalog.items()
+                       if row["catalog_split"] != "train" and not fingerprints(row) & frozen_train)
 
     # Close aliases transitively across every available identity.
     previous = None
@@ -77,7 +82,7 @@ def enrollment(catalog, folds, reserved_ids, reserved_hashes):
     return original, extension, blocked_ids, blocked_hashes
 
 
-def scan_inputs(split_file, budget):
+def scan_inputs(split_file, budget, *, e11_train_precedence=False, reserved_manifests=()):
     results = ROOT / "results"
     catalog_path = ROOT / "data/catalog.csv"
     evidence = {}
@@ -134,6 +139,16 @@ def scan_inputs(split_file, budget):
     reserved_hashes.update(h for h, fold in older["parent_assignments"].items()
                            if fold in {"VALIDATION", "TEST"})
     reserved_hashes.update(older["historical_quarantine"])
+    for path in reserved_manifests:
+        freeze(path)
+        explicit = a1.read(path)
+        if set(explicit) != {"original_ids", "fingerprints"} or any(
+            not isinstance(explicit[field], list) or any(not isinstance(item, str) or not item for item in explicit[field])
+            for field in explicit
+        ):
+            raise ValueError(f"Invalid explicit evaluation reservation manifest: {path}")
+        reserved_ids.update(explicit["original_ids"])
+        reserved_hashes.update(explicit["fingerprints"])
 
     catalog = {}
     for row in csv_rows(catalog_path):
@@ -150,7 +165,8 @@ def scan_inputs(split_file, budget):
                             input_fingerprint=input_fingerprint(parent))
     if (folds.keys() | reserved_ids) - catalog.keys():
         raise ValueError("A frozen E11 or cross-size original is missing from the catalog")
-    original, extension, blocked_ids, blocked_hashes = enrollment(catalog, folds, reserved_ids, reserved_hashes)
+    original, extension, blocked_ids, blocked_hashes = enrollment(
+        catalog, folds, reserved_ids, reserved_hashes, e11_train_precedence=e11_train_precedence)
     return dict(catalog=catalog, assignments=assignments, folds=folds, original=original, extension=extension,
                 evidence=evidence, blocked_ids=blocked_ids, blocked_hashes=blocked_hashes)
 
