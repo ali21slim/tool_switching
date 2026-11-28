@@ -1,0 +1,5 @@
+__pycache__/
+
+# Machine-specific automatic Release builds
+**/_build/
+__pycache__/

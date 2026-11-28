@@ -1,0 +1,74 @@
+{
+  "distinct_states": 48,
+  "repeats": 64,
+  "vectors_per_build_per_round": 3072,
+  "exact_parity": true,
+  "binary_sha256": {
+    "previous": "be21ed03db29ffc618f5fbd8cc6085908a330bd4bee74a3c8d17532fcd67efa7",
+    "reviewed": "67959319e454f32eefcef29113b6b36ef1b112e05ef0577f51bdc3ef8fb0eea9"
+  },
+  "runs": {
+    "previous": [
+      {
+        "process_wall_s": 1.3820209999685176,
+        "native_vector_wall_s": 0.5910741999999994,
+        "worker_vector_wall_s": 0.9713134999999993,
+        "feature_s": 0.010922600000000011,
+        "native_search_cpu_s": 0.609375
+      },
+      {
+        "process_wall_s": 0.7214404999976978,
+        "native_vector_wall_s": 0.2932865000000011,
+        "worker_vector_wall_s": 0.4815328999999995,
+        "feature_s": 0.005237599999999945,
+        "native_search_cpu_s": 0.25
+      },
+      {
+        "process_wall_s": 0.7470660000399221,
+        "native_vector_wall_s": 0.3035605000000011,
+        "worker_vector_wall_s": 0.49852930000000045,
+        "feature_s": 0.005874500000000048,
+        "native_search_cpu_s": 0.328125
+      }
+    ],
+    "reviewed": [
+      {
+        "process_wall_s": 1.1434796000248753,
+        "native_vector_wall_s": 0.525490400000003,
+        "worker_vector_wall_s": 0.7481951000000018,
+        "feature_s": 0.0030357999999998785,
+        "native_search_cpu_s": 0.484375
+      },
+      {
+        "process_wall_s": 0.5920228000031784,
+        "native_vector_wall_s": 0.2975274000000005,
+        "worker_vector_wall_s": 0.4122349000000004,
+        "feature_s": 0.0012540999999999705,
+        "native_search_cpu_s": 0.265625
+      },
+      {
+        "process_wall_s": 0.5862293000391219,
+        "native_vector_wall_s": 0.28902920000000215,
+        "worker_vector_wall_s": 0.39879399999999926,
+        "feature_s": 0.001112699999999958,
+        "native_search_cpu_s": 0.25
+      }
+    ]
+  },
+  "medians": {
+    "previous": {
+      "process_wall_s": 0.7470660000399221,
+      "native_vector_wall_s": 0.3035605000000011,
+      "worker_vector_wall_s": 0.49852930000000045,
+      "feature_s": 0.005874500000000048,
+      "native_search_cpu_s": 0.328125
+    },
+    "reviewed": {
+      "process_wall_s": 0.5920228000031784,
+      "native_vector_wall_s": 0.2975274000000005,
+      "worker_vector_wall_s": 0.4122349000000004,
+      "feature_s": 0.0012540999999999705,
+      "native_search_cpu_s": 0.265625
+    }
+  }
+}
