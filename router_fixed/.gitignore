@@ -1,0 +1,5 @@
+/build/
+/results/
+__pycache__/
+
+/.generation_host_lock/

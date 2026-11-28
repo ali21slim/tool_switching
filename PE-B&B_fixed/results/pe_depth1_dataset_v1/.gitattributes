@@ -1,0 +1,4 @@
+# Byte-offset ledgers require archive contents to survive checkout exactly.
+*.jsonl -text whitespace=cr-at-eol
+# Worker stdout is diagnostic text outside the commit ledgers.
+**/workers/**/stdout.jsonl text

@@ -1,0 +1,2 @@
+# The router journal stores byte offsets, and frozen protocol files use byte equality.
+/results/** -text
