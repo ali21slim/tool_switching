@@ -23,6 +23,7 @@ from pe_e11_metrics import make_groups, quantities, spearman, feature_summary
 from pe_e11_report import render, plots
 
 ONLINE = HERE.parent / "online"
+OUTPUT = HERE
 STATE_COLUMNS = ("state_id", "original_instance_id", "fingerprint", "trajectory_id", "trajectory_source",
                  "reference_context_id", "source", "sources", "cohort", "family", "n", "r",
                  "published_pe_first", "candidate_count", "q_star", "q_pe", "gain", "exact_ties",
@@ -35,7 +36,7 @@ def write_csv(name, rows, first=()):
     columns = dict.fromkeys(first)
     for row in rows:
         columns.update(dict.fromkeys(row))
-    with (HERE / name).open("w", newline="", encoding="utf-8") as stream:
+    with (OUTPUT / name).open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(columns))
         writer.writeheader()
         writer.writerows(rows)
@@ -43,11 +44,11 @@ def write_csv(name, rows, first=()):
 
 def write_json(name, obj):
     contents = json.dumps(obj, indent=2, sort_keys=True, allow_nan=False) + "\n"
-    with NamedTemporaryFile(dir=HERE, delete=False) as stream:
+    with NamedTemporaryFile(dir=OUTPUT, delete=False) as stream:
         temp = Path(stream.name)
         stream.write(contents.encode("utf-8"))
     try:
-        temp.replace(HERE / name)
+        temp.replace(OUTPUT / name)
     finally:
         temp.unlink(missing_ok=True)
 
@@ -143,8 +144,8 @@ def invocation_modes(invocations, caps):
     return cohorts
 
 
-def read_run(directory, policy, hashes, complete, attempts, exclusions, names):
-    source = directory.relative_to(ONLINE).as_posix()
+def read_run(directory, policy, hashes, complete, attempts, exclusions, names, *, expanded=False):
+    source = directory.relative_to(ONLINE).as_posix() if ONLINE in directory.parents else path_id(directory)
     census = dict(source=source, cohort="unverified", stop_reason=None, charged_wall_s=None,
                   enrolled_parents=None, collected_parents=None, pending_snapshots=None, snapshot_states=0,
                   source_pool_exhausted=None, committed_complete_rows=0, committed_censored_rows=0)
@@ -153,11 +154,28 @@ def read_run(directory, policy, hashes, complete, attempts, exclusions, names):
         hashes[file] = dict(sha256=hashlib.sha256(content).hexdigest())
         return decode_object(content)
 
+    expected_parents = {}
+    streams = STREAMS
     path = directory / "label_commit.json"
+    if expanded:
+        from pe_expanded_campaign import CampaignStore, QUARANTINE, SCHEMA_VERSION, SOURCE, PIPELINE
+        from pe_expanded_campaign import EVALUATION_CONFIG, label_fields, semantic_key, snapshot_hash
+        from pe_expanded_sources import roster
+        path = directory / CampaignStore.ledger
+        streams = CampaignStore.streams
+        parent_file = directory / "manifest.json"
+        manifest = pinned_object(parent_file)
+        config = manifest["config"]
+        require(manifest["schema_version"] == SCHEMA_VERSION and config["split"] == "train"
+                and config["trajectory_source"] == SOURCE and config["pipeline_variant"] == PIPELINE,
+                "Expanded E11 input must be a standalone TRAIN archive")
+        enrollment = roster("train", [Path(item) for item in config["reserved_manifests"]])
+        require(enrollment == manifest["enrollment"], "Expanded frozen enrollment does not match its evidence")
+        expected_parents = {parent["parent_id"]: parent for parent in enrollment["parents"]}
     offsets = pinned_object(path)
     hashes[path]["offsets"] = offsets
-    require(set(offsets) == set(STREAMS), "Unexpected PE commit ledger streams")
-    extents = {name: archive_files(directory, name, offsets[name]) for name in STREAMS}
+    require(set(offsets) == set(streams), "Unexpected PE commit ledger streams")
+    extents = {name: archive_files(directory, name, offsets[name]) for name in streams}
 
     def rows(stream):
         for pos, row, error in records(extents[stream], hashes):
@@ -171,31 +189,43 @@ def read_run(directory, policy, hashes, complete, attempts, exclusions, names):
                 yield pos, row
 
     # Read reference metadata once and check enrolled originals before validating rows.
-    schema_file, parent_file = (directory / filename for filename in ("feature_schema.json", "parent_manifest.json"))
-    schema, manifest = (pinned_object(file) for file in (schema_file, parent_file))
+    schema = pinned_object(directory / "feature_schema.json")
+    if not expanded:
+        parent_file = directory / "parent_manifest.json"
+        manifest = pinned_object(parent_file)
     require(schema == data.SCHEMA and manifest["config"]["schema_sha256"] == schema["sha256"]
             and manifest["config"]["policy"] == data.POLICY, "Unrecognized PE schema or source policy")
-    census["worker_sha256"] = manifest["worker_sha256"]
-    anchored = policy.historical_inputs
-    for saved_path, sha in manifest["inputs"].items():
-        key = saved_path.replace("\\", "/")
-        require(anchored.get(key, anchored.get(key.split("/PI-B&B/")[-1])) == sha,
-                f"Unverified historical source input {saved_path}")
-    required_inputs = ("data/catalog.csv", "results/pi_depth1_cross_size_2h_v1/benchmark_manifest.json",
-                       "results/pi_depth1_students_v1/solver_benchmark_manifest.json")
-    require(all(anchored[key] in manifest["inputs"].values() for key in required_inputs)
-            and policy.evidence[policy.split] in manifest["inputs"].values(),
-            "Required frozen source inputs are missing")
+    if expanded:
+        census["worker_sha256"] = manifest["solver_build"]["sha256"]
+        for name, sha in enrollment["inputs"].items():
+            path = data.SOURCE / name
+            hashes[path] = dict(sha256=sha)
+        parents = enrollment["parents"]
+    else:
+        census["worker_sha256"] = manifest["worker_sha256"]
+        anchored = policy.historical_inputs
+        for saved_path, sha in manifest["inputs"].items():
+            key = saved_path.replace("\\", "/")
+            require(anchored.get(key, anchored.get(key.split("/PI-B&B/")[-1])) == sha,
+                    f"Unverified historical source input {saved_path}")
+        required_inputs = ("data/catalog.csv", "results/pi_depth1_cross_size_2h_v1/benchmark_manifest.json",
+                           "results/pi_depth1_students_v1/solver_benchmark_manifest.json")
+        require(all(anchored[key] in manifest["inputs"].values() for key in required_inputs)
+                and policy.evidence[policy.split] in manifest["inputs"].values(),
+                "Required frozen source inputs are missing")
+        parents = manifest["parents"]
     enrolled = {}
-    for parent in manifest["parents"]:
+    for parent in parents:
         key = parent["original_instance_id"]
         require(key not in enrolled, f"Duplicate original enrolled {key}")
         try:
-            enrolled[key] = (parent, policy.check_parent(parent))
+            if expanded:
+                require(parent == expected_parents[key], "Expanded parent differs from the frozen roster")
+            enrolled[key] = (parent, "train" if expanded else policy.check_parent(parent))
         except ERRORS as exc:
             exclude(exclusions, source, "parent_manifest.json", {"file": path_id(parent_file)},
                     {"parent": parent}, "unsafe_original_identity", str(exc))
-    census["enrolled_parents"] = len(manifest["parents"])
+    census["enrolled_parents"] = len(parents)
 
     invocation_rows = {}
     for _, row in rows(INVOCATIONS):
@@ -222,10 +252,11 @@ def read_run(directory, policy, hashes, complete, attempts, exclusions, names):
             require(list(requested) == operation["state_ids"] and requested.keys() == operation["caps"].keys()
                     and len(requested) == len(operation["request"]["states"]), "Invalid evaluation request ledger")
             evaluation_states[operation["operation_id"]] = requested
-    invocation_cohorts = invocation_modes(invocation_rows, invocation_caps)
+    invocation_cohorts = (dict.fromkeys(invocation_rows, "production") if expanded else
+                          invocation_modes(invocation_rows, invocation_caps))
     unlogged = {op["invocation_id"] for event in (begins, ends) for op in event.values()} - invocation_rows.keys()
     census["operations_invocations_without_command"] = len(unlogged)
-    cohorts = set(invocation_cohorts.values()) | ({"unclassified"} if unlogged else set())
+    cohorts = {"production"} if expanded else set(invocation_cohorts.values()) | ({"unclassified"} if unlogged else set())
     cohort = next(iter(cohorts)) if len(cohorts) == 1 else "mixed" if cohorts else "unclassified"
     census["cohort"] = cohort
     summary_file, budget_file = directory / "summary.json", directory / "budget.json"
@@ -256,12 +287,26 @@ def read_run(directory, policy, hashes, complete, attempts, exclusions, names):
 
     snapshots = {}
     ambiguous_snapshots = set()
+    if expanded:
+        for pos, row in rows(QUARANTINE):
+            if row["reason"] in {"CONFLICT", "INVALID_SNAPSHOT"}:
+                ambiguous_snapshots.add(row["state_id"])
+            if row["reason"] in {"CONFLICT", "INVALID_SNAPSHOT", "INVALID_VECTOR"}:
+                exclude(exclusions, source, QUARANTINE, pos, row["observation"],
+                        "invalid_snapshot" if row["reason"] == "INVALID_SNAPSHOT" else "invalid_vector",
+                        row.get("error", row["reason"]))
     for pos, row in rows(SNAPSHOTS):
         try:
             parent, fold = enrolled[row["parent"]["original_instance_id"]]
             require(parent == row["parent"], "Snapshot parent differs from the source manifest")
             op = row["operation_id"]
             trajectory_source = validate_snapshot(row, parent, begins[op], ends[op])
+            if expanded:
+                require(row["schema_version"] == SCHEMA_VERSION and row["trajectory_source"] == SOURCE
+                        and row["pipeline_variant"] == PIPELINE
+                        and row["snapshot_sha256"] == snapshot_hash(row["snapshot"])
+                        and row["state_key"] == semantic_key(parent, row["snapshot"]),
+                        "Invalid expanded snapshot identity")
             # Repeated capture of the same replay state can have different visit provenance.
             snap_key = row["state_id"], op
             require(snap_key not in snapshots, "Duplicate snapshot in a collection operation")
@@ -290,8 +335,20 @@ def read_run(directory, policy, hashes, complete, attempts, exclusions, names):
                 seen_attempts.add((key, op))
                 require(key not in ambiguous_snapshots, "Canonical state has an invalid snapshot observation")
                 saved, fold, trajectory_source = snapshots[key, row["operation_id"]]
-                first = validate_label(row, saved, begins[op], ends[op], stream, evaluation_states[op][key])
-                row_cohort = invocation_cohorts.get(row["evaluation_invocation_id"], "unclassified")
+                first = validate_label(row, saved, begins[op], ends[op], stream, evaluation_states[op][key],
+                                       require_teacher_job=not expanded)
+                if expanded:
+                    require(all(row[field] == saved[field] for field in ("schema_version", "trajectory_source",
+                            "pipeline_variant", "state_key", "snapshot_sha256"))
+                            and row["solver_build"] == begins[op]["solver_build"] == manifest["solver_build"]
+                            and row["evaluation_configuration"] == EVALUATION_CONFIG,
+                            "Invalid expanded vector provenance")
+                    if stream == COMPLETE:
+                        require(row["validation_status"] == "VERIFIED" and 0 <= row["native_vector_total_wall_s"] < row["vector_cap_s"]
+                                and all(candidate["Q_PE"] >= 1 for candidate in row["candidates"])
+                                and all(row[field] == value for field, value in label_fields(row).items()),
+                                "Expanded label metrics or whole-vector cap failed verification")
+                row_cohort = "production" if expanded else invocation_cohorts.get(row["evaluation_invocation_id"], "unclassified")
                 first_or_reconstructed = first if first is not None else saved["snapshot"]["remaining"][0]
                 attempt = attempt_metrics(row, first_or_reconstructed, source, row_cohort, trajectory_source, stream)
                 if stream == CENSORED:
@@ -330,10 +387,21 @@ def read_run(directory, policy, hashes, complete, attempts, exclusions, names):
 
 
 def main():
+    global OUTPUT
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--train-extension", type=Path, default=data.DEFAULT_EXTENSION)
     parser.add_argument("--reserved-manifest", type=Path, default=data.DEFAULT_RESERVED)
+    parser.add_argument("--expanded-train", type=Path, action="append", default=[],
+                        help="Also audit an expanded standalone TRAIN archive")
+    parser.add_argument("--output-dir", type=Path, default=HERE)
     args = parser.parse_args()
+    OUTPUT = args.output_dir.resolve()
+    expanded = {path.resolve() for path in args.expanded_train}
+    if expanded and OUTPUT == HERE:
+        parser.error("--expanded-train requires a separate --output-dir")
+    if OUTPUT in expanded or (OUTPUT / "label_commit.json").exists() or (OUTPUT / "commit_ledger.json").exists():
+        parser.error("Audit output cannot be a campaign archive")
+    OUTPUT.mkdir(parents=True, exist_ok=True)
     for path, default in ((args.train_extension, data.DEFAULT_EXTENSION), (args.reserved_manifest, data.DEFAULT_RESERVED)):
         if path != default and not path.is_file():
             parser.error(f"Missing approval manifest {path}")
@@ -360,12 +428,14 @@ def main():
     for stream in (COMPLETE, CENSORED, SNAPSHOTS):
         directories.update(path.parent for path in ONLINE.rglob(f"{Path(stream).stem}*.jsonl")
                            if path.name == stream or path.name.startswith(f"{Path(stream).stem}.part-"))
+    directories = {directory for directory in directories if not (directory / "commit_ledger.json").exists()} | expanded
     for directory in sorted(directories) if policy else ():
         run_complete, run_attempts = defaultdict(list), []
         try:
-            census.append(read_run(directory, policy, hashes, run_complete, run_attempts, exclusions, names))
+            census.append(read_run(directory, policy, hashes, run_complete, run_attempts, exclusions, names,
+                                   expanded=directory in expanded))
         except ERRORS as exc:
-            issues.append(dict(kind="unverified_source", source=directory.relative_to(ONLINE).as_posix(),
+            issues.append(dict(kind="unverified_source", source=path_id(directory),
                                detail=str(exc)))
         else:
             attempts.extend(run_attempts)
@@ -479,7 +549,7 @@ def main():
     write_csv("split_coverage.csv", coverage)
     write_csv("group_summary.csv", groups)
     write_csv("feature_correlations.csv", correlations)
-    plotted, plot_error = plots(HERE, states, groups, attempts)
+    plotted, plot_error = plots(OUTPUT, states, groups, attempts)
     write_json("audit_manifest.json", dict(format="pe_e11_audit_v1", study_status=study, sources=census,
         inputs=data_files, input_hashes_rechecked=True, inputs_unchanged=not any(
             i["kind"] == "input_changed_during_audit" for i in issues), issues=issues, features=data.SCHEMA,
@@ -491,7 +561,7 @@ def main():
                     committed_censored=sum(s["committed_censored_rows"] for s in census),
                     excluded=dict(Counter(row["reason"] for row in exclusions)), training_rows=len(training)),
         plots=plotted, plot_blocker=plot_error))
-    render(HERE, study, states, groups, correlations, census, coverage, exclusions, issues, training, plotted, plot_error)
+    render(OUTPUT, study, states, groups, correlations, census, coverage, exclusions, issues, training, plotted, plot_error)
     print(f"{study} | {len(states)} unique complete | {len(training)} training rows | {len(issues)} integrity issues")
     return 2 if issues else 0
 

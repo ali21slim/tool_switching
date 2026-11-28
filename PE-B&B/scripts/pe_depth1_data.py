@@ -79,6 +79,23 @@ def alias_closure(ids, hashes, catalog, aliases):
     return found
 
 
+def frozen_folds(split, benchmark, freeze):
+    freeze(benchmark)
+    bench = a1.read(benchmark)
+    if freeze(split) != bench["input_hashes"][a1.rel(DEFAULT_SPLIT)]:
+        raise ValueError("Split does not match the frozen E11 benchmark")
+    folds, states = {}, set()
+    for row in csv_rows(split):
+        key, parent, fold = row["state_id"], row["original_instance_id"], row["split"]
+        if (fold not in {"train", "validation", "test"} or key in states
+                or folds.setdefault(parent, fold) != fold):
+            raise ValueError("Invalid E11 state or conflicting original assignment")
+        states.add(key)
+    if not folds or {key for key, fold in folds.items() if fold == "test"} != set(bench["original_instances"]):
+        raise ValueError("E11 test assignments differ from the frozen benchmark")
+    return folds
+
+
 def parent_catalog(split, extension=None, reserved=None, check=lambda: None):
     """Verify the frozen E11 inputs and explicitly assigned new training originals."""
     evidence = {}
@@ -93,20 +110,7 @@ def parent_catalog(split, extension=None, reserved=None, check=lambda: None):
 
     results = SOURCE / "results"
     benchmark = results / "pi_depth1_students_v1/solver_benchmark_manifest.json"
-    freeze(benchmark)
-    bench = a1.read(benchmark)
-    if freeze(split) != bench["input_hashes"][a1.rel(DEFAULT_SPLIT)]:
-        raise ValueError("Split does not match the frozen E11 benchmark")
-    folds, states = {}, set()
-    for row in csv_rows(split):
-        key, parent, fold = row["state_id"], row["original_instance_id"], row["split"]
-        if key in states or folds.setdefault(parent, fold) != fold:
-            raise ValueError("Duplicate E11 state or conflicting original assignment")
-        states.add(key)
-    test = {key for key, fold in folds.items() if fold == "test"}
-    if test != set(bench["original_instances"]) or Counter(folds.values()) != {
-            "train": 472, "validation": 102, "test": 100}:
-        raise ValueError("E11 partitions differ from the frozen benchmark")
+    folds = frozen_folds(split, benchmark, freeze)
 
     cross = results / "pi_depth1_cross_size_2h_v1"
     freeze(cross / "benchmark_manifest.json")
@@ -263,7 +267,7 @@ def validate_snapshot(parent, snapshot):
         raise ValueError("Malformed published PE snapshot")
 
 
-def validate_vector(row, saved):
+def validate_vector(row, saved, *, require_teacher_job=True):
     parent, snapshot = saved["parent"], saved["snapshot"]
     remaining = snapshot["remaining"]
     candidates = row["candidates"]
@@ -275,7 +279,8 @@ def validate_vector(row, saved):
         raise ValueError("Invalid complete candidate vector or replay parity failure")
     costs = [item["Q_PE"] for item in candidates]
     ties = sorted(j for j, cost in zip(remaining, costs) if cost == min(costs))
-    if row["minimizers"] != ties or row["teacher_job"] != (remaining[0] if remaining[0] in ties else ties[0]):
+    expected_teacher = remaining[0] if remaining[0] in ties else ties[0]
+    if row["minimizers"] != ties or (require_teacher_job and row.get("teacher_job") != expected_teacher):
         raise ValueError("Invalid exact minimizer set")
     expected = features(parent, snapshot)
     jobs = tools(SOURCE / parent["normalized_path"], parent["canonical_sha256"])

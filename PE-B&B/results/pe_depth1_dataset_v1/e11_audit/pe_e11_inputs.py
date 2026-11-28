@@ -79,7 +79,7 @@ class SplitPolicy:
         self.evidence = {Path(path): sha for path, sha in evidence.items()}
         self.historical_inputs = {path.as_posix(): sha for path, sha in self.evidence.items()}
         self.historical_inputs.update({path.relative_to(SOURCE).as_posix(): sha
-                                       for path, sha in self.evidence.items() if path.is_relative_to(SOURCE)})
+                                       for path, sha in self.evidence.items() if SOURCE in path.parents})
         self.split = split
         self.folds = {}
         self.issues = []
@@ -242,7 +242,8 @@ def validate_snapshot(row, parent, operation, end):
             and row["trajectory_id"] == operation["trajectory_id"] == trajectory_id(parent, row["seed"])
             and request["instance"] == parent["normalized_path"] and request["mode"] == "collect"
             and r in request["remaining_sizes"]
-            and ("collection" in end or end.get("reason") == "CONTROLLER_INTERRUPTED")
+            and ("collection" in end or end.get("reason") in
+                 {"CONTROLLER_INTERRUPTED", "GLOBAL_DEADLINE", "PARENT_CONTROLLER_TIMEOUT"})
             and row["source_policy"] == "published_PE"
             and row["objective_convention"] == data.OBJECTIVE, "Unverified published_PE collection provenance")
     # This archived collector calls solve(opts) with no preprocessed incumbent.
@@ -273,7 +274,7 @@ def validate_snapshot(row, parent, operation, end):
     return "original_order"
 
 
-def validate_label(row, saved, evaluation, end, stream, request_state=None):
+def validate_label(row, saved, evaluation, end, stream, request_state=None, *, require_teacher_job=True):
     require(all(row[key] == saved[key] for key in META) and type(row["r"]) is int,
             "Label disagrees with committed snapshot")
     status = "COMPLETE" if stream == COMPLETE else "CENSORED"
@@ -306,14 +307,18 @@ def validate_label(row, saved, evaluation, end, stream, request_state=None):
             candidates = row["candidates"]
             require(isinstance(candidates, list) and all(type(c["job"]) is int
                     and isinstance(c["proof_status"], str) and c["proof_status"] for c in candidates)
-                    and [c["job"] for c in candidates] == snapshot["remaining"][:len(candidates)]
-                    and (len(candidates) < len(snapshot["remaining"])
-                         or candidates[-1]["proof_status"] != "SUBTREE_COMPLETE"),
+                    and [c["job"] for c in candidates] == snapshot["remaining"][:len(candidates)],
                     "Invalid censored probe sequence")
+            if len(candidates) == len(snapshot["remaining"]) and candidates[-1]["proof_status"] == "SUBTREE_COMPLETE":
+                late = row["failure_reason"] == "NATIVE_BATCH_TIME_LIMIT" or (
+                    row["failure_reason"] == "VECTOR_TIME_LIMIT" and
+                    row["native_vector_total_wall_s"] >= row["vector_cap_s"])
+                require(evaluation["request"].get("expanded_timing") is True and late,
+                        "Censor record includes a complete vector within its cap")
         return None
     require(row["failure_reason"] == "" and row.get("parity", True) is True,
             "Complete vector reports a failure")
-    data.validate_vector(row, saved)
+    data.validate_vector(row, saved, require_teacher_job=require_teacher_job)
     require(all(c["Q_PE"] < 1 << 64 for c in row["candidates"]), "Node count exceeds native uint64")
     return first
 

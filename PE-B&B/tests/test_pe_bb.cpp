@@ -449,6 +449,21 @@ void controls() {
         const auto cold = solver.depth1(parent, {}, 5., {}, false, [&](const auto& p) { cold_trace.push_back(p); });
         require(batch_trace == cold_trace && batch.trials.size() == parent.remaining().size(),
                 "prepared replay reordered or dropped a descendant");
+        std::size_t cursor = 0;
+        for (const auto& trial : batch.trials) {
+            require(batch_trace.at(cursor) == parent.prefix(), "replay did not count the captured parent");
+            Sequence expected_children{trial.job};
+            for (int job : parent.remaining())
+                if (job != trial.job) expected_children.push_back(job);
+            Sequence actual_children;
+            const auto end = cursor + trial.result.search_nodes;
+            for (++cursor; cursor < end; ++cursor) {
+                const auto& visit = batch_trace.at(cursor);
+                if (visit.size() == parent.prefix().size() + 1) actual_children.push_back(visit.back());
+            }
+            require(actual_children == expected_children, "override did not visit first child once, then frozen siblings");
+        }
+        require(cursor == batch_trace.size(), "node counts do not partition the complete replay trace");
         auto reversed_trials = parent.remaining();
         std::reverse(reversed_trials.begin(), reversed_trials.end());
         const auto reverse_batch = solver.depth1(parent, {}, 5., reversed_trials);

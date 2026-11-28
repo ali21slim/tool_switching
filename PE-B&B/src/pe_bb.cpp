@@ -30,9 +30,21 @@ static double cpu_seconds() {
         return (std::uint64_t(time.dwHighDateTime) << 32) | time.dwLowDateTime;
     };
     return (ticks(kernel) + ticks(user)) * 1e-7;
+#elif defined(CLOCK_THREAD_CPUTIME_ID)
+    timespec time{};
+    if (clock_gettime(CLOCK_THREAD_CPUTIME_ID, &time) == 0) return time.tv_sec + time.tv_nsec * 1e-9;
+    return double(std::clock()) / CLOCKS_PER_SEC;
 #else
     return double(std::clock()) / CLOCKS_PER_SEC;
 #endif
+}
+
+static std::uint64_t cpu_cycles() {
+#ifdef _WIN32
+    ULONG64 ticks = 0;
+    if (QueryThreadCycleTime(GetCurrentThread(), &ticks)) return ticks;
+#endif
+    return 0;
 }
 
 static std::size_t words(int count) { return (std::size_t(count) + 63) / 64; }
@@ -603,7 +615,8 @@ private:
             measure(result.profile.state_s, [&] { pop(job); });
         };
 
-        const bool capture = options.on_snapshot && (!options.capture_if || options.capture_if(prefix));
+        const bool capture = options.on_snapshot && result.search_nodes > options.capture_after_visit &&
+            (!options.capture_if || options.capture_if(prefix));
         if (capture || options.child_order) {
             const auto begin = options.profile_snapshots ? Clock::now() : Clock::time_point{};
             const auto state = measure(result.profile.snapshot_s, [&] { return snapshot(cost, bound); });
@@ -768,6 +781,7 @@ VectorReplay Solver::depth1(const Snapshot& parent, const Limits& vector_limits,
     using detail::Clock;
     const auto start = Clock::now();
     const auto cpu = detail::cpu_seconds();
+    const auto cycles = detail::cpu_cycles();
     if (parent.model_ != model_ || parent.remaining().size() < 2 ||
         !std::isfinite(vector_limits.seconds) || vector_limits.seconds < 0 ||
         !std::isfinite(candidate_seconds) || candidate_seconds < 0)
@@ -808,6 +822,8 @@ VectorReplay Solver::depth1(const Snapshot& parent, const Limits& vector_limits,
     }
     vector.elapsed_wall_s = elapsed();
     vector.search_cpu_s = detail::cpu_seconds() - cpu;
+    const auto end_cycles = detail::cpu_cycles();
+    if (cycles && end_cycles >= cycles) vector.search_cpu_cycles = end_cycles - cycles;
     return vector;
 }
 } // namespace paper_ssp::pe

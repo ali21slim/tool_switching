@@ -80,6 +80,7 @@ struct Options {
     bool profile_snapshots = false;
     // Filter on the current prefix before copying an owning snapshot.
     std::function<bool(const Sequence&)> capture_if;
+    std::uint64_t capture_after_visit = 0;
     std::function<void(const Snapshot&)> on_snapshot;
     // Empty callback uses the baseline. A callback must return a full permutation
     // of remaining(). It receives the original reference order, regardless of UB updates.
@@ -117,6 +118,7 @@ struct VectorReplay {
     std::vector<CandidateReplay> trials;
     double elapsed_wall_s = 0;
     double search_cpu_s = 0;
+    std::uint64_t search_cpu_cycles = 0;
 };
 
 using CandidateFeatures = std::vector<std::vector<Objective>>;

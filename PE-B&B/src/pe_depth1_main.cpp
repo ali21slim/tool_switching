@@ -24,7 +24,7 @@ double elapsed(Clock::time_point begin) {
 J real(double value) {
     char buffer[64];
     const auto encoded = std::to_chars(buffer, buffer + sizeof(buffer), value,
-                                       std::chars_format::general, 12);
+                                       std::chars_format::general, std::numeric_limits<double>::max_digits10);
     if (encoded.ec != std::errc{}) throw std::runtime_error("cannot encode timing");
     J out;
     out.type = J::Number;
@@ -142,6 +142,7 @@ void collect(const pe::Solver& solver, const pe::Sequence& sizes, int n, const J
         }
     }
     std::vector<pe::Snapshot> saved;
+    if (request.o.count("after_visit")) opts.capture_after_visit = request.at("after_visit").u();
     std::size_t filled = 0;
     opts.limits.stop_requested = [&] { return stopped() || filled == buckets; };
     opts.capture_if = [&](const auto& prefix) {
@@ -181,6 +182,7 @@ bool proven(const pe::VectorReplay& vector, std::size_t r) {
 
 void evaluate(const pe::Solver& solver, const J& request) {
     const bool parity = request.o.count("parity") && request.at("parity").b();
+    const bool expanded = request.o.count("expanded_timing") && request.at("expanded_timing").b();
     const double candidate_seconds = seconds(request.at("candidate_seconds"));
     const auto batch_start = Clock::now();
     const double batch_cap = request.o.count("seconds") ? seconds(request.at("seconds")) : 900;
@@ -199,10 +201,14 @@ void evaluate(const pe::Solver& solver, const J& request) {
             cap.seconds = std::max(0., std::min(requested_cap, batch_remaining) - elapsed(begun));
             cap.stop_requested = stopped;
             const auto result = solver.depth1(state, cap, candidate_seconds);
+            const auto total_wall_s = elapsed(begun);
             auto candidates = J::array();
             double search_s = 0;
-            const bool complete = proven(result, state.remaining().size());
+            const bool all_proven = proven(result, state.remaining().size());
+            const bool complete = all_proven && (!expanded || total_wall_s < std::min(requested_cap, batch_remaining));
             std::string reason;
+            if (all_proven && !complete)
+                reason = batch_remaining < requested_cap ? "NATIVE_BATCH_TIME_LIMIT" : "VECTOR_TIME_LIMIT";
             pe::Sequence ties;
             auto best = std::numeric_limits<std::uint64_t>::max();
             for (std::size_t index = 0; index < result.trials.size(); ++index) {
@@ -237,6 +243,14 @@ void evaluate(const pe::Solver& solver, const J& request) {
                 {"candidates", std::move(candidates)}, {"feature_s", real(feature_s)},
                 {"native_search_cpu_s", real(result.search_cpu_s)}, {"native_search_wall_s", real(search_s)},
                 {"native_vector_wall_s", real(result.elapsed_wall_s)}});
+            if (expanded) {
+                out["native_vector_total_wall_s"] = real(total_wall_s);
+                if (result.search_cpu_cycles)
+                    out["native_search_cpu_cycles"] = result.search_cpu_cycles;
+                // CPU time accounting can stay flat for a short replay.
+                if (!result.search_cpu_s) out["native_search_cpu_s"] = J{};
+                if (!complete && !result.trials.empty()) out["stopped_candidate"] = result.trials.back().job;
+            }
             if (complete) {
                 const auto baseline = state.remaining().front();
                 std::sort(ties.begin(), ties.end());

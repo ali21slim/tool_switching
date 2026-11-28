@@ -37,20 +37,26 @@ def writer(path):
 class Store:
     """One atomic offset ledger commits all affected append-only streams."""
 
+    ledger = "label_commit.json"
+    streams = STREAMS
+
     def __init__(self, directory, *, recover=False, check=lambda: None):
         self.directory = directory
-        self.path = directory / "label_commit.json"
+        self.path = directory / self.ledger
         if not self.path.exists():
-            if not recover or any((directory / name).exists() for name in STREAMS):
+            if not recover or any((directory / name).exists() for name in self.streams):
                 raise ValueError("Missing label commit ledger")
-            shared.durable_save(self.path, dict.fromkeys(STREAMS, 0))
+            shared.durable_save(self.path, dict.fromkeys(self.streams, 0))
         self.offsets = a1.read(self.path)
+        if self.offsets.keys() != set(self.streams):
+            raise ValueError("Unexpected commit ledger streams")
         self.poisoned = False
         self.commit_s = 0.
+        self.serialization_s = 0.
         self.records = {}
-        for name in STREAMS:
+        for name in self.streams:
             rows = self.records[name] = []
-            for index, row in enumerate(shared.committed(directory, name)):
+            for index, row in enumerate(shared.committed(directory, name, ledger=self.ledger)):
                 if index % 256 == 0:
                     check()
                 rows.append(row)
@@ -68,7 +74,7 @@ class Store:
         self.active = {}
         self.collected = set()
         self.calibration = defaultdict(list)
-        for name in (SNAPSHOTS, OPERATIONS, COMPLETE, CENSORED):
+        for name in self.streams:
             for index, row in enumerate(self.records[name]):
                 if index % 256 == 0:
                     check()
@@ -112,7 +118,10 @@ class Store:
                 if stream.tell() != offsets[name]:
                     raise ValueError("Archive changed outside its writer lock")
                 for row in rows:
-                    stream.write((json.dumps(row, separators=(",", ":"), allow_nan=False) + "\n").encode())
+                    serialize = time.monotonic()
+                    encoded = (json.dumps(row, separators=(",", ":"), allow_nan=False) + "\n").encode()
+                    self.serialization_s += time.monotonic() - serialize
+                    stream.write(encoded)
                 stream.flush()
                 os.fsync(stream.fileno())
                 offsets[name] = stream.tell()
@@ -129,17 +138,21 @@ class Store:
 class Budget:
     """A renewable prepaid wall-time lease survives process termination."""
 
-    def __init__(self, path, limit, *, began=None):
+    def __init__(self, path, limit, *, began=None, reserve=None, extend=False):
         self.path = path
         self.clock = time.monotonic
         self.start = self.clock() if began is None else began
         previous = a1.read(path) if path.exists() else {"limit_s": limit, "charged_s": 0.}
         self.limit = previous["limit_s"]
+        if extend and limit is not None and limit > self.limit:
+            self.limit = limit
         if limit is not None and limit != self.limit:
             raise ValueError("Resume must keep the original global wall budget")
         self.base = previous["charged_s"]
         self.deadline = self.start + max(0., self.limit - self.base)
-        self.work_deadline = max(self.start, self.deadline - min(3., (self.deadline - self.start) / 5))
+        reserve = min(3., (self.deadline - self.start) / 5) if reserve is None else reserve
+        self.reserve = reserve
+        self.work_deadline = max(self.start, self.deadline - reserve)
         self.processes = set()
         self.finished = threading.Event()
         self.lease = self.start
@@ -159,6 +172,13 @@ class Budget:
         self.tick()
         if self.clock() >= self.work_deadline:
             raise shared.BudgetExpired
+
+    def prepare_shutdown(self):
+        """Keep the prepaid watchdog lease open for final commits and reporting."""
+        until = min(self.deadline, self.clock() + self.reserve)
+        if until > self.lease:
+            self.save(until, True)
+            self.lease = until
 
     def track(self, process):
         self.processes.add(process)

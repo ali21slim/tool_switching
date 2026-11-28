@@ -92,9 +92,9 @@ def archive_paths(path):
     return parts
 
 
-def committed_extent(directory, name, *, legacy=False):
+def committed_extent(directory, name, *, legacy=False, ledger="label_commit.json"):
     """Resolve the files and their shared durable byte offset."""
-    ledger = directory / "label_commit.json"
+    ledger = directory / ledger
     path = directory / name
     parts = archive_paths(path)
     size = sum(part.stat().st_size for part in parts)
@@ -129,9 +129,9 @@ def committed_lines(parts, offset):
         raise ValueError("Committed archive was truncated while it was being read")
 
 
-def committed(directory, name, *, legacy=False):
+def committed(directory, name, *, legacy=False, ledger="label_commit.json"):
     """Read through the durable byte offset. The two legacy archives use EOF."""
-    for line in committed_lines(*committed_extent(directory, name, legacy=legacy)):
+    for line in committed_lines(*committed_extent(directory, name, legacy=legacy, ledger=ledger)):
         yield json.loads(line)
 
 
