@@ -3,10 +3,17 @@
 #include <algorithm>
 #include <chrono>
 #include <cmath>
+#include <ctime>
 #include <numeric>
 #include <stdexcept>
 #include <type_traits>
 #include <utility>
+#ifdef _WIN32
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#endif
 
 namespace paper_ssp::pe {
 namespace detail {
@@ -14,6 +21,19 @@ using Word = std::uint64_t;
 using Bits = std::vector<Word>;
 using Clock = std::chrono::steady_clock;
 struct Stop { Status status; };
+
+static double cpu_seconds() {
+#ifdef _WIN32
+    FILETIME creation, exit, kernel, user;
+    if (!GetProcessTimes(GetCurrentProcess(), &creation, &exit, &kernel, &user)) return 0;
+    const auto ticks = [](FILETIME time) {
+        return (std::uint64_t(time.dwHighDateTime) << 32) | time.dwLowDateTime;
+    };
+    return (ticks(kernel) + ticks(user)) * 1e-7;
+#else
+    return double(std::clock()) / CLOCKS_PER_SEC;
+#endif
+}
 
 static std::size_t words(int count) { return (std::size_t(count) + 63) / 64; }
 static Word bit(int index) { return Word{1} << (index % 64); }
@@ -332,6 +352,34 @@ public:
         return tools;
     }
 
+    CandidateFeatures features(const Snapshot& state) const {
+        const auto& in = model.instance;
+        const auto& prefix = state.prefix();
+        const auto& remaining = state.remaining();
+        const auto* last = prefix.empty() ? nullptr : model.mask(prefix.back());
+        const auto* current = prefix.empty() ? nullptr : magazine(prefix.size() - 1);
+        CandidateFeatures rows;
+        rows.reserve(remaining.size());
+        for (std::size_t rank = 0; rank < remaining.size(); ++rank) {
+            const int job = remaining[rank];
+            const auto* required = model.mask(job);
+            int last_overlap = 0, prefix_overlap = 0, magazine_overlap = 0;
+            for (std::size_t w = 0; w < model.tool_words; ++w) {
+                if (last) last_overlap += popcount(required[w] & last[w]);
+                prefix_overlap += popcount(required[w] & prefix_tools[w]);
+                if (current) magazine_overlap += popcount(required[w] & current[w]);
+            }
+            Objective shared_uses = 0;
+            for (int tool : model.tools[job]) shared_uses += remaining_counts[tool] - 1;
+            const int cardinality = static_cast<int>(model.tools[job].size());
+            rows.push_back({in.n, in.m, in.c, static_cast<int>(prefix.size()),
+                static_cast<int>(remaining.size()), cardinality, last_overlap, prefix_overlap,
+                magazine_overlap, cardinality - magazine_overlap, static_cast<int>(rank), shared_uses,
+                state.prefix_objective(), state.lower_bound(), state.incumbent().objective, model.root_bound});
+        }
+        return rows;
+    }
+
 private:
     const Word* magazine(std::size_t p) const {
         return magazines.data() + (shared_magazine ? 0 : p * model.tool_words);
@@ -367,7 +415,7 @@ public:
                 result.best = parent->incumbent();
                 reference = parent->reference_order();
                 order_seen.resize(rank.size());
-                validate_children(*replay_order, parent->remaining());
+                if (replay_order) validate_children(*replay_order, parent->remaining());
             } else if (initial) {
                 validate_order(*model, initial->sequence, true);
                 if (work.witness_cost(initial->sequence) != initial->objective)
@@ -397,6 +445,46 @@ public:
             result.error = error.what();
         } catch (...) {
             result.error = "unexpected PE search error";
+        }
+        result.elapsed_wall_s = elapsed();
+        return std::move(result);
+    }
+
+    void prepare_parent(const Snapshot& parent) {
+        prepared = model->instance.n <= 64 && model->instance.m <= 64;
+        reference = parent.reference_order();
+        for (int k = 0; k < model->instance.n; ++k) {
+            rank[reference[k]] = k;
+            remaining_ranks[k / 64] |= bit(k);
+        }
+        for (int job : parent.prefix()) push(job);
+    }
+
+    Result replay_prepared(const Snapshot& parent, int first, Clock::time_point begun) {
+        start = begun;
+        result = {};
+        result.best = parent.incumbent();
+        try {
+            check_stop();
+            if (!options.limits.nodes) throw Stop{Status::NodeLimit};
+            // The saved parent already passed KTNS, L4 and dominance with
+            // this incumbent. Its visit and branch still count.
+            ++result.search_nodes;
+            ++result.branched_nodes;
+            if (options.on_visit) options.on_visit(prefix);
+            const auto visit = [&](int job) {
+                push(job);
+                dfs();
+                pop(job);
+            };
+            visit(first);
+            for (int job : parent.remaining())
+                if (job != first) visit(job);
+            check_stop();
+            result.status = Status::SubtreeComplete;
+        } catch (const Stop& stop) {
+            // An interrupted vector ends immediately. Its workspace is discarded.
+            result.status = stop.status;
         }
         result.elapsed_wall_s = elapsed();
         return std::move(result);
@@ -470,7 +558,9 @@ private:
     }
 
     void dfs(const Sequence* replay_order = nullptr) {
-        check_stop();
+        // Completed replays still check at exit. Sampling the clock in small
+        // batches removes a system call from most nodes of the teacher hot path.
+        if (!prepared || (result.search_nodes & 15) == 0) check_stop();
         if (result.search_nodes == options.limits.nodes) throw Stop{Status::NodeLimit};
         ++result.search_nodes;
         if (options.on_visit) options.on_visit(prefix);
@@ -515,8 +605,11 @@ private:
 
         const bool capture = options.on_snapshot && (!options.capture_if || options.capture_if(prefix));
         if (capture || options.child_order) {
+            const auto begin = options.profile_snapshots ? Clock::now() : Clock::time_point{};
             const auto state = measure(result.profile.snapshot_s, [&] { return snapshot(cost, bound); });
             if (capture) options.on_snapshot(state);
+            if (options.profile_snapshots && !options.profile)
+                result.profile.snapshot_s += std::chrono::duration<double>(Clock::now() - begin).count();
             if (options.child_order) {
                 const Sequence order = options.child_order(state);
                 validate_children(order, state.remaining());
@@ -539,6 +632,7 @@ private:
     Sequence rank, prefix, reference;
     std::vector<bool> order_seen;
     Result result;
+    bool prepared = false;
 };
 } // namespace detail
 
@@ -581,7 +675,18 @@ Result Solver::solve(const Options& options, const std::optional<Incumbent>& ini
 }
 
 Result Solver::resume(const Snapshot& parent, const Sequence& child_order,
-                      const Limits& limits, bool profile) const {
+                      const Limits& limits, bool profile,
+                      const std::function<void(const Sequence&)>& on_visit) const {
+    return replay(parent, &child_order, limits, profile, on_visit);
+}
+
+Result Solver::continue_parent(const Snapshot& parent, const Limits& limits,
+                               const std::function<void(const Sequence&)>& on_visit) const {
+    return replay(parent, nullptr, limits, false, on_visit);
+}
+
+Result Solver::replay(const Snapshot& parent, const Sequence* order, const Limits& limits,
+                      bool profile, const std::function<void(const Sequence&)>& on_visit) const {
     const auto start = detail::Clock::now();
     if (!parent.model_) {
         Result result;
@@ -601,6 +706,108 @@ Result Solver::resume(const Snapshot& parent, const Sequence& child_order,
     options.limits = limits;
     options.dominance = parent.dominance();
     options.profile = profile;
-    return detail::Search(model_, options, start).run({}, &parent, &child_order);
+    options.on_visit = on_visit;
+    return detail::Search(model_, options, start).run({}, &parent, order);
+}
+
+Snapshot Solver::restore(const Sequence& prefix, const Incumbent& incumbent,
+                         const Sequence& reference, Dominance dominance,
+                         CandidateFeatures* features, double* feature_s) const {
+    detail::validate_order(*model_, prefix, false);
+    detail::validate_order(*model_, incumbent.sequence, true);
+    detail::validate_order(*model_, reference, true);
+    // Once the root lower bound is met, no reachable node is ready to branch.
+    if (incumbent.objective <= model_->root_bound)
+        throw std::invalid_argument("incumbent already meets the root bound");
+    detail::Workspace work(*model_);
+    if (work.witness_cost(incumbent.sequence) != incumbent.objective)
+        throw std::invalid_argument("incumbent objective does not match its sequence");
+    std::vector<bool> used(model_->instance.n);
+    for (std::size_t i = 0; i < prefix.size(); ++i) {
+        used[prefix[i]] = true;
+        work.push(prefix[i], static_cast<int>(i));
+    }
+    Snapshot state;
+    state.model_ = model_;
+    state.prefix_ = prefix;
+    state.incumbent_ = incumbent;
+    state.reference_order_ = reference;
+    state.dominance_ = dominance;
+    state.remaining_.reserve(reference.size() - prefix.size());
+    for (int job : reference)
+        if (!used[job]) state.remaining_.push_back(job);
+    if (state.remaining_.size() < 2) throw std::invalid_argument("parent has fewer than two choices");
+    state.prefix_objective_ = work.ktns(prefix);
+    state.lower_bound_ = work.l4(prefix, state.prefix_objective_);
+    if (state.lower_bound_ >= incumbent.objective ||
+        (dominance.proposition5 && work.dominance5(prefix)) ||
+        (dominance.proposition6 && work.dominance6(prefix)))
+        throw std::invalid_argument("parent is pruned");
+    if (features) {
+        const auto begun = feature_s ? detail::Clock::now() : detail::Clock::time_point{};
+        *features = work.features(state);
+        if (feature_s) *feature_s = std::chrono::duration<double>(detail::Clock::now() - begun).count();
+    }
+    return state;
+}
+
+CandidateFeatures Solver::candidate_features(const Snapshot& parent) const {
+    if (parent.model_ != model_) throw std::invalid_argument("snapshot model mismatch");
+    const auto& prefix = parent.prefix();
+    detail::Workspace work(*model_);
+    for (std::size_t i = 0; i < prefix.size(); ++i)
+        work.push(prefix[i], static_cast<int>(i));
+    if (!prefix.empty()) work.ktns(prefix);
+    return work.features(parent);
+}
+
+VectorReplay Solver::depth1(const Snapshot& parent, const Limits& vector_limits,
+                           double candidate_seconds, const Sequence& trial_order,
+                           bool reuse_workspace,
+                           const std::function<void(const Sequence&)>& on_visit) const {
+    using detail::Clock;
+    const auto start = Clock::now();
+    const auto cpu = detail::cpu_seconds();
+    if (parent.model_ != model_ || parent.remaining().size() < 2 ||
+        !std::isfinite(vector_limits.seconds) || vector_limits.seconds < 0 ||
+        !std::isfinite(candidate_seconds) || candidate_seconds < 0)
+        throw std::invalid_argument("invalid depth-1 parent or limits");
+    const auto& trials = trial_order.empty() ? parent.remaining() : trial_order;
+    if (!trial_order.empty() && !std::is_permutation(trials.begin(), trials.end(),
+                             parent.remaining().begin(), parent.remaining().end()))
+        throw std::invalid_argument("trial order must cover all remaining jobs");
+    const auto elapsed = [&] { return std::chrono::duration<double>(Clock::now() - start).count(); };
+    VectorReplay vector;
+    vector.trials.reserve(trials.size());
+    Options options;
+    options.dominance = parent.dominance();
+    options.limits = vector_limits;
+    options.on_visit = on_visit;
+    std::optional<detail::Search> search;
+    if (reuse_workspace) {
+        search.emplace(model_, options, start);
+        search->prepare_parent(parent);
+    }
+    for (int job : trials) {
+        const auto begun = Clock::now();
+        const auto remaining_seconds = std::max(0., vector_limits.seconds - elapsed());
+        const bool vector_limited = remaining_seconds <= candidate_seconds;
+        options.limits.seconds = std::min(candidate_seconds, remaining_seconds);
+        Result result;
+        if (search) {
+            result = search->replay_prepared(parent, job, begun);
+        } else {
+            Sequence order{job};
+            for (int other : parent.remaining())
+                if (other != job) order.push_back(other);
+            result = detail::Search(model_, options, begun).run({}, &parent, &order);
+        }
+        const bool complete = result.status == Status::SubtreeComplete;
+        vector.trials.push_back({job, std::move(result), vector_limited});
+        if (!complete) break;
+    }
+    vector.elapsed_wall_s = elapsed();
+    vector.search_cpu_s = detail::cpu_seconds() - cpu;
+    return vector;
 }
 } // namespace paper_ssp::pe

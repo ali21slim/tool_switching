@@ -430,6 +430,90 @@ void controls() {
                 "interior replay does not match native visits");
     }
     require(solver.resume(*inner, {}).status == pe::Status::Error, "invalid replay order accepted");
+    for (const auto* captured : {&*root, &*inner}) {
+        pe::CandidateFeatures features;
+        const auto parent = solver.restore(captured->prefix(), captured->incumbent(),
+                                           captured->reference_order(), captured->dominance(), &features);
+        require(features == solver.candidate_features(*captured),
+                "prepared feature extraction differs from live snapshot features");
+        require(parent.remaining() == captured->remaining() &&
+                parent.lower_bound() == captured->lower_bound(), "serialized snapshot restoration");
+        std::vector<Sequence> baseline_trace, forced_trace, batch_trace, cold_trace;
+        const auto ordinary = solver.continue_parent(parent, {}, [&](const auto& p) { baseline_trace.push_back(p); });
+        const auto forced = solver.resume(parent, parent.remaining(), {}, false,
+                                          [&](const auto& p) { forced_trace.push_back(p); });
+        require(ordinary.search_nodes == forced.search_nodes && ordinary.best.sequence == forced.best.sequence &&
+                ordinary.best.objective == forced.best.objective && baseline_trace == forced_trace,
+                "baseline force changed the parent continuation");
+        const auto batch = solver.depth1(parent, {}, 5., {}, true, [&](const auto& p) { batch_trace.push_back(p); });
+        const auto cold = solver.depth1(parent, {}, 5., {}, false, [&](const auto& p) { cold_trace.push_back(p); });
+        require(batch_trace == cold_trace && batch.trials.size() == parent.remaining().size(),
+                "prepared replay reordered or dropped a descendant");
+        auto reversed_trials = parent.remaining();
+        std::reverse(reversed_trials.begin(), reversed_trials.end());
+        const auto reverse_batch = solver.depth1(parent, {}, 5., reversed_trials);
+        require(reverse_batch.trials.size() == batch.trials.size(), "reverse candidate vector incomplete");
+        auto order = parent.remaining();
+        std::sort(order.begin(), order.end());
+        auto expected = parent.incumbent().objective;
+        do {
+            auto sequence = parent.prefix();
+            sequence.insert(sequence.end(), order.begin(), order.end());
+            expected = std::min<pe::Objective>(expected, oracle.cost(sequence));
+        } while (std::next_permutation(order.begin(), order.end()));
+        for (std::size_t i = 0; i < batch.trials.size(); ++i) {
+            const auto& current = batch.trials[i];
+            const auto& other = reverse_batch.trials[batch.trials.size() - i - 1];
+            require(current.result.status == pe::Status::SubtreeComplete && current.job == other.job &&
+                    current.result.search_nodes == other.result.search_nodes &&
+                    current.result.search_nodes == cold.trials[i].result.search_nodes &&
+                    current.result.best.sequence == other.result.best.sequence,
+                    "trial order leaked incumbent or workspace state");
+            oracle.check_witness(current.result.best, static_cast<int>(ordinary.best.objective));
+        }
+        // Published dominance can redirect an interior completion to an
+        // ancestor sibling. Check the unrestricted local optimum separately.
+        const auto unrestricted = solver.restore(parent.prefix(), parent.incumbent(),
+                                                  parent.reference_order(), {false, false});
+        const auto exact = solver.depth1(unrestricted, {}, 5.);
+        for (const auto& trial : exact.trials) {
+            require(trial.result.status == pe::Status::SubtreeComplete, "unrestricted oracle replay interrupted");
+            oracle.check_witness(trial.result.best, static_cast<int>(expected));
+        }
+        if (parent.prefix().empty())
+            oracle.check_witness(ordinary.best, static_cast<int>(expected));
+        require(batch.trials.front().result.search_nodes == ordinary.search_nodes,
+                "optimized baseline count differs");
+        pe::Limits zero;
+        zero.seconds = 0.;
+        const auto timed = solver.depth1(parent, zero, 5.);
+        require(timed.trials.size() == 1 && timed.trials.front().vector_limited &&
+                timed.trials.front().result.status == pe::Status::TimeLimit, "vector cap did not censor");
+        const auto candidate_timed = solver.depth1(parent, {}, 0.);
+        require(candidate_timed.trials.size() == 1 && !candidate_timed.trials.front().vector_limited &&
+                candidate_timed.trials.front().result.status == pe::Status::TimeLimit, "candidate cap did not censor");
+        pe::Limits cancelled;
+        cancelled.stop_requested = [] { return true; };
+        require(solver.depth1(parent, cancelled, 5.).trials.front().result.status == pe::Status::Cancelled,
+                "cancelled trial marked complete");
+    }
+    rejects([&] { solver.restore({}, strong, weak.sequence, {}); });
+    rejects([&] { solver.restore({0, 1, 2}, weak, weak.sequence, {}); });
+    const pe::Solver all_fit(make_instance(4, 4, {{}, {}, {}}));
+    rejects([&] { all_fit.restore({0}, {{0, 1, 2}, 0}, {0, 1, 2}, {}); });
+    std::vector<Sequence> isolated;
+    pe::Options isolated_options;
+    isolated_options.on_visit = [&](const auto& p) { isolated.push_back(p); };
+    isolated_options.on_snapshot = [&](const auto& p) {
+        if (p.remaining().size() >= 2) solver.depth1(p, {}, 5.);
+    };
+    const auto isolated_run = solver.solve(isolated_options, weak);
+    std::vector<Sequence> unmodified;
+    isolated_options.on_snapshot = {};
+    isolated_options.on_visit = [&](const auto& p) { unmodified.push_back(p); };
+    solver.solve(isolated_options, weak);
+    require(isolated == unmodified && isolated_run.best.sequence == baseline.best.sequence,
+            "label computation perturbed the live trajectory");
     require(pe::Solver(make_instance(2, 1, {{1}, {0}, {0}, {1}}))
                 .resume(*root, root_children).status == pe::Status::Error, "wrong instance accepted");
     options.child_order = [](const pe::Snapshot& state) { return Sequence(state.remaining().size(), 0); };

@@ -138,7 +138,9 @@ def canonical(parent,prefix):
     # Identity includes every original row/tool, their numeric ordering, capacity and U.
     return digest(dict(instance=parent['canonical_instance_sha256'],U=parent['U'],ordered_prefix=prefix))
 def requirements(path):
-    rows=Path(path).read_text(encoding='ascii').splitlines();need(rows[0]=='SSP1','Noncanonical SSP header')
+    return parse_requirements(Path(path).read_text(encoding='ascii'))
+def parse_requirements(text):
+    rows=text.splitlines();need(rows[0]=='SSP1','Noncanonical SSP header')
     n,m,c=map(int,rows[1].split());matrix=[list(map(int,row.split())) for row in rows[2:]]
     need(len(matrix)==n and all(len(row)==m and all(v in (0,1) for v in row) and sum(row)<=c for row in matrix),'Bad parent incidence')
     return n,m,c,matrix

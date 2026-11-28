@@ -13,6 +13,9 @@ using Sequence = std::vector<int>;
 using Objective = std::int64_t;
 inline constexpr std::string_view policy = "published_PE";
 inline constexpr std::string_view ordering = "initial_incumbent_or_input_order";
+inline constexpr std::string_view depth1_policy = "published_pe_depth1_v1";
+inline constexpr std::string_view node_convention = "visited_parent_included_before_ktns_bound_or_dominance";
+inline constexpr std::string_view feature_version = "pe_state_candidate_v1";
 
 struct Incumbent {
     Sequence sequence;
@@ -74,6 +77,7 @@ struct Options {
     Limits limits;
     Dominance dominance;
     bool profile = false;
+    bool profile_snapshots = false;
     // Filter on the current prefix before copying an owning snapshot.
     std::function<bool(const Sequence&)> capture_if;
     std::function<void(const Snapshot&)> on_snapshot;
@@ -103,6 +107,20 @@ struct Result {
     std::string error;
 };
 
+struct CandidateReplay {
+    int job;
+    Result result;
+    bool vector_limited;
+};
+
+struct VectorReplay {
+    std::vector<CandidateReplay> trials;
+    double elapsed_wall_s = 0;
+    double search_cpu_s = 0;
+};
+
+using CandidateFeatures = std::vector<std::vector<Objective>>;
+
 class Solver {
 public:
     explicit Solver(Instance instance);
@@ -113,9 +131,22 @@ public:
     // replay makes no global proof and permits the same cross-subtree dominance as the
     // original global search.
     Result resume(const Snapshot& parent, const Sequence& child_order,
-                  const Limits& limits = {}, bool profile = false) const;
+                  const Limits& limits = {}, bool profile = false,
+                  const std::function<void(const Sequence&)>& on_visit = {}) const;
+    Result continue_parent(const Snapshot& parent, const Limits& limits = {},
+                           const std::function<void(const Sequence&)>& on_visit = {}) const;
+    Snapshot restore(const Sequence& prefix, const Incumbent& incumbent,
+                     const Sequence& reference, Dominance dominance,
+                     CandidateFeatures* features = nullptr, double* feature_s = nullptr) const;
+    CandidateFeatures candidate_features(const Snapshot& parent) const;
+    VectorReplay depth1(const Snapshot& parent, const Limits& vector_limits,
+                        double candidate_seconds, const Sequence& trial_order = {},
+                        bool reuse_workspace = true,
+                        const std::function<void(const Sequence&)>& on_visit = {}) const;
 
 private:
+    Result replay(const Snapshot& parent, const Sequence* order, const Limits& limits,
+                  bool profile, const std::function<void(const Sequence&)>& on_visit) const;
     std::shared_ptr<const detail::Model> model_;
 };
 }

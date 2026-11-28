@@ -12,6 +12,7 @@ import shutil
 from statistics import mean, median
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 
@@ -61,13 +62,17 @@ def replace_with_retry(temporary, path):
 
 
 def durable_save(path, value):
-    temporary = path.with_suffix(".tmp")
-    with temporary.open("w", encoding="utf-8", newline="\n") as stream:
-        json.dump(value, stream, sort_keys=True, allow_nan=False)
-        stream.write("\n")
-        stream.flush()
-        os.fsync(stream.fileno())
-    replace_with_retry(temporary, path)
+    fd, name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
+    temporary = Path(name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as stream:
+            json.dump(value, stream, sort_keys=True, allow_nan=False)
+            stream.write("\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+        replace_with_retry(temporary, path)
+    finally:
+        temporary.unlink(missing_ok=True)
     if os.name != "nt":
         directory = os.open(path.parent, os.O_RDONLY)
         try:

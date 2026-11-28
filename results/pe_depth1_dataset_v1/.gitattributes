@@ -1,0 +1,2 @@
+# Byte-offset ledgers require archive contents to survive checkout exactly.
+*.jsonl -text whitespace=cr-at-eol
