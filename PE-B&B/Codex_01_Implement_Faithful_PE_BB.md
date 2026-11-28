@@ -90,7 +90,7 @@ Provide a stable native interface to:
 ## Outputs and report
 
 - Implement in the existing native code layout, adding minimal focused tests under `tests/` and thin Python/CLI glue only if needed.
-- Create `results/pe_bb_implementation_v1/IMPLEMENTATION_REPORT.md` with implementation paths, Section 5 fidelity checklist, numerical optimum checks, tested family/size coverage, node convention, known deviations/assumptions, test commands/results, CPU profiling summary, and exact entrypoint(s).
+- Create `PE-B&B/results/pe_bb_implementation_v1/IMPLEMENTATION_REPORT.md` with implementation paths, Section 5 fidelity checklist, numerical optimum checks, tested family/size coverage, node convention, known deviations/assumptions, test commands/results, CPU profiling summary, and exact entrypoint(s).
 - Produce a small machine-readable parity/smoke report (`.json` or `.csv`) with the oracle and PE results.
 - State clearly whether the PE solver is **exact and validated**; if any core requirement fails, mark it a **BLOCKER for Task 2** rather than claiming it works.
 

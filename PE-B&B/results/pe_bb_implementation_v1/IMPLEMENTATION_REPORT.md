@@ -2,12 +2,12 @@
 
 ## Pre-implementation checklist
 
-- Section 5 DFS and fixed reference order belong in the independent native PE engine in `PI-B&B/src/paper_ssp/pe_bb.cpp`. Freeze the initial incumbent order, with the input order as the default witness and reference.
+- Section 5 DFS and fixed reference order belong in the independent native PE engine in `PE-B&B/src/pe_bb.cpp`. Freeze the initial incumbent order, with the input order as the default witness and reference.
 - KTNS belongs in reusable scratch storage in the PE engine. Break equal next-use priorities by lower tool ID, as in the existing repository evaluator.
 - Proposition 4 belongs in the PE node evaluator, with a separate empty-root bound and exact leaf evaluation.
 - Propositions 5 and 6 belong in the PE node evaluator, using the current prefix's canonical KTNS magazines. Traverse all eligible adjacent pairs for Proposition 6.
 - Incumbent validation, cancellation, metrics, snapshots, and replay belong in `pe_bb.hpp` and its implementation. The JSON entrypoint will use the existing SSP1 loader and diagnostic JSON parser.
-- Exhaustive permutation and magazine-DP checks, existing exact PI cross-checks, and bounded CPU smoke runs belong in `PI-B&B/tests/test_pe_bb.cpp`.
+- Exhaustive permutation and magazine-DP checks, existing exact PI cross-checks, and bounded CPU smoke runs belong in `PE-B&B/tests/test_pe_bb.cpp`.
 
 ## Result
 
@@ -32,10 +32,10 @@ Source [Locatelli, Côté, and Coelho, Section 5 and Propositions 4–6](https:/
 
 ### Files and node convention
 
-- `PI-B&B/src/paper_ssp/pe_bb.hpp` defines the native solve, evaluation, capture, replay and instrumentation API.
-- `PI-B&B/src/paper_ssp/pe_bb.cpp` implements search and its CPU workspace. The model is shared and immutable. Every solve or replay has its own mutable workspace.
-- `PI-B&B/src/paper_ssp/pe_bb_main.cpp` wraps the solver with the repository's one-line JSON protocol and SSP1 loader.
-- `PI-B&B/tests/test_pe_bb.cpp` runs the independent oracle, replay and limits checks, and timed parity smoke cases.
+- `PE-B&B/src/pe_bb.hpp` defines the native solve, evaluation, capture, replay and instrumentation API.
+- `PE-B&B/src/pe_bb.cpp` implements search and its CPU workspace. The model is shared and immutable. Every solve or replay has its own mutable workspace.
+- `PE-B&B/src/pe_bb_main.cpp` wraps the solver with the repository's one-line JSON protocol and SSP1 loader.
+- `PE-B&B/tests/test_pe_bb.cpp` runs the independent oracle, replay and limits checks, and timed parity smoke cases.
 
 `search_nodes` increments when a search visit begins after stop and node-budget checks. It includes the root, each reached child, all pruned nodes and complete leaves. A replay counts its captured parent as visit 1. A completed run partitions visits into branched nodes, leaves, bound prunes, and the two dominance prune counts. Initialization does not count as a visit. Jobs and tools are zero-based throughout the interfaces.
 
@@ -68,7 +68,7 @@ The CPU path uses multiword bitmasks, incremental required-tool counters, sparse
 Configure and build from the repository root using an installed CMake and compiler. For Windows MinGW, use an appropriate generator such as Ninja.
 
 ```powershell
-cmake -S 'PI-B&B' -B build/pe-task1 -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake -S 'PE-B&B' -B build/pe-task1 -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build/pe-task1
 ctest --test-dir build/pe-task1 --output-on-failure
 '{"policy":"published_PE","instance":"PI-B&B/data/normalized/Catanzaro/Tabela1/datA1.ssp","seconds":2}' | & ./build/pe-task1/ssp_pe.exe

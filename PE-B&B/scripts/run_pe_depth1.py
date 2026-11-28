@@ -396,7 +396,7 @@ def parse(argv):
         parser.error("per-r cap must apply to a requested size and fit within --vector-wall-cap")
     args.output_dir = args.output_dir.resolve()
     if data.PE_ROOT.resolve() not in args.output_dir.parents:
-        parser.error("output directory must be inside results/pe_depth1_dataset_v1")
+        parser.error(f"output directory must be inside {data.PE_ROOT}")
     return args
 
 

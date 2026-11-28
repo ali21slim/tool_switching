@@ -60,9 +60,9 @@ def render(directory, study, states, groups, features, census, coverage, exclusi
         "The historical PI E11 report provides the audit "
         "comparison. The standalone E11 instructions and standalone PI audit analysis code were unavailable in "
         "this checkout. This run uses the repository's committed archive and PE validation helpers. "
-        "[PI E11 report](../../../PI-B%26B/results/pi_depth1_dataset_v1/e11_audit/REPORT.md) · "
-        "[Native selector](../../../PI-B%26B/src/paper_ssp/pe_bb.cpp) · "
-        "[Independent PE validators](../../../PI-B%26B/scripts/pe_depth1_data.py) · "
+        "[PI E11 report](../../../../PI-B%26B/results/pi_depth1_dataset_v1/e11_audit/REPORT.md) · "
+        "[Native selector](../../../src/pe_bb.cpp) · "
+        "[Independent PE validators](../../../scripts/pe_depth1_data.py) · "
         "[Input hashes and offsets](audit_manifest.json)",
         "",
         "## Source census and exclusions", "",
@@ -265,7 +265,7 @@ def render(directory, study, states, groups, features, census, coverage, exclusi
         ]
     sections += [
         "Rerun from the repository root with "
-        "`python -B results/pe_depth1_dataset_v1/e11_audit/run_pe_e11.py`. Install Pillow for PNG output if needed.", "",
+        "`python -B 'PE-B&B/results/pe_depth1_dataset_v1/e11_audit/run_pe_e11.py'`. Install Pillow for PNG output if needed.", "",
     ]
     if plotted:
         sections += ["## Figures", "", *(f"![{name.removesuffix('.png').replace('_', ' ')}]({name})" for name in plotted), ""]

@@ -61,7 +61,7 @@ This includes *every child subtree of that parent*, including siblings after the
 
 ## 4. Durable data, resumability, and leakage prevention
 
-- All PE products live in **new** paths under `results/pe_depth1_dataset_v1/`; never append to `results/pi_depth1_dataset_v1/` or mutate the frozen PI E11 archives/splits.
+- Keep PE products under `PE-B&B/results/pe_depth1_dataset_v1/` and preserve the frozen PI E11 archives and splits.
 - Default to **training originals only** using the existing frozen E11 original-instance partition and approved `train_extension` parent manifest. Retain exact original benchmark content fingerprints and canonical IDs/aliases. Exclude E11 validation/test, cross-size final evaluation, explicitly reserved future test parents, and their aliases/fingerprints. Existing older exploratory cohorts are not automatically banned when an original is legitimately in frozen train; preserve the previously agreed policy.
 - Allow newly unassigned originals (including eligible 15-job and larger) **only with an explicit, durable train-extension assignment before data collection** and the same holdout/fingerprint exclusion checks. Never silently enroll a reserved original. If current repo policy provides stricter exclusions, keep it and report.
 - Compute a PE-specific canonical state identity including instance content fingerprint, ordered prefix, remaining/baseline order, incumbent objective+witness, reference order, exact solver/policy version, rule toggles, objective/count convention, and any other state component needed for deterministic replay. Same exact state from multiple trajectories should deduplicate; different incumbent witnesses or reference orders must not collapse.
@@ -77,8 +77,8 @@ Build a usable PE Depth-1 **evaluator and collection pipeline** rather than only
 - Native CLI/JSON protocol for `evaluate_one_saved_PE_state`, `collect_baseline_PE_snapshots` and/or equivalent actual implemented commands.
 - Thin Python CLI with `dry-run`, `pilot`/bounded `smoke`, `run`, `resume`, `report` behavior as appropriate for the existing repo. Options must expose `--output-dir`, `--split-file`, `--workers`, candidate/vector wall caps, a **global wall cap**, `--seed`, original-size/remaining-size eligibility, and a stop-after-N-vectors test option. Pick actual names according to current conventions.
 - Default to **no big run**. `dry-run` must do no native search and preferably no output mutation. Bounded `smoke` must have explicit tiny time/vector limits. Make production command *available but not executed*.
-- Main outputs under `results/pe_depth1_dataset_v1/online/optimized_v1/`; source code in existing repo conventions; unit tests in `tests/`.
-- `results/pe_depth1_dataset_v1/online/optimized_v1/IMPLEMENTATION_REPORT.md` with configuration, actual commands, small complete-vector parity samples, per-`r` calibration (if collected), attempted vs completed/censored, native-vs-Python overhead, optimizer changes + before/after, measured throughput, data schema, source/split provenance and outstanding limitations.
+- Main outputs under `PE-B&B/results/pe_depth1_dataset_v1/online/optimized_v1/`, source in `PE-B&B/src/` and `PE-B&B/scripts/`, and unit tests in `PE-B&B/tests/`.
+- `PE-B&B/results/pe_depth1_dataset_v1/online/optimized_v1/IMPLEMENTATION_REPORT.md` with configuration, actual commands, small complete-vector parity samples, per-`r` calibration (if collected), attempted vs completed/censored, native-vs-Python overhead, optimizer changes + before/after, measured throughput, data schema, source/split provenance and outstanding limitations.
 
 ## 6. Tests — required before any production campaign
 

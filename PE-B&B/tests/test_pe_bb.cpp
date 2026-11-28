@@ -1,5 +1,5 @@
 #include "paper_ssp/core.hpp"
-#include "paper_ssp/pe_bb.hpp"
+#include "pe_bb.hpp"
 #include "ktns.hpp"
 
 #include <iomanip>

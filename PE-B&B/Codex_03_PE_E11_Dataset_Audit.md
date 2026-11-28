@@ -14,7 +14,7 @@ PE's ordering effect may be weak, substantial or highly state-dependent. **Do no
 
 ## 1. Inputs, identity and validation
 
-1. Discover the Task 2 PE archive(s) and **committed offsets** in `results/pe_depth1_dataset_v1/online/`, the PE schema/source manifests and the currently approved frozen original-instance partition. Read only fully committed records from each source; do not treat a partial trailing line as valid.
+1. Discover the Task 2 PE archive(s) and **committed offsets** in `PE-B&B/results/pe_depth1_dataset_v1/online/`, the PE schema/source manifests and the currently approved frozen original-instance partition. Read only fully committed records from each source; do not treat a partial trailing line as valid.
 2. Load **complete** evolving-incumbent candidate-cost vectors only. Keep **censored** vector attempts, unfinished candidates and any hypothetical fixed-optimum/legacy PE labels out of the main dataset. Document excluded counts and reasons by source, family, original size and remaining-job count. If Task 2 has emitted only small test fixtures, analyze those separately and say **insufficient real PE data** rather than manufacturing a large report.
 3. Deduplicate on the PE **canonical replay state** including original instance fingerprint, ordered prefix, incumbent objective+full sequence, frozen reference order and PE policy/rule/counting convention. Confirm duplicate payloads agree; conflicting keys are quarantined and reported. Deduplicating solely by `prefix` or original instance ID is invalid.
 4. Validate each vector: `r == len(remaining)`, ordered IDs consistent with legal extensions, one and only one cost for each candidate, `Q_PE` finite nonnegative integers, exact `published_PE_first` in candidate set, all `features` paired to candidate IDs and matching declared schema, complete/proven status for every counterfactual, valid incumbent witness and source `published_PE` trajectory.
@@ -66,7 +66,7 @@ Recommend the **next dataset collection distribution** based on both (a) scarcit
 
 ## 6. Output artifacts
 
-Create `results/pe_depth1_dataset_v1/e11_audit/` with:
+Create `PE-B&B/results/pe_depth1_dataset_v1/e11_audit/` with:
 
 - `run_pe_e11.py` — deterministic, read-only dataset audit, using existing loaders and immutable committed offsets;
 - `REPORT.md` — real numeric tables, PE target definition, source census, invalid/censored exclusions, base/teacher gains, ties and candidate distribution, family/size/depth stratification, features, leakage audit, data efficiency, limitations and model-target recommendations;

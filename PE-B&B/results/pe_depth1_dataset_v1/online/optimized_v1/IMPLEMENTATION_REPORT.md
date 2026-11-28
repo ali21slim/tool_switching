@@ -53,7 +53,7 @@ The two-worker pilot supplied six complete vectors for each original-size and re
 
 ## Commands and verification
 
-Windows ARM64 host, 18 available CPUs, GNU 16.2.0 MinGW Release worker built with `-O3 -DNDEBUG -march=native`. Worker SHA-256 `be21ed03db29ffc618f5fbd8cc6085908a330bd4bee74a3c8d17532fcd67efa7`. Commands below ran from the checkout root. The no-overlap check found no other solver campaign during the verification launches.
+Windows ARM64 host, 18 available CPUs, GNU 16.2.0 MinGW Release worker built with `-O3 -DNDEBUG -march=native`. Worker SHA-256 `be21ed03db29ffc618f5fbd8cc6085908a330bd4bee74a3c8d17532fcd67efa7`. The historical commands below ran from the checkout root before the PE implementation moved. The no-overlap check found no other solver campaign during the verification launches. See the [PE-B&B README](../../../../README.md) for the current build and test commands.
 
 ```powershell
 & .tools/students-venv/Scripts/cmake.exe -S 'PI-B&B' -B 'build/pe-cmake' -G Ninja '-DCMAKE_BUILD_TYPE=Release' '-DCMAKE_CXX_COMPILER=C:/msys64/ucrt64/bin/g++.exe' '-DCMAKE_MAKE_PROGRAM=C:/Users/jawad/Desktop/Projects/tool_switching/.tools/students-venv/Scripts/ninja.exe' '-DCMAKE_CXX_FLAGS_RELEASE=-O3 -DNDEBUG -march=native'
@@ -84,4 +84,4 @@ The previous and reviewed Release workers replayed the same 48 saved states, 64 
 
 A separate bounded pilot completed 24 of 24 vectors at `r=8–9` in 0.658 charged seconds, with six vectors for each `(n,r)` pair and zero censors. The 204 candidate replays matched the cold implementation. Prepared native replay took 40.8 ms versus 57.4 ms cold for the full sample. Production throughput, `r≥10`, approved real extension cohorts and host power-loss recovery remain unmeasured. [Pilot calibration](review_r8_r9/RUN_REVIEW.md)
 
-The reviewed Release binary is under `build/pe-depth1`, the CLI default. Existing runs retain the worker hash recorded in their manifests. The original pilot can still be reported with the reviewed controller, and resuming it requires its original `build/pe-cmake` binary. No production generation was started during the audit.
+The CLI defaults to the worker under `build/pe-depth1`. Existing runs retain the worker hash recorded in their manifests. The audit can read the saved pilot with any build layout. Resuming a saved campaign requires a worker whose hash matches its original manifest. The local workers built during the relocation checks differ from the archived worker hash. No production generation was started during the audit.

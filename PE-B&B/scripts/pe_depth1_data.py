@@ -6,13 +6,17 @@ import csv
 from functools import lru_cache
 import hashlib
 from pathlib import Path
+import sys
+
+PE_PROJECT = Path(__file__).resolve().parents[1]
+ROOT = PE_PROJECT.parent
+SOURCE = ROOT / "PI-B&B"
+sys.path.insert(0, str(SOURCE / "scripts"))
 
 import run_pi_depth1_targeted_11_13 as shared
 
 a1 = shared.a1
-SOURCE = shared.ROOT
-ROOT = SOURCE.parent
-PE_ROOT = ROOT / "results/pe_depth1_dataset_v1"
+PE_ROOT = PE_PROJECT / "results/pe_depth1_dataset_v1"
 DEFAULT_SPLIT = shared.DEFAULT_SPLIT
 DEFAULT_EXTENSION = SOURCE / "results/pi_depth1_dataset_v1/online/balanced_15h_v1/training_extension_manifest.json"
 DEFAULT_RESERVED = SOURCE / "results/pi_depth1_dataset_v1/reserved_parents.json"

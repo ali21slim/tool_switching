@@ -10,7 +10,7 @@ The audit pinned each commit ledger, parsed only newline-terminated committed re
 
 Replay IDs cover normalized original content, ordered prefix, full incumbent objective and sequence, frozen reference order, rule configuration and counting convention. Duplicate semantic payloads collapse across runs. Costs, schema-paired features, proofs and final incumbent witnesses must agree. Timing observations remain attached to their runs. Source and cohort groups include each state once per group. The overall count deduplicates across both. Recovered records with no saved originating command are labeled unclassified and supply no evidence of production coverage.
 
-The historical PI E11 report provides the audit comparison. The standalone E11 instructions and standalone PI audit analysis code were unavailable in this checkout. This run uses the repository's committed archive and PE validation helpers. [PI E11 report](../../../PI-B%26B/results/pi_depth1_dataset_v1/e11_audit/REPORT.md) · [Native selector](../../../PI-B%26B/src/paper_ssp/pe_bb.cpp) · [Independent PE validators](../../../PI-B%26B/scripts/pe_depth1_data.py) · [Input hashes and offsets](audit_manifest.json)
+The historical PI E11 report provides the audit comparison. The standalone E11 instructions and standalone PI audit analysis code were unavailable in this checkout. This run uses the repository's committed archive and PE validation helpers. [PI E11 report](../../../../PI-B%26B/results/pi_depth1_dataset_v1/e11_audit/REPORT.md) · [Native selector](../../../src/pe_bb.cpp) · [Independent PE validators](../../../scripts/pe_depth1_data.py) · [Input hashes and offsets](audit_manifest.json)
 
 ## Source census and exclusions
 
@@ -215,7 +215,7 @@ Collect genuine PE labels for distinct frozen VALIDATION and TEST originals usin
 
 In the audited sample, 61.1% of states had multiple exact minimizers and 69.1% of candidates per state were within 10% of best on average. Mean teacher gain was 9.0% with 27.8% of states above 10% gain. These observations favor retaining all exact ties in an initial target and checking whether relaxed labels dilute the useful ordering signal on improvable states.
 
-Rerun from the repository root with `python -B results/pe_depth1_dataset_v1/e11_audit/run_pe_e11.py`. Install Pillow for PNG output if needed.
+Rerun from the repository root with `python -B 'PE-B&B/results/pe_depth1_dataset_v1/e11_audit/run_pe_e11.py'`. Install Pillow for PNG output if needed.
 
 ## Figures
 

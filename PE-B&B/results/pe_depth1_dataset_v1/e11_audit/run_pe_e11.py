@@ -12,7 +12,7 @@ from tempfile import NamedTemporaryFile
 
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[2] / "PI-B&B/scripts"))
+sys.path.insert(0, str(HERE.parents[2] / "scripts"))
 
 from pe_e11_inputs import (
     CENSORED, COMPLETE, ERRORS, INVOCATIONS, OPERATIONS, ROOT, SNAPSHOTS, STREAMS, TRAIN,
