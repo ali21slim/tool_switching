@@ -40,6 +40,24 @@ RETRYABLE_INTERRUPTS = {"GLOBAL_DEADLINE", "CONTROLLER_INTERRUPTED", "PROCESS_ST
 DISCOVERY_BATCH = len(TURNS)
 DISCOVERY_SLICE = 5.0
 KEEP_QUEUED = 2 * len(TURNS)
+WINDOWS_REPLACE_ERRORS = {5, 32, 33}  # Access denied, sharing violation, lock violation.
+REPLACE_RETRY_SECONDS = 10.
+
+
+def replace_with_retry(temporary, path):
+    deadline = time.monotonic() + REPLACE_RETRY_SECONDS
+    delay = .05
+    while True:
+        try:
+            os.replace(temporary, path)
+            return
+        except OSError as error:
+            remaining = deadline - time.monotonic()
+            if getattr(error, "winerror", None) not in WINDOWS_REPLACE_ERRORS or remaining <= 0:
+                raise
+            # Retry the same flushed file without removing the current destination.
+            time.sleep(min(delay, remaining))
+            delay = min(2 * delay, .5)
 
 
 def durable_save(path, value):
@@ -49,7 +67,7 @@ def durable_save(path, value):
         stream.write("\n")
         stream.flush()
         os.fsync(stream.fileno())
-    os.replace(temporary, path)
+    replace_with_retry(temporary, path)
     if os.name != "nt":
         directory = os.open(path.parent, os.O_RDONLY)
         try:
@@ -300,6 +318,7 @@ class Store:
         self.config = config
         self.optimized = config.get("evaluator") == "optimized"
         self.lock = threading.Lock()
+        self.write_failed = False
         self.path = out / "label_commit.json"
         self.keys = dict(history)
         self.snapshots, self.evaluated = {}, set()
@@ -358,19 +377,27 @@ class Store:
         return acceptable_completion(row, snapshot)
 
     def save(self, name=None, rows=(), *, extra=()):
-        for name, rows in ((name, rows), *extra):
-            if name is None or not rows:
-                continue
-            with (self.out / name).open("ab") as stream:
-                if stream.tell() != self.ledger[name]:
-                    raise ValueError(f"Unrecovered JSONL tail in {name}")
-                for row in rows:
-                    line = json.dumps(row, sort_keys=True, allow_nan=False) + "\n"
-                    stream.write(line.encode("utf-8"))
-                stream.flush()
-                os.fsync(stream.fileno())
-                self.ledger[name] = stream.tell()
-        durable_save(self.path, self.ledger)
+        if self.write_failed:
+            raise RuntimeError("A prior commit failed. Reopen the store from its durable ledger.")
+        offsets = {}
+        try:
+            for name, rows in ((name, rows), *extra):
+                if name is None or not rows:
+                    continue
+                with (self.out / name).open("ab") as stream:
+                    if stream.tell() != self.ledger[name]:
+                        raise ValueError(f"Unrecovered JSONL tail in {name}")
+                    for row in rows:
+                        line = json.dumps(row, sort_keys=True, allow_nan=False) + "\n"
+                        stream.write(line.encode("utf-8"))
+                    stream.flush()
+                    os.fsync(stream.fileno())
+                    offsets[name] = stream.tell()
+            durable_save(self.path, {**self.ledger, **offsets})
+        except OSError:
+            self.write_failed = True
+            raise
+        self.ledger.update(offsets)
 
     def retryable(self, reason):
         return self.optimized and reason in RETRYABLE_INTERRUPTS
@@ -765,9 +792,14 @@ def run_workers(store, parents, budget, target, caps, launch, *, workers=WORKERS
     except BudgetExpired:
         return "TIME_LIMIT"
     finally:
-        for number, (process, mode, parent) in processes.items():
-            wall = max(0., budget.clock() - process.begun)
+        stopped = {}
+        for number, (process, _, _) in processes.items():
             process.stop()
+            stopped[number] = budget.clock()
+        for number, (process, mode, parent) in processes.items():
+            if store.write_failed:
+                break
+            wall = max(0., stopped[number] - process.begun)
             if len(store.keys) >= target:
                 reason = "TARGET_REACHED"
             elif budget.clock() >= budget.work_deadline:
@@ -1048,9 +1080,10 @@ def main(argv=None):
             reason = "CONTROLLER_ERROR"
             raise
         finally:
-            status = write_review(store, budget, initial, args.target_total, reason, start_parents, start_serial,
-                                  caps, workers)
-            print(f"{reason}: {status['final_distinct']} complete labels in the union.")
+            if not store.write_failed:
+                status = write_review(store, budget, initial, args.target_total, reason, start_parents, start_serial,
+                                      caps, workers)
+                print(f"{reason}: {status['final_distinct']} complete labels in the union.")
 
 
 if __name__ == "__main__":

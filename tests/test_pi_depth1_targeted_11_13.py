@@ -61,6 +61,12 @@ def enqueue(store, original, states):
     return store.finish_discovery(number, original, out)
 
 
+def denied_replace(code=5):
+    error = PermissionError("simulated Windows replacement failure")
+    error.winerror = code
+    return error
+
+
 class ControllerTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -72,6 +78,70 @@ class ControllerTests(unittest.TestCase):
 
     def store(self, history=None):
         return targeted.Store(self.directory, history or {}, CONFIG)
+
+    def test_windows_ledger_replace_retries_without_rewriting_or_removing_files(self):
+        path = self.directory / "label_commit.json"
+        targeted.durable_save(path, {"committed": 1})
+        replace = os.replace
+        delays = []
+        errors = iter((5, 32, 33))
+
+        def intermittent(source, destination):
+            self.assertEqual(json.loads(path.read_bytes()), {"committed": 1})
+            self.assertEqual(json.loads(source.read_bytes()), {"committed": 2})
+            code = next(errors, None)
+            if code is not None:
+                raise denied_replace(code)
+            replace(source, destination)
+
+        def sleep(delay):
+            delays.append(delay)
+            self.clock.now += delay
+
+        with patch.object(targeted.os, "replace", side_effect=intermittent), \
+                patch.object(targeted.time, "monotonic", self.clock), patch.object(targeted.time, "sleep", sleep):
+            targeted.durable_save(path, {"committed": 2})
+        self.assertEqual(delays, [.05, .1, .2])
+        self.assertEqual(json.loads(path.read_bytes()), {"committed": 2})
+        self.assertFalse(path.with_suffix(".tmp").exists())
+
+    def test_persistent_windows_error_preserves_committed_prefix_on_restart(self):
+        store = self.store()
+        parent_id = self.parent["parent_id"]
+        first, second = enqueue(store, self.parent, [snapshot(11), snapshot(11, 1)])
+        attempt = store.begin("evaluate", parent_id, 45, "VECTOR_TIME_LIMIT", row=first)
+        store.finish_evaluation(attempt, targeted.Outcome(.2, [completion(first)]), self.budget, 1000)
+        attempt = store.begin("evaluate", parent_id, 45, "VECTOR_TIME_LIMIT", row=second)
+        saved_ledger = store.path.read_bytes()
+        complete = self.directory / targeted.COMPLETE
+        saved_labels = complete.read_bytes()
+
+        def sleep(delay):
+            self.clock.now += delay
+
+        with patch.object(targeted.os, "replace", side_effect=denied_replace()), \
+                patch.object(targeted.time, "monotonic", self.clock), patch.object(targeted.time, "sleep", sleep):
+            with self.assertRaises(PermissionError):
+                store.finish_evaluation(attempt, targeted.Outcome(.2, [completion(second)]), self.budget, 1000)
+        self.assertEqual(self.clock.now, targeted.REPLACE_RETRY_SECONDS)
+        self.assertTrue(store.write_failed)
+        self.assertEqual(store.path.read_bytes(), saved_ledger)
+        self.assertGreater(complete.stat().st_size, len(saved_labels))
+        with self.assertRaisesRegex(RuntimeError, "prior commit failed"):
+            store.save()
+        resumed = self.store()
+        self.assertEqual(complete.read_bytes(), saved_labels)
+        self.assertEqual(list(resumed.keys), [first["state_sha256"]])
+        self.assertIn(attempt, resumed.ledger["active"])
+
+    def test_unrelated_windows_replace_error_fails_immediately(self):
+        path = self.directory / "label_commit.json"
+        with patch.object(targeted.os, "replace", side_effect=denied_replace(112)) as replace, \
+                patch.object(targeted.time, "sleep") as sleep:
+            with self.assertRaises(PermissionError):
+                targeted.durable_save(path, {"committed": 1})
+        replace.assert_called_once()
+        sleep.assert_not_called()
 
     def test_optimized_results_keep_evaluator_on_resume(self):
         config = dict(CONFIG, evaluator="optimized")

@@ -579,6 +579,8 @@ def run_workers(store, parents, budget, caps, launch, workers, *, sleep=time.sle
             stopped[number] = budget.clock()
         budget.workers_stopped = budget.clock()
         for number, (process, _) in processes.items():
+            if store.write_failed:
+                break
             outcome = targeted.Outcome(max(0., stopped[number] - process.begun),
                                        targeted.read_events(process.output), reason)
             if isinstance(process, Process):
@@ -960,8 +962,9 @@ def run(args, out, split_file, budget, caps):
         reason = "CONTROLLER_ERROR"
         raise
     finally:
-        summary = write_report(store, budget, inputs, initial, sources, caps, args.workers, reason, native_sha)
-        print(f"{reason}: {summary['completed_vectors']} new distinct complete training vectors.", flush=True)
+        if not store.write_failed:
+            summary = write_report(store, budget, inputs, initial, sources, caps, args.workers, reason, native_sha)
+            print(f"{reason}: {summary['completed_vectors']} new distinct complete training vectors.", flush=True)
 
 
 def main(argv=None):
@@ -1001,6 +1004,7 @@ def main(argv=None):
                 parser.error("the chosen output directory belongs to another campaign")
         else:
             allowed = {".writer.lock", "parent_eligibility.json", "training_extension_manifest.json",
+                       "label_commit.tmp", "parent_eligibility.tmp", "training_extension_manifest.tmp",
                        "startup_timeouts", "summary.json", "budget.json", "RUN_REVIEW.md"}
             if any(path.name not in allowed for path in out.iterdir()):
                 parser.error("the chosen output directory contains unrelated files")
