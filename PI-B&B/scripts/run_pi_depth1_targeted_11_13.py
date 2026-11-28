@@ -597,6 +597,7 @@ class Process:
         returncode = self.child.poll()
         if now < self.deadline and returncode is None:
             return None
+        self.exited_before_watchdog = returncode
         reason = self.cap_reason if now >= self.deadline else None
         self.stop()
         events = read_events(self.output)

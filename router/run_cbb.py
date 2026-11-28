@@ -24,6 +24,7 @@ import run_pi_depth1_balanced_15h_v1 as balanced
 
 targeted = balanced.targeted
 VARIANT = "CBB_independent_enriched_HGS"
+DIAGNOSTIC_VARIANT = "CBB_without_HGS"
 VERSION = 2
 PAPER_T_MAX = .001
 PAPER_DELTA = 4
@@ -123,8 +124,9 @@ def snapshot_from(instance, state, duration, config):
     features = pre_route_features(instance, state, duration)
     proven = state["status"] == "PREPROCESS_PROVEN"
     encoded = dict(
-        schema_version=VERSION, variant=VARIANT, published_fidelity=paper_configuration(config),
-        author_parity_verified=False, fidelity_reasons=list(FIDELITY_REASONS),
+        schema_version=VERSION, variant=pipeline_variant(config), published_fidelity=paper_configuration(config),
+        author_parity_verified=False, fidelity_reasons=list(FIDELITY_REASONS) if uses_hgs(config) else
+        ["Diagnostic preprocessing stops after PE-short and PI-H-short. HGS is disabled."],
         status="PREPROCESS_PROVEN" if proven else "ROUTE_ELIGIBLE", instance=instance,
         witness=state["witness"], UB=state["UB"], LB=state["LB"], root_L3_empty=state["root_L3_empty"],
         gap=features["gap"], baseline_route=None if proven else threshold(state["UB"], instance["m"], instance["c"]),
@@ -142,7 +144,7 @@ def validate_snapshot(snapshot, expected_instance, config):
             or snapshot.get("schema_version") != VERSION):
         raise ValueError("Snapshot hash or schema version does not match")
     if (snapshot["instance"] != expected_instance or snapshot["config"] != config
-            or snapshot["variant"] != VARIANT or snapshot["published_fidelity"] is not paper_configuration(config)
+            or snapshot["variant"] != pipeline_variant(config) or snapshot["published_fidelity"] is not paper_configuration(config)
             or snapshot["author_parity_verified"] is not False):
         raise ValueError("Snapshot mismatches the authorized instance or preprocessing configuration")
     if snapshot["status"] not in ("ROUTE_ELIGIBLE", "PREPROCESS_PROVEN"):
@@ -193,13 +195,15 @@ def validate_snapshot(snapshot, expected_instance, config):
             or (pih.get("nonexact_prunes") and (pih.get("valid_LB_promoted") or pih.get("certified_LB") is not None))):
         raise ValueError("Invalid PI-H timeout or non-exact bound evidence")
     hgs = stages["HGS"]
+    if not uses_hgs(config) and hgs != dict(status="NOT_REQUIRED", wall_seconds=0.):
+        raise ValueError("Diagnostic snapshot contains HGS work")
     if hgs["status"] != "NOT_REQUIRED":
         prior = pih if pih.get("UB") is not None else stages["PE_short"]
         if (not snapshot["PIH_TIMED_OUT"] or hgs["initial_UB"] != prior["UB"]
                 or hgs["initial_witness"] != prior["witness"] or hgs["UB"] > hgs["initial_UB"]
                 or hgs["valid_LB_promoted"] or hgs["certified_LB"] is not None or hgs["seed"] != config["hgs"]["seed"]):
             raise ValueError("Invalid HGS seed, upper bound or proof evidence")
-    elif snapshot["PIH_TIMED_OUT"] and not proven:
+    elif uses_hgs(config) and snapshot["PIH_TIMED_OUT"] and not proven:
         raise ValueError("A route-eligible PI-H timeout requires enriched HGS")
     evidence = [root]
     evidence.extend(stage["certified_LB"] for stage in (stages["PE_short"], pih)
@@ -245,12 +249,25 @@ def native_call(worker, budget, request, cap=None, memory_bytes=None):
         diagnostics = dict(exit_code=child.returncode, memory_limit_bytes=memory, watchdog=outcome.reason,
                            charged_wall_seconds=outcome.wall, native_cap_seconds=native_seconds,
                            effective_watchdog_cap_seconds=process.deadline-process.begun)
+        exited = process.exited_before_watchdog
+        if outcome.reason in ("TIME_LIMIT", "GLOBAL_DEADLINE") and exited not in (None, 0):
+            diagnostics.update(watchdog="PROCESS_ERROR", exit_code=exited)
+            return dict(status="ERROR", termination_reason="PROCESS_EXIT_BEFORE_WATCHDOG"), diagnostics
         if process.error.is_file() and process.error.stat().st_size:
             with process.error.open("rb") as error:
                 diagnostics["stderr"] = error.read(4096).decode("utf-8", errors="replace")
+        output = process.output.read_bytes()
+        watchdog_killed = outcome.reason in ("TIME_LIMIT", "GLOBAL_DEADLINE") and exited is None
+        if output.count(b"\n") != len(outcome.events) or (
+                output and not output.endswith(b"\n") and not watchdog_killed):
+            return dict(status="ERROR", termination_reason="INVALID_NATIVE_JSONL"), diagnostics
         last_stage = next((event for event in reversed(outcome.events) if event.get("event") in STAGES), {})
         for last in reversed(outcome.events):
             if last.get("event") == "result":
+                if last.get("status") == "ERROR":
+                    return {**last_stage, **last}, diagnostics
+                if "status" not in last:
+                    return dict(status="ERROR", termination_reason="INVALID_NATIVE_RESULT"), diagnostics
                 if outcome.reason in ("TIME_LIMIT", "GLOBAL_DEADLINE") and last["status"] != "TIME_LIMIT":
                     break
                 if outcome.reason not in (None, "TIME_LIMIT", "GLOBAL_DEADLINE"):
@@ -263,7 +280,8 @@ def native_call(worker, budget, request, cap=None, memory_bytes=None):
 
 def prepare(worker, instance, budget, config, cap=None, memory_bytes=None):
     began = budget.clock()
-    state, diagnostics = native_call(worker, budget, dict(mode="preprocess", instance=instance, t_max=config["t_max"],
+    mode = "preprocess" if uses_hgs(config) else "preprocess_without_hgs"
+    state, diagnostics = native_call(worker, budget, dict(mode=mode, instance=instance, t_max=config["t_max"],
                                                          hgs=config["hgs"]), cap=cap, memory_bytes=memory_bytes)
     duration = budget.clock() - began
     if state["status"] in ("TIME_LIMIT", "ERROR"):
@@ -291,19 +309,32 @@ def run_exact_from_snapshot(worker, snapshot, algorithm, cap, budget, instance, 
     except targeted.BudgetExpired:
         result = dict(status="TIME_LIMIT", termination_reason="GLOBAL_DEADLINE" if not budget.left()
                       else "FINAL_STAGE_TIME_LIMIT")
+    start_fields = (("algorithm", algorithm), ("initial_UB", snapshot["UB"]), ("initial_LB", snapshot["LB"]),
+                    ("initial_witness", snapshot["witness"]), ("snapshot_sha256", snapshot["sha256"]))
+    if result.get("status") == "PROVEN" or "witness" in result:
+        required = {name for name, _ in start_fields} | {
+            "witness", "UB", "valid_LB", "optimality_proven", "optimal_objective"}
+        if not required <= result.keys():
+            result.update(status="ERROR", termination_reason="INCOMPLETE_NATIVE_STATE_ATTESTATION")
     if "witness" not in result:
         result.update(witness=snapshot["witness"], UB=snapshot["UB"], valid_LB=snapshot["LB"],
                       nodes=None, wall_seconds=None, optimality_proven=False, optimal_objective=None)
-    for name, value in (("algorithm", algorithm), ("initial_UB", snapshot["UB"]), ("initial_LB", snapshot["LB"]),
-                        ("initial_witness", snapshot["witness"])):
+    for name, value in start_fields:
         result.setdefault(name, value)
-    result.setdefault("snapshot_sha256", snapshot["sha256"])
     return dict(result, final_cap_seconds=cap, diagnostics=diagnostic,
                 end_to_end_wall_seconds=budget.clock()-budget.start)
 
 
+def uses_hgs(config):
+    return config["HGS"] != "disabled"
+
+
+def pipeline_variant(config):
+    return VARIANT if uses_hgs(config) else DIAGNOSTIC_VARIANT
+
+
 def paper_configuration(config, delta=PAPER_DELTA):
-    return config["t_max"] == PAPER_T_MAX and delta == PAPER_DELTA and config["hgs"] == HGS_DEFAULTS
+    return uses_hgs(config) and config["t_max"] == PAPER_T_MAX and delta == PAPER_DELTA and config["hgs"] == HGS_DEFAULTS
 
 
 def fidelity_gate(require_published, config, delta=PAPER_DELTA):

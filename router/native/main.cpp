@@ -71,7 +71,7 @@ hgs::Result enrich(const Model& model, const Incumbent& seed, const hgs::Options
 }
 
 J preprocess(const J& request, const Instance& original, Clock::time_point start, double total,
-             std::size_t memo_limit) {
+             std::size_t memo_limit, bool use_hgs) {
     Engine bounds(original);
     bounds.start = start;
     bounds.seconds = total;
@@ -99,7 +99,7 @@ J preprocess(const J& request, const Instance& original, Clock::time_point start
         proving_stage = state.proven() ? "PIH_short" : nullptr;
         error = pih.status == "ERROR";
     }
-    if (!state.proven() && !error && pih_timeout && elapsed(start) < total) {
+    if (use_hgs && !state.proven() && !error && pih_timeout && elapsed(start) < total) {
         if (state.incumbent.order.empty()) {
             error = true;
             reason = "NO_VERIFIED_PREPROCESS_INCUMBENT";
@@ -185,7 +185,9 @@ int main() {
         const auto original = instance(request.at("instance"));
         const auto memo_limit = request.at("memo_limit").u();
         const auto mode = request.at("mode").s();
-        if (mode == "preprocess") emit(preprocess(request, original, start, total, memo_limit), "result");
+        if (mode == "preprocess" || mode == "preprocess_without_hgs") {
+            emit(preprocess(request, original, start, total, memo_limit, mode == "preprocess"), "result");
+        }
         else if (mode == "solve") emit(solve(request, original, start, total, memo_limit), "result");
         else if (mode == "hgs_pilot") emit(hgs_pilot(request, original, start, total), "result");
         else throw std::invalid_argument("Unknown native Router mode");

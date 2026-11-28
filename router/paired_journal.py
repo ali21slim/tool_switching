@@ -1,10 +1,12 @@
 """Committed streams and cumulative wall-clock accounting for paired Router runs."""
 
 import copy
+from contextlib import suppress
 import json
 import os
 from pathlib import Path
 import tempfile
+import threading
 import time
 
 import run_cbb as router
@@ -113,16 +115,37 @@ class Journal:
 class CampaignBudget(router.balanced.Deadline):
     """Charge live wall time and conservatively debit an unclean in-flight reservation."""
 
-    def __init__(self, journal, began, clock=CLOCK):
+    def __init__(self, journal, began, clock=CLOCK, reserve_seconds=None, limit_seconds=None):
         self.journal = journal
         saved = journal.state["budget"]
-        self.limit = saved["limit_seconds"]
+        self.limit = saved["limit_seconds"] if limit_seconds is None else limit_seconds
         self.prior = max(saved["spent_seconds"], saved["reserved_through_seconds"])
         self.recovery_debit = self.prior - saved["spent_seconds"]
-        self.reserve = min(8., max(.15, self.limit * .10))
+        self.reserve = min(8., max(.15, self.limit * .10)) if reserve_seconds is None else reserve_seconds
         super().__init__(began, max(0., self.limit - self.prior), clock)
         self.work_deadline = self.deadline - self.reserve
         self.setup = True
+
+    def __enter__(self):
+        self.finished = threading.Event()
+        self.processes = set()
+
+        def watchdog():
+            while (left := self.deadline - self.clock()) > 0:
+                if self.finished.wait(min(left, threading.TIMEOUT_MAX)):
+                    return
+            try:
+                for worker in tuple(self.processes):
+                    child = worker.child
+                    if child is not None:
+                        with suppress(OSError):
+                            targeted.a2.kill_tree(child, worker.job)
+            finally:
+                os._exit(124)
+
+        self.watchdog = threading.Thread(target=watchdog, daemon=True)
+        self.watchdog.start()
+        return self
 
     def spent(self):
         return min(self.limit, self.prior + max(0., self.clock() - self.start))
