@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "C-B&B paired original-instance runtime observation",
+  "$comment": "paired_results.jsonl contains OBSERVED_PAIR only. Failed pairs are retained in censored_or_failed.jsonl. All time fields are wall seconds unless named CPU. Null proof times mean the event was unobserved. A timeout charge of C is a decision metric only.",
+  "type": "object",
+  "required": [
+    "schema_version", "key", "instance_id", "family", "n_jobs", "split", "fingerprint", "gap_bucket",
+    "snapshot_sha256", "snapshot_schema_version", "solver_sha256", "specification_sha256", "published_fidelity",
+    "author_parity_verified", "timing_eligible", "arms", "order", "t_pre", "feature_wall_seconds", "features",
+    "collection_service_seconds", "pair_status", "proof_comparison", "winner_proof", "T_PI", "T_PE",
+    "censored_PI", "censored_PE", "charged_cost_PI", "charged_cost_PE", "end_to_end_charged_PI",
+    "end_to_end_charged_PE", "baseline_choice", "baseline_charged_cost", "oracle_cap_charged_cost",
+    "cap_regret", "charge_tie"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "key": {"$ref": "#/$defs/sha"},
+    "instance_id": {"type": "string", "minLength": 1},
+    "family": {"type": "string"},
+    "n_jobs": {"type": "integer", "minimum": 1},
+    "split": {"enum": ["train", "train_extension"]},
+    "fingerprint": {"$ref": "#/$defs/sha"},
+    "gap_bucket": {"enum": ["<=2", "3-4", "5-6", "7-10", ">10"]},
+    "snapshot_sha256": {"$ref": "#/$defs/sha"},
+    "snapshot_schema_version": {"const": 2},
+    "solver_sha256": {"$ref": "#/$defs/sha"},
+    "specification_sha256": {"$ref": "#/$defs/sha"},
+    "published_fidelity": {"const": true},
+    "author_parity_verified": {"const": false},
+    "timing_eligible": {"type": "boolean"},
+    "arms": {"type": "object", "additionalProperties": false, "required": ["PI", "PE"],
+      "properties": {"PI": {"$ref": "#/$defs/arm"}, "PE": {"$ref": "#/$defs/arm"}}},
+    "order": {"enum": [["PI", "PE"], ["PE", "PI"]]},
+    "t_pre": {"type": "number", "minimum": 0},
+    "feature_wall_seconds": {"type": "number", "minimum": 0},
+    "features": {"type": "object", "$comment": "Exact ordered names and definitions are in feature_schema.json."},
+    "collection_service_seconds": {"$ref": "#/$defs/timeOrNull"},
+    "pair_status": {"const": "OBSERVED_PAIR"},
+    "proof_comparison": {"enum": ["BOTH_PROVED", "CAP_AWARE_PREFERENCE", "BOTH_CENSORED"]},
+    "winner_proof": {"enum": ["PI", "PE", "TIE", "UNKNOWN"]},
+    "T_PI": {"$ref": "#/$defs/timeOrNull"},
+    "T_PE": {"$ref": "#/$defs/timeOrNull"},
+    "censored_PI": {"type": "boolean"},
+    "censored_PE": {"type": "boolean"},
+    "charged_cost_PI": {"type": "number", "minimum": 0},
+    "charged_cost_PE": {"type": "number", "minimum": 0},
+    "end_to_end_charged_PI": {"type": "number", "minimum": 0},
+    "end_to_end_charged_PE": {"type": "number", "minimum": 0},
+    "baseline_choice": {"enum": ["PI", "PE"]},
+    "baseline_charged_cost": {"type": "number", "minimum": 0},
+    "oracle_cap_charged_cost": {"type": "number", "minimum": 0},
+    "cap_regret": {"type": "number", "minimum": 0},
+    "charge_tie": {"type": "boolean"}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "sha": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "timeOrNull": {"type": ["null", "number"], "minimum": 0},
+    "arm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "error_reason", "observed_wall_seconds", "solver_cap_seconds", "partial_telemetry", "native"],
+      "properties": {
+        "status": {"enum": ["PROVEN", "TIME_LIMIT"]},
+        "error_reason": {"type": "null"},
+        "observed_wall_seconds": {"type": "number", "minimum": 0},
+        "solver_cap_seconds": {"type": "number", "exclusiveMinimum": 0},
+        "partial_telemetry": {"type": "boolean"},
+        "native": {
+          "type": "object",
+          "required": ["algorithm", "snapshot_sha256", "initial_witness", "initial_LB", "initial_UB",
+                       "witness", "UB", "valid_LB", "optimality_proven", "optimal_objective", "diagnostics"]
+        }
+      }
+    }
+  }
+}
