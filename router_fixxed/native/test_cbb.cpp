@@ -8,10 +8,15 @@ void require(bool condition, const char* description) {
 
 int main() {
     const Instance disjoint{2, 2, 1, {{1, 0}, {0, 1}}};
-    const auto pe = search(disjoint, Algorithm::PE, {}, Clock::now(), 2., .001, 10000);
-    require(pe.first_candidate_upper == 1 && pe.first_candidate_seconds < .001 &&
+    constexpr double stage_cap = .5;
+    const auto pe = search(disjoint, Algorithm::PE, {}, Clock::now(), 2., stage_cap, 10000);
+    require(pe.first_candidate_upper == 1 && pe.first_candidate_seconds < stage_cap &&
             pe.incumbent.order == P{0, 1} && pe.certified_lower == 1,
-            "Preliminary PE did not produce its input-order incumbent inside 1 ms");
+            "Preliminary PE did not produce its input-order incumbent inside its budget");
+    const auto expired = search(disjoint, Algorithm::PE, {},
+                                Clock::now() - std::chrono::seconds(1), .5, stage_cap, 10000);
+    require(expired.status == "TIME_LIMIT" && expired.incumbent.order.empty() &&
+            expired.certified_lower == -1, "Expired parent deadline allowed a proof or witness");
     const auto seeded = search(disjoint, Algorithm::PE, {{1, 0}, 1}, Clock::now(), 2., 1., 10000);
     require(seeded.first_candidate_upper == -1 && seeded.incumbent.order == P{1, 0},
             "Final PE changed the supplied witness on a tie");

@@ -35,6 +35,8 @@ J encode(const pe::Result& result, bool profile) {
     J out = J::object({
         {"policy", std::string(pe::policy)}, {"status", pe::status_name(result.status)},
         {"optimality_proven", result.optimality_proven},
+        {"global_optimality_proven", result.optimality_proven},
+        {"search_scope", "global"}, {"search_complete", result.optimality_proven},
         {"best_objective", result.best.sequence.empty() ? J{} : J(std::uint64_t(result.best.objective))},
         {"best_sequence", diagnostic_json::ints(result.best.sequence)},
         {"elapsed_wall_s", real(result.elapsed_wall_s)}, {"search_nodes", result.search_nodes},
@@ -56,11 +58,14 @@ J encode(const pe::Result& result, bool profile) {
 }
 
 int main() {
+    const auto invocation_start = std::chrono::steady_clock::now();
     std::signal(SIGINT, interrupt);
     pe::Result result;
     pe::Options options;
+    options.limits.invocation_start = invocation_start;
     pe::students::Accounting student_stats;
     std::string branching = "pe";
+    double instance_loading = 0., solver_setup = 0.;
     try {
         std::string line;
         std::getline(std::cin, line);
@@ -85,16 +90,26 @@ int main() {
             const auto& input = request.at("incumbent");
             initial = pe::Incumbent{diagnostic_json::ints(input.at("sequence")), objective(input.at("objective"))};
         }
-        const pe::Solver solver(load_instance(request.at("instance").s()));
+        const auto loading = std::chrono::steady_clock::now();
+        auto instance = load_instance(request.at("instance").s());
+        instance_loading = paper_ssp::depth1::seconds(loading);
+        const auto setup = std::chrono::steady_clock::now();
+        const pe::Solver solver(std::move(instance));
+        solver_setup = paper_ssp::depth1::seconds(setup);
+        if (request.o.count("strict_learned")) student_stats.strict = request.at("strict_learned").b();
         if (request.o.count("branching_policy")) branching = request.at("branching_policy").s();
         std::unique_ptr<pe::students::Predictor> model;
         if (branching != "pe") {
             const auto start = paper_ssp::depth1::Clock::now();
-            model = std::make_unique<pe::students::Predictor>(branching, request.at("model_path").s(),
-                                                             pe::students::names);
+            model = student_stats.or_published([&] {
+                return std::make_unique<pe::students::Predictor>(branching, request.at("model_path").s(),
+                                                                  pe::students::names);
+            }, []{return std::unique_ptr<pe::students::Predictor>{};});
             student_stats.setup_seconds = paper_ssp::depth1::seconds(start);
-            options.child_order = [&](const pe::Snapshot& state) {
-                return pe::students::order(*model, student_stats, solver, state);
+            if (model) options.child_order = [&](const pe::Snapshot& state) {
+                return student_stats.or_published([&] {
+                    return pe::students::order(*model, student_stats, solver, state);
+                }, [&]{return pe::Sequence(state.remaining());});
             };
         }
         if (request.o.count("validation_states")) {
@@ -106,6 +121,7 @@ int main() {
                     {diagnostic_json::ints(row.at("incumbent_witness")), objective(row.at("incumbent_objective"))},
                     diagnostic_json::ints(row.at("reference_order")), options.dominance, &features);
                 const auto matrix = pe::students::matrix(features);
+                if (state.remaining().empty()) throw std::invalid_argument("validation state has no candidates");
                 const int baseline = state.remaining().front();
                 J item = J::object({{"remaining", diagnostic_json::ints(state.remaining())},
                                     {"features", mlp::matrix_json(matrix)}, {"chosen", baseline}});
@@ -125,11 +141,17 @@ int main() {
     }
     auto output = encode(result, options.profile);
     output["branching_policy"] = branching;
+    output["instance_loading_seconds"] = real(instance_loading);
+    output["solver_setup_seconds"] = real(solver_setup);
+    output["incumbent_construction_seconds"] = real(result.incumbent_seconds);
+    output["native_search_seconds"] = real(result.search_seconds);
+    output["total_wall_seconds"] = real(paper_ssp::depth1::seconds(invocation_start));
     if (branching != "pe") {
         output["feature_seconds"] = real(student_stats.feature_seconds);
         output["inference_seconds"] = real(student_stats.inference_seconds);
         output["model_load_setup_seconds"] = real(student_stats.setup_seconds);
         output["scored_decisions"] = student_stats.scored_nodes;
+        student_stats.record(output);
     }
     std::cout << output.dump() << '\n';
     if (result.status == pe::Status::Proven) return 0;

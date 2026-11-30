@@ -8,11 +8,7 @@ namespace {
 using namespace ssp_router;
 
 double cap(const J& request, const char* name) {
-    const auto& field = request.at(name);
-    if (field.type != J::Number) throw std::invalid_argument("Numeric wall-clock cap required");
-    const double seconds = std::stod(field.text);
-    if (!std::isfinite(seconds) || seconds <= 0.) throw std::invalid_argument("Positive wall-clock cap required");
-    return seconds;
+    return diagnostic_json::parse_seconds(request.at(name), false);
 }
 
 Instance instance(const J& encoded) {
@@ -139,6 +135,9 @@ J hgs_pilot(const J& request, const Instance& instance, Clock::time_point start,
 
 J solve(const J& request, const Instance& original, Clock::time_point start, double total,
         std::size_t memo_limit) {
+    if (request.o.count("U") || request.o.count("cutoff") || request.o.count("prefix") ||
+        request.o.count("order"))
+        throw std::invalid_argument("Router solve takes a verified snapshot and searches the full instance");
     const auto& snapshot = request.at("snapshot");
     if (snapshot.at("status").s() != "ROUTE_ELIGIBLE") throw std::invalid_argument("Snapshot is not route-eligible");
     const auto algorithm = request.at("algorithm").s();
@@ -176,8 +175,11 @@ int main() {
         std::string line;
         std::getline(std::cin, line);
         const auto request = diagnostic_json::parse(line);
+        const auto memory_bytes = request.at("memory_bytes").u();
+        if (!memory_bytes) throw std::invalid_argument("Positive worker memory budget required");
 #ifndef _WIN32
-        const auto bytes = static_cast<rlim_t>(request.at("memory_bytes").u());
+        const auto bytes = static_cast<rlim_t>(memory_bytes);
+        if (static_cast<std::uint64_t>(bytes) != memory_bytes) throw std::invalid_argument("Worker memory budget out of range");
         const rlimit memory{bytes, bytes};
         if (setrlimit(RLIMIT_AS, &memory) != 0) throw std::runtime_error("Cannot set native memory limit");
 #endif

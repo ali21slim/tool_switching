@@ -60,14 +60,7 @@ inline J upper_json(const Incumbent& witness) {
 }
 
 inline void verify(const Model& model, const Incumbent& witness) {
-    P sorted = witness.order;
-    std::sort(sorted.begin(), sorted.end());
-    P expected(model.in.n);
-    std::iota(expected.begin(), expected.end(), 0);
-    if (sorted != expected || witness.upper < 0 ||
-        model.iga(witness.order) != witness.upper || model.ktns(witness.order).first != witness.upper) {
-        throw std::invalid_argument("Incumbent permutation or objective does not match KTNS and IGA");
-    }
+    verify_incumbent(model, witness.order, witness.upper);
 }
 
 inline const char* threshold_route(int upper, int m, int c, int delta) {
@@ -85,6 +78,7 @@ struct Search {
     U64 nodes = 0;
     U64 nonexact_prunes = 0;
     double wall_seconds = 0.;
+    double native_search_seconds = 0.;
     J cpu_seconds;
     int first_candidate_upper = -1;
     double first_candidate_seconds = 0.;
@@ -120,6 +114,7 @@ inline Search search(const Instance& original, Algorithm algorithm, const Incumb
     Search result;
     result.status = "TREE_COMPLETE";
     result.reason = "TREE_COMPLETE";
+    auto search_start = Clock::time_point{};
     try {
         if (configure) configure(engine);
         engine.check();
@@ -143,6 +138,7 @@ inline Search search(const Instance& original, Algorithm algorithm, const Incumb
         } else {
             root = engine.model.seed();
         }
+        search_start = Clock::now();
         result.root_lower = pe ? engine.l4(root) : engine.bounds(root).back();
         engine.check();
         if (result.root_lower < engine.U) {
@@ -157,6 +153,7 @@ inline Search search(const Instance& original, Algorithm algorithm, const Incumb
         result.status = "ERROR";
         result.reason = "MEMORY_LIMIT";
     }
+    if (search_start != Clock::time_point{}) result.native_search_seconds = elapsed(search_start);
     result.incumbent = {std::move(engine.best), engine.U};
     if (!result.incumbent.order.empty()) verify(engine.model, result.incumbent);
     result.nodes = engine.nodes;

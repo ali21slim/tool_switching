@@ -1,0 +1,63 @@
+............s....... [ 60%]
+............F                                                          [100%]
+================================== FAILURES ===================================
+_____ NativeParityTests.test_discovery_checkpoint_and_exact_label_parity ______
+
+self = <test_pi_depth1_targeted_11_13.NativeParityTests testMethod=test_discovery_checkpoint_and_exact_label_parity>
+
+    def test_discovery_checkpoint_and_exact_label_parity(self):
+        filename = "ssp_pi_depth1_targeted.exe" if os.name == "nt" else "ssp_pi_depth1_targeted"
+        binary = Path(os.environ.get("SSP_TARGETED_TEST_WORKER", targeted.ROOT / "build" / filename)).resolve()
+        if not binary.is_file():
+            self.skipTest("Build the targeted worker or set SSP_TARGETED_TEST_WORKER")
+        with tempfile.TemporaryDirectory() as temp:
+            instance = Path(temp) / "parity.ssp"
+            instance.write_text(
+                "SSP1\n13 4 2\n1 0 0 0\n1 0 1 0\n0 0 0 1\n0 1 0 1\n0 1 0 1\n0 0 1 0\n"
+                "0 0 1 0\n0 1 0 0\n0 1 0 0\n0 0 1 0\n0 0 0 1\n0 0 1 0\n1 1 0 0\n",
+                encoding="ascii",
+            )
+    
+            def run(mode, evaluator, expected_exit=0, **params):
+                request = dict(mode=mode, evaluator=evaluator, instance=str(instance), seconds=20,
+                               memory_bytes=1024**3, memo_limit=10000, min_remaining=11, max_remaining=13)
+                request.update(params)
+                result = subprocess.run([str(binary)], input=json.dumps(request), text=True,
+                                        capture_output=True, timeout=25)
+                self.assertEqual(result.returncode, expected_exit, result.stderr)
+                return [json.loads(line) for line in result.stdout.splitlines()]
+    
+            checkpoint = None
+            snapshots = []
+            for expected_nodes in (64, 128):
+                params = dict(checkpoint=checkpoint, batch_size=20, node_limit=64)
+                legacy, = run("discover", "legacy", **params)
+                optimized, = run("discover", "optimized", **params)
+                self.assertEqual(optimized, legacy)
+                self.assertEqual(legacy["reason"], "NODE_LIMIT")
+                checkpoint = legacy["checkpoint"]
+                self.assertEqual(checkpoint["state_visit_id"], expected_nodes)
+                snapshots.extend(legacy["snapshots"])
+    
+            self.assertTrue(snapshots)
+            legacy = run("evaluate", "legacy", snapshot=snapshots[0])
+            optimized = run("evaluate", "optimized", snapshot=snapshots[0])
+            self.assertEqual(optimized[-1]["status"], "COMPLETE")
+            self.assertEqual(optimized[-1].pop("evaluator"), "optimized")
+            for events in (legacy, optimized):
+                for event in events:
+                    event.pop("probe_seconds")
+            self.assertEqual(optimized, legacy)
+            for overrides, reason, exit_code in (
+                    (dict(seconds=0), "TIME_LIMIT", 2), (dict(memo_limit=0), "MEMORY_LIMIT", 0)):
+>               events = run("evaluate", "optimized", expected_exit=exit_code, snapshot=snapshots[0], **overrides)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+PI-B&B\tests\test_pi_depth1_targeted_11_13.py:556: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+PI-B&B\tests\test_pi_depth1_targeted_11_13.py:530: in run
+    self.assertEqual(result.returncode, expected_exit, result.stderr)
+E   AssertionError: 2 != 0 :
+=========================== short test summary info ===========================
+FAILED PI-B&B/tests/test_pi_depth1_targeted_11_13.py::NativeParityTests::test_discovery_checkpoint_and_exact_label_parity
+1 failed, 31 passed, 1 skipped, 54 subtests passed in 3.46s

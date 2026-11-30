@@ -134,6 +134,23 @@ class ControllerTests(unittest.TestCase):
         self.assertEqual(list(resumed.keys), [first["state_sha256"]])
         self.assertIn(attempt, resumed.ledger["active"])
 
+    def test_resume_rejects_hash_mismatch_before_truncating_any_tail(self):
+        store = self.store()
+        enqueue(store, self.parent, [snapshot(11)])
+        store.ledger["journal_sha256"][targeted.COMPLETE] = "0" * 64
+        targeted.durable_save(store.path, store.ledger)
+        snapshots = self.directory / targeted.SNAPSHOTS
+        original = snapshots.read_bytes() + b'{"interrupted":'
+        snapshots.write_bytes(original)
+        with self.assertRaisesRegex(ValueError, "Incorrect hash"):
+            self.store()
+        self.assertEqual(snapshots.read_bytes(), original)
+
+    def test_budget_rejects_invalid_wall_values(self):
+        for value in (True, None, "1", -1, float("nan"), float("inf"), 10**400):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                targeted.Budget(0., value, self.clock)
+
     def test_unrelated_windows_replace_error_fails_immediately(self):
         path = self.directory / "label_commit.json"
         with patch.object(targeted.os, "replace", side_effect=denied_replace(112)) as replace, \
@@ -358,7 +375,7 @@ class ControllerTests(unittest.TestCase):
         self.assertFalse(store.keys)
 
     def test_process_watchdog_uses_outer_whole_vector_deadline(self):
-        child = Mock()
+        child = Mock(pid=123456789)
         child.poll.return_value = None
         with patch.object(targeted.subprocess, "Popen", return_value=child), \
              patch.object(targeted.a2, "process_tree", return_value=None), \
@@ -504,12 +521,13 @@ class NativeParityTests(unittest.TestCase):
                 encoding="ascii",
             )
 
-            def run(mode, evaluator, **params):
+            def run(mode, evaluator, expected_exit=0, **params):
                 request = dict(mode=mode, evaluator=evaluator, instance=str(instance), seconds=20,
-                               memory_bytes=1024**3, memo_limit=10000, min_remaining=11, max_remaining=13,
-                               **params)
+                               memory_bytes=1024**3, memo_limit=10000, min_remaining=11, max_remaining=13)
+                request.update(params)
                 result = subprocess.run([str(binary)], input=json.dumps(request), text=True,
-                                        capture_output=True, timeout=25, check=True)
+                                        capture_output=True, timeout=25)
+                self.assertEqual(result.returncode, expected_exit, result.stderr)
                 return [json.loads(line) for line in result.stdout.splitlines()]
 
             checkpoint = None
@@ -533,6 +551,12 @@ class NativeParityTests(unittest.TestCase):
                 for event in events:
                     event.pop("probe_seconds")
             self.assertEqual(optimized, legacy)
+            for overrides, reason, exit_code in (
+                    (dict(seconds=0), "TIME_LIMIT", 2), (dict(memo_limit=0), "MEMORY_LIMIT", 2)):
+                events = run("evaluate", "optimized", expected_exit=exit_code, snapshot=snapshots[0], **overrides)
+                self.assertEqual(events[-1]["status"], "CENSORED")
+                self.assertEqual(events[-1]["failure_reason"], reason)
+                self.assertFalse(any(event["status"] == "COMPLETE" for event in events))
 
 
 if __name__ == "__main__":

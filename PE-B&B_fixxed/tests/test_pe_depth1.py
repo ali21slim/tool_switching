@@ -242,23 +242,54 @@ class Native(unittest.TestCase):
         self.assertEqual([row["status"] for row in rows], ["TIME_LIMIT"])
 
     def test_contained_worker_timeout_stops_process_tree(self):
+        import psutil
+
+        code = """import json, os, subprocess, sys, time
+child = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"])
+print(json.dumps({"event": "started", "parent": os.getpid(), "descendant": child.pid}), flush=True)
+sys.stdout.write('{"interrupted":')
+sys.stdout.flush()
+time.sleep(60)
+"""
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp)
-            marker = str(out / "orphan")
-            code = ("import subprocess, sys, time; "
-                    "subprocess.Popen([sys.executable, '-c', "
-                    "'import time; from pathlib import Path; time.sleep(0.8); Path(' + repr(sys.argv[1]) + ').touch()']); "
-                    "print('{\"event\":\"started\"}', flush=True); time.sleep(10)")
-            with archive.Budget(out / "budget.json", 5.) as budget:
-                worker = data.shared.Process([sys.executable, "-c", code, marker], out / "worker",
+            with archive.Budget(out / "budget.json", 30.) as budget:
+                now = [budget.clock()]
+                budget.clock = lambda: now[0]
+                worker = data.shared.Process([sys.executable, "-c", code], out / "worker",
                     None, .35, "CONTROLLER_TIMEOUT", budget, 1024 ** 3)
-                while (outcome := worker.poll()) is None:
-                    time.sleep(.01)
-                self.assertEqual(outcome.reason, "CONTROLLER_TIMEOUT")
-                self.assertEqual(outcome.events, [{"event": "started"}])
-                self.assertIsNone(worker.child)
-            time.sleep(.8)
-            self.assertFalse(Path(marker).exists())
+                try:
+                    synchronize_by = time.monotonic() + 10
+                    while time.monotonic() < synchronize_by:
+                        if worker.output.read_bytes().endswith(b'{"interrupted":'):
+                            break
+                        self.assertIsNone(worker.child.poll(), worker.error.read_text())
+                        time.sleep(.01)
+                    else:
+                        self.fail("Worker never flushed the startup event and partial record")
+                    started, = data.shared.read_events(worker.output)
+                    self.assertEqual(started["event"], "started")
+                    parent = psutil.Process(started["parent"])
+                    descendant = psutil.Process(started["descendant"])
+                    self.assertEqual(descendant.ppid(), parent.pid)
+                    now[0] = worker.deadline
+                    outcome = worker.poll()
+                    self.assertEqual(outcome.reason, "CONTROLLER_TIMEOUT")
+                    self.assertEqual(outcome.events, [started])
+                    self.assertIsNone(worker.child)
+                    for process in (parent, descendant):
+                        stopped_by = time.monotonic() + 5
+                        while process.is_running() and time.monotonic() < stopped_by:
+                            try:
+                                if process.status() == psutil.STATUS_ZOMBIE:
+                                    break
+                            except psutil.NoSuchProcess:
+                                break
+                            time.sleep(.01)
+                        else:
+                            self.assertFalse(process.is_running(), f"PID {process.pid} survived termination")
+                finally:
+                    worker.stop()
 
     def test_cli_snapshot_queue_resume_and_report(self):
         catalog = dict(self.parent, family="Catanzaro", split="train")

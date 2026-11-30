@@ -27,9 +27,14 @@ std::string line(std::istream& input) {
 std::vector<int> integers(const std::string& value, int count) {
     std::istringstream stream(value);
     std::vector<int> result;
-    int number;
-    while (stream >> number) result.push_back(number);
-    if (!stream.eof() || result.size() != static_cast<std::size_t>(count))
+    for (int index = 0; index < count; ++index) {
+        int number;
+        if (!(stream >> number))
+            throw std::invalid_argument("malformed integer row or wrong field count");
+        result.push_back(number);
+    }
+    stream >> std::ws;
+    if (!stream.eof())
         throw std::invalid_argument("malformed integer row or wrong field count");
     return result;
 }

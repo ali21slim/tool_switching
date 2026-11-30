@@ -1,0 +1,30 @@
+-- The CXX compiler identification is GNU 15.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (3.9s)
+-- Generating done (1.7s)
+-- Build files have been written to: /mnt/c/Users/jawad/Desktop/Projects/tool_switching/build/followup/linux-router_fixed
+[ 33%] Building CXX object CMakeFiles/ssp_router_stage_tests.dir/native/test_cbb.cpp.o
+[ 33%] Building CXX object CMakeFiles/ssp_router.dir/native/main.cpp.o
+[ 33%] Building CXX object CMakeFiles/ssp_router_hgs_tests.dir/native/test_hgs.cpp.o
+[ 44%] Building CXX object CMakeFiles/ssp_router_stage_tests.dir/mnt/c/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/src/instance.cpp.o
+[ 55%] Building CXX object CMakeFiles/ssp_router_hgs_tests.dir/mnt/c/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/src/instance.cpp.o
+[ 66%] Building CXX object CMakeFiles/ssp_router.dir/mnt/c/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/src/instance.cpp.o
+[ 77%] Linking CXX executable ssp_router_stage_tests
+[ 88%] Linking CXX executable ssp_router_hgs_tests
+[ 88%] Built target ssp_router_stage_tests
+[ 88%] Built target ssp_router_hgs_tests
+[100%] Linking CXX executable ssp_router
+[100%] Built target ssp_router
+Test project /mnt/c/Users/jawad/Desktop/Projects/tool_switching/build/followup/linux-router_fixed
+    Start 1: ssp_router_stage_tests
+1/2 Test #1: ssp_router_stage_tests ...........   Passed    0.00 sec
+    Start 2: ssp_router_hgs_tests
+2/2 Test #2: ssp_router_hgs_tests .............   Passed    0.02 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   0.06 sec

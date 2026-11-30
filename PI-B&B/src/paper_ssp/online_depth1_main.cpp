@@ -7,10 +7,10 @@ int main(){try{
  online_depth1::Context c(load_instance(req.at("instance").s()));
  bool timed=req.o.count("timing_metadata")&&req.at("timing_metadata").b();
  if(timed)c.actual.start=online_start;
- if(req.o.count("seconds"))c.actual.seconds=std::stod(req.at("seconds").text);
+ if(req.o.count("seconds"))c.actual.seconds=diagnostic_json::parse_seconds(req.at("seconds"));
  if(req.o.count("memo_limit"))c.actual.maxmemo=req.at("memo_limit").u();
- if(req.o.count("small_cap"))c.options.small_cap=std::stod(req.at("small_cap").text);
- if(req.o.count("large_cap"))c.options.large_cap=std::stod(req.at("large_cap").text);
+ if(req.o.count("small_cap"))c.options.small_cap=diagnostic_json::parse_seconds(req.at("small_cap"));
+ if(req.o.count("large_cap"))c.options.large_cap=diagnostic_json::parse_seconds(req.at("large_cap"));
  if(req.o.count("campaign_deadlines"))c.strict_parent_deadline=req.at("campaign_deadlines").b();
  std::ofstream trace(req.at("trace").s(),std::ios::app);if(!trace)throw std::runtime_error("trace open failed");
  const int initial=c.actual.U;

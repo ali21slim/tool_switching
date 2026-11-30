@@ -88,7 +88,8 @@ class EscalationTests(unittest.TestCase):
 
     def test_nonzero_exit_observed_at_watchdog_is_not_censoring(self):
         fake = SimpleNamespace(child=SimpleNamespace(returncode=17), exited_before_watchdog=17,
-                               deadline=10., begun=0., stop=lambda: None,
+                               deadline=10., begun=0., memory_bytes=100, peak_tree_rss_bytes=0,
+                                   memory=SimpleNamespace(peak=0), stop=lambda: None,
                                poll=lambda: SimpleNamespace(reason="TIME_LIMIT", wall=10.))
         budget = SimpleNamespace(check=lambda: None, left=lambda: 10.)
         cbb = campaign.base.router

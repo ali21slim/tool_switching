@@ -124,12 +124,15 @@ pe::Snapshot restore(const pe::Solver& solver, const J& saved,
     return state;
 }
 
-void collect(const pe::Solver& solver, const pe::Sequence& sizes, int n, const J& request) {
+void collect(const pe::Solver& solver, const pe::Sequence& sizes, int n, const J& request,
+             Clock::time_point invocation_start) {
     pe::Options opts;
     const auto begin = Clock::now();
     opts.limits.seconds = seconds(request.at("seconds"));
+    opts.limits.invocation_start = invocation_start;
     if (request.o.count("search_seconds"))
-        opts.limits.seconds = std::min(opts.limits.seconds, seconds(request.at("search_seconds")));
+        opts.limits.seconds = std::min(opts.limits.seconds,
+                                      elapsed(invocation_start) + seconds(request.at("search_seconds")));
     if (request.o.count("node_limit")) opts.limits.nodes = request.at("node_limit").u();
     const auto quota = request.at("per_r").i();
     if (!quota) throw std::invalid_argument("per_r must be positive");
@@ -180,13 +183,14 @@ bool proven(const pe::VectorReplay& vector, std::size_t r) {
     return vector.trials.size() == r && vector.trials.back().result.status == pe::Status::SubtreeComplete;
 }
 
-void evaluate(const pe::Solver& solver, const J& request) {
+void evaluate(const pe::Solver& solver, const J& request, Clock::time_point batch_start) {
     const bool parity = request.o.count("parity") && request.at("parity").b();
     const bool expanded = request.o.count("expanded_timing") && request.at("expanded_timing").b();
     const double candidate_seconds = seconds(request.at("candidate_seconds"));
-    const auto batch_start = Clock::now();
     const double batch_cap = request.o.count("seconds") ? seconds(request.at("seconds")) : 900;
-    for (const auto& row : request.at("states").a) {
+    const auto& states = request.at("states");
+    if (states.type != J::Array) throw std::invalid_argument("states must be an array");
+    for (const auto& row : states.a) {
         const auto begun = Clock::now();
         const double batch_remaining = batch_cap - elapsed(batch_start);
         if (batch_remaining <= 0 || stopped()) break;
@@ -279,6 +283,7 @@ void evaluate(const pe::Solver& solver, const J& request) {
 }
 
 int main() {
+    const auto invocation_start = Clock::now();
     std::signal(SIGINT, interrupt);
     std::ios::sync_with_stdio(false);
     try {
@@ -289,8 +294,8 @@ int main() {
         const int n = instance.n;
         pe::Solver solver(std::move(instance));
         const auto mode = request.at("mode").s();
-        if (mode == "collect") collect(solver, ints(request.at("remaining_sizes")), n, request);
-        else if (mode == "evaluate") evaluate(solver, request);
+        if (mode == "collect") collect(solver, ints(request.at("remaining_sizes")), n, request, invocation_start);
+        else if (mode == "evaluate") evaluate(solver, request, invocation_start);
         else throw std::invalid_argument("unknown worker mode");
     } catch (const std::exception& error) {
         emit(J::object({{"event", "error"}, {"error", error.what()}}));

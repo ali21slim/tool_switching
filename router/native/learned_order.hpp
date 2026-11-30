@@ -8,7 +8,7 @@ inline std::vector<paper_ssp::mlp::V> pe_order_features(const paper_ssp::Model& 
     using namespace paper_ssp;
     const auto& in = model.in;
     const auto past = model.used(prefix);
-    const auto magazine = model.ktns(prefix, true);
+    const auto magazine = model.ktns(prefix, MagazineUniverse::AllDeclaredTools);
     const S empty;
     const auto& last = prefix.empty() ? empty : model.tools[prefix.back()];
     const auto& loaded = prefix.empty() ? empty : magazine.second.back();

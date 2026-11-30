@@ -1,0 +1,127 @@
+{
+  "before_offsets": {
+    "attempts.jsonl": 3856,
+    "censored_or_failed.jsonl": 0,
+    "paired_results.jsonl": 5492,
+    "preprocess_records.jsonl": 31789
+  },
+  "configuration_sha256": "e462bfa9440406884089d77ed7b87925b247ce76309ebd73ce93502dd7d2d584",
+  "final_offsets": {
+    "attempts.jsonl": 19264,
+    "censored_or_failed.jsonl": 296,
+    "paired_results.jsonl": 27539,
+    "preprocess_records.jsonl": 31789
+  },
+  "interrupt_record": [
+    {
+      "attempt": 1,
+      "instance_id": "Catanzaro__Tabela1__datA4",
+      "key": "d1733e47a619e498f854c9eee77a5b3464d8128b8a9868dd135d44f193503472",
+      "phase": "PI",
+      "tier": 0
+    }
+  ],
+  "journal_sha256": {
+    "attempts.jsonl": "430b5d9af6e66d1cb3d2e1432ac9b29c22ad52f33b21612996eb077136fee481",
+    "censored_or_failed.jsonl": "b483b72ad63146192019aff01424904e2540fe2733bb73bc405490cbc4c4eca9",
+    "paired_results.jsonl": "6290c3ecd9b2ebf88a4c08e3641333879b96ffe4bd8dbda964e819b5302d005f",
+    "preprocess_records.jsonl": "1cb6048839b2ba159b13f7e7f0a50a6b6ef7de6e0dcd7837d752b05cb0bb6b55"
+  },
+  "labels": {
+    "Catanzaro__Tabela1__datA3": {
+      "arms": {
+        "PE": [
+          "PROVEN",
+          8
+        ],
+        "PI": [
+          "PROVEN",
+          8
+        ]
+      },
+      "fingerprint": "7745a5cf342322c346a45175edd636e2107c23f51a7dbf73e96c6c6f7f8ed160",
+      "key": "994205eda7236ec900bb71c13aa5ef304de085cdae04f07972effe82b55ca5c0"
+    },
+    "Catanzaro__Tabela1__datA4": {
+      "arms": {
+        "PE": [
+          "PROVEN",
+          9
+        ],
+        "PI": [
+          "PROVEN",
+          9
+        ]
+      },
+      "fingerprint": "a9e9d4b878e90a7a6e57332a62fbb764b1049ae566216397cdf0771b5450822e",
+      "key": "d1733e47a619e498f854c9eee77a5b3464d8128b8a9868dd135d44f193503472"
+    },
+    "Catanzaro__Tabela1__datA9": {
+      "arms": {
+        "PE": [
+          "PROVEN",
+          9
+        ],
+        "PI": [
+          "PROVEN",
+          9
+        ]
+      },
+      "fingerprint": "0e34bc30d4b2223eeb372b6c7c2daa366a37ee89512a4ebb26d2caa0dbabe0cb",
+      "key": "07d915d9e6161d3ad238e1eb3303eea14c959c37ad8f9cce8f238c915836ba75"
+    },
+    "Catanzaro__Tabela2__datA8": {
+      "arms": {
+        "PE": [
+          "PROVEN",
+          5
+        ],
+        "PI": [
+          "PROVEN",
+          5
+        ]
+      },
+      "fingerprint": "48e760ea5f6aff6ce3a457f9884dc808583d5ae30f87e756c2f762756ee3cabd",
+      "key": "a0e4ad84f38707bd5e878d019a9dcb1bc77d7839ae34cb4465f5818af90cef63"
+    },
+    "Catanzaro__Tabela3__datA10": {
+      "arms": {
+        "PE": [
+          "PROVEN",
+          4
+        ],
+        "PI": [
+          "PROVEN",
+          4
+        ]
+      },
+      "fingerprint": "8816144ba4e414014307c96d1fff30298bc9a9b2cf49848f84c3ccc15a82482f",
+      "key": "a3354bc8e49d6c1e1151b4eaf74dfbf6b0c7f560c24faee3e5805e6257b285a1"
+    }
+  },
+  "recovery_events": [
+    {
+      "attempt": 1,
+      "event": "INTERRUPTED_BEFORE_COMMIT",
+      "instance_id": "Catanzaro__Tabela1__datA4",
+      "invocation": 1,
+      "key": "d1733e47a619e498f854c9eee77a5b3464d8128b8a9868dd135d44f193503472",
+      "phase": "PI",
+      "tier": 0
+    }
+  ],
+  "reference_budget": {
+    "limit_seconds": 45.0,
+    "reserved_through_seconds": 8.837473455999998,
+    "spent_seconds": 8.837473455999998
+  },
+  "resumed_budget": {
+    "limit_seconds": 45.0,
+    "reserved_through_seconds": 20.19383372300001,
+    "spent_seconds": 20.19383372300001
+  },
+  "terminated_pids": [
+    1028
+  ],
+  "worker_sha256": "21060a3f1af8d6366701e96875697a865d5823a7173792715e40cea6655533f6"
+}

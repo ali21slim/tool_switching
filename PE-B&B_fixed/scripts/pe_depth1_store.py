@@ -143,19 +143,23 @@ class Budget:
         self.clock = time.monotonic
         self.start = self.clock() if began is None else began
         previous = a1.read(path) if path.exists() else {"limit_s": limit, "charged_s": 0.}
-        self.limit = previous["limit_s"]
+        if limit is not None:
+            shared.wall_seconds(limit)
+        self.limit = shared.wall_seconds(previous["limit_s"])
+        self.base = shared.wall_seconds(previous["charged_s"])
+        if self.base > self.limit:
+            raise ValueError("Charged time exceeds the saved wall budget")
         if per_invocation:
             if limit is None:
                 raise ValueError("An invocation wall budget is required")
-            self.limit = previous["charged_s"] + limit
+            self.limit = shared.wall_seconds(self.base + limit)
         elif extend and limit is not None and limit > self.limit:
             self.limit = limit
         if not per_invocation and limit is not None and limit != self.limit:
             raise ValueError("Resume must keep the original global wall budget")
-        self.base = previous["charged_s"]
-        self.deadline = self.start + max(0., self.limit - self.base)
+        self.deadline = shared.wall_seconds(self.start + max(0., self.limit - self.base))
         reserve = min(3., (self.deadline - self.start) / 5) if reserve is None else reserve
-        self.reserve = reserve
+        self.reserve = shared.wall_seconds(reserve)
         self.work_deadline = max(self.start, self.deadline - reserve)
         self.processes = set()
         self.finished = threading.Event()

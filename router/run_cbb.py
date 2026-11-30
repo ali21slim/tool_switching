@@ -246,7 +246,9 @@ def native_call(worker, budget, request, cap=None, memory_bytes=None):
                 time.sleep(min(.002, max(0., process.deadline - budget.clock())))
         finally:
             process.stop()
-        diagnostics = dict(exit_code=child.returncode, memory_limit_bytes=memory, watchdog=outcome.reason,
+        diagnostics = dict(exit_code=child.returncode, memory_limit_bytes=process.memory_bytes, watchdog=outcome.reason,
+                           peak_worker_tree_rss_bytes=process.peak_tree_rss_bytes,
+                           peak_campaign_rss_bytes=process.memory.peak,
                            charged_wall_seconds=outcome.wall, native_cap_seconds=native_seconds,
                            effective_watchdog_cap_seconds=process.deadline-process.begun)
         exited = process.exited_before_watchdog

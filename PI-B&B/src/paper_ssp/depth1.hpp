@@ -47,7 +47,9 @@ private:
 public:
  Context(Instance in,P prefix,int u,std::string source,std::string case_name,std::string execution_mode,double limit,std::size_t memo_limit,const std::string&trace_path=""):
   engine(in),root(std::move(prefix)),instance_id(std::move(source)),case_id(std::move(case_name)),mode(std::move(execution_mode)),frozen_u(u),original(std::move(in)){
-  if(u<0)throw std::invalid_argument("negative U");S seen;for(int j:root)if(j<0||j>=original.n||!seen.insert(j).second)throw std::invalid_argument("invalid original-job prefix");auto seed=engine.model.seed();for(int j:seed)if(!seen.count(j))throw std::invalid_argument("prefix omitted original PI seed");if(seed.size()==2&&std::find(root.begin(),root.end(),seed[0])>std::find(root.begin(),root.end(),seed[1]))throw std::invalid_argument("prefix reversed PI seed");
+  if(u<0)throw std::invalid_argument("negative U");
+  validate_jobs(root,original.n);
+  if(!is_subsequence(engine.model.seed(),root))throw std::invalid_argument("prefix omitted or reversed PI seed");
   engine.U=u;engine.seconds=limit;engine.maxmemo=memo_limit;engine.profile_pi_continuations=true;
   if(mode!="pi_depth1_root_only"&&mode!="pi_depth1_online"&&mode!="pi_depth1_q1")throw std::invalid_argument("invalid depth-1 mode");
   if(!trace_path.empty()){if(mode!="pi_depth1_online")throw std::invalid_argument("decision trace requires online mode");trace.open(trace_path);if(!trace)throw std::invalid_argument("cannot open online decision trace");}

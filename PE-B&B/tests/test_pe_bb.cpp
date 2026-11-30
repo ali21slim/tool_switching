@@ -1,6 +1,9 @@
 #include "paper_ssp/core.hpp"
+#include "paper_ssp/hgs_cbb.hpp"
 #include "pe_bb.hpp"
 #include "ktns.hpp"
+#include "../../router/native/cbb.hpp"
+#include "../../router/native/learned_order.hpp"
 
 #include <iomanip>
 #include <iostream>
@@ -228,12 +231,70 @@ struct Oracle {
         return enumerate(solver, prefix, 0, (Mask{1} << in.n) - 1, {});
     }
 
+    void check_paper(paper_ssp::Engine& engine, const pe::Solver& solver, int optimum) {
+        using namespace paper_ssp;
+        Sequence order(in.n);
+        std::iota(order.begin(), order.end(), 0);
+        std::vector<Sequence> samples{{}, engine.model.seed(), {order.back()}};
+        std::vector<int> constrained(samples.size(), infinity);
+        do {
+            const int objective = cost(order);
+            for (std::size_t k = 0; k < samples.size(); ++k)
+                if (is_subsequence(samples[k], order)) constrained[k] = std::min(constrained[k], objective);
+        } while (std::next_permutation(order.begin(), order.end()));
+        for (std::size_t k = 0; k < samples.size(); ++k) {
+            const auto& prefix = samples[k];
+            for (int bound : engine.bounds(prefix))
+                require(bound <= constrained[k], "PI bound exceeds constrained oracle optimum");
+            const auto full = engine.model.ktns(prefix, MagazineUniverse::AllDeclaredTools);
+            const auto reduced = engine.model.ktns(prefix);
+            const auto optimized = solver.evaluate_prefix(prefix);
+            require(full.first == cost(prefix) && reduced.first == full.first,
+                    "paper KTNS disagrees with magazine DP");
+            for (std::size_t j = 0; j < full.second.size(); ++j)
+                require(Sequence(full.second[j].begin(), full.second[j].end()) == optimized.magazines[j],
+                        "full-universe paper and optimized PE magazine states differ");
+            const int upper = cost(order);
+            if (in.n - int(prefix.size()) >= 2 && std::max(optimized.l4, solver.evaluate_prefix({}).l4) < upper &&
+                !optimized.dominance5 && !optimized.dominance6_right) {
+                pe::CandidateFeatures features;
+                const auto restored = solver.restore(prefix, {order, upper}, order, {}, &features);
+                const auto routed = ssp_router::pe_order_features(
+                    engine.model, prefix, restored.remaining(), optimized.l4, upper);
+                require(pe::students::matrix(features) == routed, "PE teacher and router student features differ");
+                ++feature_checks;
+            }
+        }
+        for (int policy = 0; policy < 3; ++policy) {
+            Engine trial(in);
+            trial.best = order;
+            trial.U = cost(order);
+            trial.max_bounds_cache = policy == 1 ? 0 : trial.max_bounds_cache;
+            if (policy == 1) trial.student_job = [](const Model& model, const P& prefix) {
+                return model.rest(prefix).back();
+            };
+            if (policy == 2) trial.student_job = [](const Model& model, const P& prefix) {
+                const auto candidates = model.rest(prefix);
+                return candidates[(prefix.size() * 73 + prefix.back()) % candidates.size()];
+            };
+            const auto root = trial.model.seed();
+            if (trial.bounds(root).back() < trial.U) trial.dfs(root, "paper_pi");
+            check_witness({trial.best, trial.U}, optimum);
+            if (policy == 1) require(trial.bounds_cache.empty(), "disabled cache grew");
+        }
+        engine.best = order;
+        engine.U = cost(order);
+        if (engine.l4({}) < engine.U) engine.dfs({}, "paper_pe");
+        check_witness({engine.best, engine.U}, optimum);
+    }
+
     static constexpr int infinity = 100000;
     const Instance& in;
     std::vector<Mask> required;
     std::vector<std::vector<Mask>> feasible;
     std::uint64_t prefix_checks = 0;
     std::uint64_t dominance_swaps = 0;
+    std::uint64_t feature_checks = 0;
     std::unordered_map<std::uint64_t, int> completion_optima;
 };
 
@@ -253,7 +314,8 @@ int pi_objective(const Instance& in, double& wall, std::uint64_t& nodes) {
 
 void row(const std::string& name, const Instance& in, const pe::Result& pe,
          int optimum, std::uint64_t prefix_checks, double oracle_s,
-         int pi, double pi_s, std::uint64_t pi_nodes, std::uint64_t dominance_swaps = 0) {
+         int pi, double pi_s, std::uint64_t pi_nodes, std::uint64_t dominance_swaps = 0,
+         std::uint64_t feature_checks = 0) {
     const auto& p = pe.profile;
     std::cout << name << ',' << in.n << ',' << in.m << ',' << in.c << ',';
     if (optimum >= 0) std::cout << optimum;
@@ -263,7 +325,7 @@ void row(const std::string& name, const Instance& in, const pe::Result& pe,
     if (optimum >= 0) std::cout << oracle_s;
     std::cout << ',' << pe.elapsed_wall_s << ',' << pi_s << ',' << p.ktns_s
               << ',' << p.bound_s << ',' << p.dominance_s << ',' << p.state_s
-              << ',' << p.snapshot_s << ',' << p.snapshots << ',' << dominance_swaps << '\n';
+              << ',' << p.snapshot_s << ',' << p.snapshots << ',' << dominance_swaps << ',' << feature_checks << '\n';
 }
 
 void parity(const std::string& name, const Instance& in) {
@@ -277,6 +339,26 @@ void parity(const std::string& name, const Instance& in) {
     std::uint64_t pi_nodes;
     const int pi = pi_objective(in, pi_s, pi_nodes);
     require(pi == optimum, "PI disagrees with independent oracle");
+    Sequence input(in.n);
+    std::iota(input.begin(), input.end(), 0);
+    const ssp_router::Incumbent seed{input, oracle.cost(input)};
+    for (const auto algorithm : {ssp_router::Algorithm::PI, ssp_router::Algorithm::PE}) {
+        const auto trial = ssp_router::search(in, algorithm, seed, Clock::now(), 3., 3., 100000);
+        require(trial.status == "TREE_COMPLETE" && trial.certified_lower == optimum,
+                "router exact arm lacks oracle-backed proof");
+        oracle.check_witness({trial.incumbent.order, trial.incumbent.upper}, optimum);
+    }
+    paper_ssp::Engine combination(in);
+    combination.best = input;
+    combination.U = seed.upper;
+    const auto combined = paper_ssp::cbb(combination, {});
+    require(combined.at("status").s() == "COMPLETE" && combined.at("valid_global_lb").i() == optimum,
+            "paper C-B&B lacks oracle-backed proof");
+    oracle.check_witness({combination.best, combination.U}, optimum);
+    if (in.n <= 6) {
+        paper_ssp::Engine engine(in);
+        oracle.check_paper(engine, solver, optimum);
+    }
     for (int toggles = 0; toggles < 4; ++toggles) {
         pe::Options options;
         options.dominance = {bool(toggles & 1), bool(toggles & 2)};
@@ -291,7 +373,7 @@ void parity(const std::string& name, const Instance& in) {
         if (!options.dominance.proposition6) require(!result.dominance6_prunes, "Prop. 6 disabled");
         if (toggles == 3)
             row(name, in, result, optimum, oracle.prefix_checks, oracle_s, pi, pi_s, pi_nodes,
-                oracle.dominance_swaps);
+                oracle.dominance_swaps, oracle.feature_checks);
     }
     Sequence reverse(in.n);
     std::iota(reverse.rbegin(), reverse.rend(), 0);
@@ -659,7 +741,7 @@ int main() {
                   << "case,n,m,c,oracle_objective,pe_objective,pi_objective,prefix_checks,"
                      "pe_nodes,pi_nodes,pe_bound_prunes,pe_dominance5_prunes,pe_dominance6_prunes,"
                      "oracle_s,pe_profiled_s,pi_s,ktns_s,bound_s,dominance_s,state_s,snapshot_s,snapshots,"
-                     "dominance_swaps_checked\n";
+                     "dominance_swaps_checked,feature_checks\n";
         propositions();
         controls();
         wide();
@@ -672,8 +754,8 @@ int main() {
                                                 {0, 2, 3, 4, 5}, {0, 1, 3, 4, 5}, {0, 1, 2, 4, 5}}));
         parity("symmetric_groups", make_instance(6, 3, {{0, 1}, {2, 3}, {4, 5}, {2, 3}, {0, 1}, {4, 5}}));
         std::mt19937 rng(473976U);
-        for (int i = 0; i < 25; ++i) {
-            const int n = i == 24 ? 8 : 3 + i % 5, m = 4 + i % 4, c = 1 + i % m;
+        for (int i = 0; i < 350; ++i) {
+            const int n = i == 24 ? 8 : 2 + i % 5, m = 3 + i % 5, c = 1 + ((i / 5) % m);
             std::vector<Sequence> jobs(n);
             for (auto& job : jobs) {
                 Sequence tools(m);

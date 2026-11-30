@@ -1,4 +1,5 @@
 #include "solver.hpp"
+#include "diagnostic_json.hpp"
 #include "ktns.hpp"
 #include "mlsb_diagnostic.hpp"
 #include "mlsb_capture.hpp"
@@ -51,10 +52,7 @@ int main(int argc, char** argv) {
                 else if (value == "mlsb_w5_quadratic") options.policy = BranchPolicy::MLSBW5Quadratic;
                 else throw std::invalid_argument("unknown policy: " + value);
             } else if (key == "--time-limit-s") {
-                std::size_t used = 0;
-                options.time_limit_s = std::stod(value, &used);
-                if (used != value.size() || !std::isfinite(options.time_limit_s) || options.time_limit_s < 0)
-                    throw std::invalid_argument("invalid time limit");
+                options.time_limit_s = diagnostic_json::parse_seconds(value);
             } else if (key == "--node-limit") {
                 if (value.empty() || value.find_first_not_of("0123456789") != std::string::npos)
                     throw std::invalid_argument("invalid node limit");

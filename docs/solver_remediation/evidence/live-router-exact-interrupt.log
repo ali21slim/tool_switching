@@ -1,0 +1,9 @@
+[router] preprocessed=0/5 pairs=0 identifiable=0 pending=0 remaining_originals=5 invocation_work_seconds_left=34.2
+preprocess Catanzaro__Tabela1__datA9 READY (1)
+preprocess Catanzaro__Tabela1__datA3 READY (2)
+preprocess Catanzaro__Tabela1__datA4 READY (3)
+preprocess Catanzaro__Tabela2__datA8 READY (4)
+exact Catanzaro__Tabela1__datA3 PI cap=1 attempt=1: PROVEN
+exact Catanzaro__Tabela1__datA3 PE cap=1 attempt=1: PROVEN
+preprocess Catanzaro__Tabela3__datA10 READY (5)
+Interrupted. Resume from the committed campaign ledger.

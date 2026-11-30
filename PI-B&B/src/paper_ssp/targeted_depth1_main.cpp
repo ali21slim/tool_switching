@@ -46,20 +46,14 @@ void emit(J event) {
 
 P checked_jobs(const J& value, int n, bool complete = false) {
     P order = ints(value);
-    S distinct(order.begin(), order.end());
-    if (distinct.size() != order.size() || (complete && order.size() != static_cast<std::size_t>(n))
-        || (!distinct.empty() && (*distinct.begin() < 0 || *distinct.rbegin() >= n))) {
-        throw std::invalid_argument("invalid original job IDs");
-    }
+    validate_jobs(order, n, complete);
     return order;
 }
 
 void restore_incumbent(Engine& engine, const J& state) {
     engine.best = checked_jobs(state.at("incumbent_solution"), engine.model.in.n, true);
     engine.U = state.at("U").i();
-    if (engine.model.iga(engine.best) != engine.U) {
-        throw std::invalid_argument("incumbent objective does not match witness");
-    }
+    verify_incumbent(engine.model, engine.best, engine.U);
 }
 
 J snapshot(const Engine& engine, const P& prefix, const P& rest, const P& bounds) {
@@ -81,8 +75,13 @@ J discover(Engine& engine, const J& request, int minimum, int maximum, bool opti
         restore_incumbent(engine, prior);
         engine.nodes = prior.at("state_visit_id").u();
         frontier.clear();
-        for (const auto& prefix : prior.at("frontier").a) {
-            frontier.push_back(checked_jobs(prefix, engine.model.in.n));
+        const auto& pending = prior.at("frontier");
+        if (pending.type != J::Array) throw std::invalid_argument("frontier must be an array");
+        const auto seed = engine.model.seed();
+        for (const auto& prefix : pending.a) {
+            auto jobs = checked_jobs(prefix, engine.model.in.n);
+            if (!is_subsequence(seed, jobs)) throw std::invalid_argument("frontier omitted the PI seed");
+            frontier.push_back(std::move(jobs));
         }
     }
     J states = J::array();
@@ -173,6 +172,8 @@ J evaluate(Engine& engine, const J& request, int minimum, int maximum, bool opti
     const auto& state = request.at("snapshot");
     restore_incumbent(engine, state);
     const auto prefix = checked_jobs(state.at("prefix"), engine.model.in.n);
+    if (!is_subsequence(engine.model.seed(), prefix))
+        throw std::invalid_argument("snapshot omitted the PI seed");
     const auto remaining = engine.model.rest(prefix);
     const int r = static_cast<int>(remaining.size());
     if (r < minimum || r > maximum || remaining != ints(state.at("remaining"))
@@ -279,7 +280,7 @@ int main() {
         Existing context(load_instance(request.at("instance").s()));
         auto& engine = context.actual;
         engine.start = begun;
-        engine.seconds = std::stod(request.at("seconds").text);
+        engine.seconds = diagnostic_json::parse_seconds(request.at("seconds"));
         engine.maxmemo = request.at("memo_limit").u();
         if (!std::isfinite(engine.seconds) || engine.seconds <= 0) throw Limit("TIME_LIMIT");
         const auto evaluator = request.o.count("evaluator") ? request.at("evaluator").s() : "legacy";

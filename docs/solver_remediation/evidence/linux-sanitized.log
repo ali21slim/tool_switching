@@ -1,0 +1,32 @@
+-- The CXX compiler identification is GNU 15.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (2.4s)
+-- Generating done (1.4s)
+-- Build files have been written to: /mnt/c/Users/jawad/Desktop/Projects/tool_switching/build/followup/linux-sanitized
+[ 66%] Building CXX object CMakeFiles/ssp_paper.dir/src/paper_ssp/main.cpp.o
+[ 66%] Building CXX object CMakeFiles/ssp_paper.dir/src/instance.cpp.o
+[100%] Linking CXX executable ssp_paper
+[100%] Built target ssp_paper
+[ 66%] Building CXX object CMakeFiles/ssp_depth1_tests.dir/tests/test_pi_depth1_native.cpp.o
+[ 66%] Building CXX object CMakeFiles/ssp_depth1_tests.dir/src/instance.cpp.o
+[100%] Linking CXX executable ssp_depth1_tests
+[100%] Built target ssp_depth1_tests
+Test project /mnt/c/Users/jawad/Desktop/Projects/tool_switching/build/followup/linux-sanitized
+    Start 2: ssp_depth1_tests
+1/1 Test #2: ssp_depth1_tests .................   Passed    0.08 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.10 sec
+......ss
+----------------------------------------------------------------------
+Ran 8 tests in 4.078s
+
+OK (skipped=2)
+[ 33%] Building CXX object CMakeFiles/ssp_paper.dir/src/paper_ssp/main.cpp.o
+[ 66%] Linking CXX executable ssp_paper
+[100%] Built target ssp_paper

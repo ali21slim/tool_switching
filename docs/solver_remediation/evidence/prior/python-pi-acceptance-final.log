@@ -1,0 +1,485 @@
+.......s.FF....F...FF.................F...FFF....F............................F.F................ss..... [ 60%]
+.......s.sF........s.....s......................s.......F [ 93%]
+............                  [100%]
+================================== FAILURES ===================================
+_______________ SelectionTests.test_duplicate_missing_selection _______________
+
+self = <test_experiment_A.SelectionTests testMethod=test_duplicate_missing_selection>
+
+    def test_duplicate_missing_selection(self):
+>       content=(experiment.V1/'selection.csv').read_bytes()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+PI-B&B\tests\test_experiment_A.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\AppData\Local\Programs\Python\Python313-arm64\Lib\pathlib\_abc.py:625: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/results/initializer_campaign_v1/selection.csv')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\jawad\\Desktop\\Projects\\tool_switching\\PI-B&B\\results\\initializer_campaign_v1\\selection.csv'
+
+..\..\..\AppData\Local\Programs\Python\Python313-arm64\Lib\pathlib\_local.py:537: FileNotFoundError
+____________________ SelectionTests.test_frozen_selection _____________________
+
+self = <test_experiment_A.SelectionTests testMethod=test_frozen_selection>
+
+    def test_frozen_selection(self):
+>       content,rows=experiment.selection()
+                     ^^^^^^^^^^^^^^^^^^^^^^
+
+PI-B&B\tests\test_experiment_A.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+PI-B&B\scripts\run_initializer_experiment_A.py:77: in selection
+    content=(V1/'selection.csv').read_bytes()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python313-arm64\Lib\pathlib\_abc.py:625: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/results/initializer_campaign_v1/selection.csv')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\jawad\\Desktop\\Projects\\tool_switching\\PI-B&B\\results\\initializer_campaign_v1\\selection.csv'
+
+..\..\..\AppData\Local\Programs\Python\Python313-arm64\Lib\pathlib\_local.py:537: FileNotFoundError
+___________ ExperimentTests.test_manifest_and_report_failure_slots ____________
+
+self = <test_experiment_A.ExperimentTests testMethod=test_manifest_and_report_failure_slots>
+
+    def test_manifest_and_report_failure_slots(self):
+        from initializer_experiment_A_report import write_report
+        with tempfile.TemporaryDirectory(dir=ROOT/'build') as folder,patch.object(experiment,'OUT',Path(folder)):
+>           out=Path(folder);content=(experiment.V1/'selection.csv').read_bytes()
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+PI-B&B\tests\test_experiment_A.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\AppData\Local\Programs\Python\Python313-arm64\Lib\pathlib\_abc.py:625: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/results/initializer_campaign_v1/selection.csv')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\jawad\\Desktop\\Projects\\tool_switching\\PI-B&B\\results\\initializer_campaign_v1\\selection.csv'
+
+..\..\..\AppData\Local\Programs\Python\Python313-arm64\Lib\pathlib\_local.py:537: FileNotFoundError
+_____ RunnerTests.test_full_mock_report_deterministic_and_critical_checks _____
+
+self = <test_graph_campaign_v2.RunnerTests testMethod=test_full_mock_report_deterministic_and_critical_checks>
+
+    def test_full_mock_report_deterministic_and_critical_checks(self):
+>       instances = graph.validate_inputs(self.rows)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+PI-B&B\tests\test_graph_campaign_v2.py:126: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+rows = [{'instance_id': 'Yanasse__Tabela5__L1-1', 'family': 'Yanasse', 'n_jobs': '10', 'n_tools': '10', ...}, {'instance_id':... '10', ...}, {'instance_id': 'Yanasse__Tabela5__L2-1', 'family': 'Yanasse', 'n_jobs': '10', 'n_tools': '10', ...}, ...]
+
+    def validate_inputs(rows):
+        catalog = ROOT / "data/catalog.csv"
+        lock = ROOT / "data/source.lock.json"
+        if not catalog.is_file() or digest(catalog) != CATALOG_SHA:
+            raise ValueError("expected catalog missing or SHA-256 differs; do not substitute data")
+        if not lock.is_file() or decode_json(lock.read_text(encoding="utf-8")).get("commit") != UPSTREAM_COMMIT:
+>           raise ValueError("expected pinned source.lock.json missing or commit differs")
+E           ValueError: expected pinned source.lock.json missing or commit differs
+
+PI-B&B\scripts\run_graph_campaign_v2.py:79: ValueError
+_______ RunnerTests.test_prepare_idempotence_zero_status_and_hash_guard _______
+
+self = <test_graph_campaign_v2.RunnerTests testMethod=test_prepare_idempotence_zero_status_and_hash_guard>
+
+    def test_prepare_idempotence_zero_status_and_hash_guard(self):
+        with patch("audit_benchmarks.audit"), patch.object(graph, "environment", return_value={"mock": True}), redirect_stdout(io.StringIO()):
+>           graph.prepare()
+
+PI-B&B\tests\test_graph_campaign_v2.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+PI-B&B\scripts\run_graph_campaign_v2.py:242: in prepare
+    instances = validate_inputs(rows)
+                ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+rows = [{'instance_id': 'Yanasse__Tabela5__L1-1', 'family': 'Yanasse', 'n_jobs': '10', 'n_tools': '10', ...}, {'instance_id':... '10', ...}, {'instance_id': 'Yanasse__Tabela5__L2-1', 'family': 'Yanasse', 'n_jobs': '10', 'n_tools': '10', ...}, ...]
+
+    def validate_inputs(rows):
+        catalog = ROOT / "data/catalog.csv"
+        lock = ROOT / "data/source.lock.json"
+        if not catalog.is_file() or digest(catalog) != CATALOG_SHA:
+            raise ValueError("expected catalog missing or SHA-256 differs; do not substitute data")
+        if not lock.is_file() or decode_json(lock.read_text(encoding="utf-8")).get("commit") != UPSTREAM_COMMIT:
+>           raise ValueError("expected pinned source.lock.json missing or commit differs")
+E           ValueError: expected pinned source.lock.json missing or commit differs
+
+PI-B&B\scripts\run_graph_campaign_v2.py:79: ValueError
+______________ WidthDepthTests.test_cli_capture_and_native_probe ______________
+
+self = <test_mlsb_width_depth.WidthDepthTests testMethod=test_cli_capture_and_native_probe>
+
+    def test_cli_capture_and_native_probe(self):
+        solver=d.base.executable('ssp_solver');probe=d.base.executable('ssp_lookahead_probe')
+        with tempfile.TemporaryDirectory(dir=d.ROOT/'build') as folder:
+            root=Path(folder);instance=d.ROOT/'data/normalized/Yanasse/Tabela5/L1-3.ssp';order=d.ROOT/'results/initializer_research_v2/incumbents/Yanasse__Tabela5__L1-3__ms40.txt';cap=root/'capture.jsonl';output=root/'probe.jsonl';states=root/'selected.jsonl'
+            args=[str(solver),'--instance',str(instance),'--policy','mlsb','--initial-order-file',str(order),'--time-limit-s','45','--node-limit','300']
+>           plain=subprocess.run(args,capture_output=True,text=True);self.assertEqual(plain.returncode,3,plain.stderr)
+                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: 4 != 3 :
+
+PI-B&B\tests\test_mlsb_width_depth.py:29: AssertionError
+_________________ Phase2Tests.test_cbb_paths_and_certificates _________________
+
+self = <test_paper_phase2.Phase2Tests testMethod=test_cbb_paths_and_certificates>
+
+    def test_cbb_paths_and_certificates(self):
+     with tempfile.TemporaryDirectory(dir=ROOT/'build') as folder:
+>     path,i=self.fixture(folder)
+             ^^^^^^^^^^^^^^^^^^^^
+
+PI-B&B\tests\test_paper_phase2.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+PI-B&B\tests\test_paper_phase2.py:8: in fixture
+    i=json.loads((PHASE1/'selection.json').read_text())['instances'][0];path=Path(folder)/'fixture.ssp';write_instance(path,list(map(set,i['jobs'])),i['m'],i['c']);return path,i
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python313-arm64\Lib\pathlib\_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python313-arm64\Lib\pathlib\_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/results/paper_pi_oracle_phased_v1/phase_1/selection.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\jawad\\Desktop\\Projects\\tool_switching\\PI-B&B\\results\\paper_pi_oracle_phased_v1\\phase_1\\selection.json'
+
+..\..\..\AppData\Local\Programs\Python\Python313-arm64\Lib\pathlib\_local.py:537: FileNotFoundError
+___________ Phase2Tests.test_hgs_iteration_reproducibility_and_seed ___________
+
+self = <test_paper_phase2.Phase2Tests testMethod=test_hgs_iteration_reproducibility_and_seed>
+
+    def test_hgs_iteration_reproducibility_and_seed(self):
+     with tempfile.TemporaryDirectory(dir=ROOT/'build') as folder:
+>     path,i=self.fixture(folder);order=list(range(i['n']));a=invoke(path,'hgs_test',test_fixture=True,iterations=3,order=order);b=invoke(path,'hgs_test',test_fixture=True,iterations=3,order=order)
+             ^^^^^^^^^^^^^^^^^^^^
+
+PI-B&B\tests\test_paper_phase2.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+PI-B&B\tests\test_paper_phase2.py:8: in fixture
+    i=json.loads((PHASE1/'selection.json').read_text())['instances'][0];path=Path(folder)/'fixture.ssp';write_instance(path,list(map(set,i['jobs'])),i['m'],i['c']);return path,i
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python313-arm64\Lib\pathlib\_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python313-arm64\Lib\pathlib\_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/results/paper_pi_oracle_phased_v1/phase_1/selection.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\jawad\\Desktop\\Projects\\tool_switching\\PI-B&B\\results\\paper_pi_oracle_phased_v1\\phase_1\\selection.json'
+
+..\..\..\AppData\Local\Programs\Python\Python313-arm64\Lib\pathlib\_local.py:537: FileNotFoundError
+___________ Phase2Tests.test_phase1_regression_and_residual_context ___________
+
+self = <test_paper_phase2.Phase2Tests testMethod=test_phase1_regression_and_residual_context>
+
+    def test_phase1_regression_and_residual_context(self):
+>    for i in json.loads((PHASE1/'selection.json').read_text())['instances']:
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+PI-B&B\tests\test_paper_phase2.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\AppData\Local\Programs\Python\Python313-arm64\Lib\pathlib\_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python313-arm64\Lib\pathlib\_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/results/paper_pi_oracle_phased_v1/phase_1/selection.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\jawad\\Desktop\\Projects\\tool_switching\\PI-B&B\\results\\paper_pi_oracle_phased_v1\\phase_1\\selection.json'
+
+..\..\..\AppData\Local\Programs\Python\Python313-arm64\Lib\pathlib\_local.py:537: FileNotFoundError
+_______________ DepthTests.test_real_residual_original_universe _______________
+
+self = <test_pi_depth1.DepthTests testMethod=test_real_residual_original_universe>
+
+    def test_real_residual_original_universe(self):
+>    rows=[json.loads(x) for x in (ROOT/'results/paper_pi_oracle_phased_v1/phase_2/selected_states.jsonl').read_text().splitlines()];case=next(i for i in rows if i['instance_id']=='phase2_residual_n9_Yanasse_Yanasse__Tabela3__L1-10_p000003');path=ROOT/case['path']
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+PI-B&B\tests\test_pi_depth1.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\AppData\Local\Programs\Python\Python313-arm64\Lib\pathlib\_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python313-arm64\Lib\pathlib\_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/results/paper_pi_oracle_phased_v1/phase_2/selected_states.jsonl')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\jawad\\Desktop\\Projects\\tool_switching\\PI-B&B\\results\\paper_pi_oracle_phased_v1\\phase_2\\selected_states.jsonl'
+
+..\..\..\AppData\Local\Programs\Python\Python313-arm64\Lib\pathlib\_local.py:537: FileNotFoundError
+_____ A2Tests.test_preparation_can_be_read_back_without_starting_solvers ______
+
+self = <test_pi_depth1_dataset_a2.A2Tests testMethod=test_preparation_can_be_read_back_without_starting_solvers>
+
+    def test_preparation_can_be_read_back_without_starting_solvers(self):
+        with self.folder() as folder:
+            out=Path(folder)
+            def small_lock(destination):a.save(Path(destination)/'reference_lock.json',dict(protected_files={}));return {}
+            with patch.object(a,'protected',side_effect=small_lock),patch.object(a.subprocess,'Popen',side_effect=AssertionError('Preparation started a solver')),contextlib.redirect_stdout(io.StringIO()):
+>               a.prepare(out);manifest=a.prepared(out);a.prepare(out)
+                ^^^^^^^^^^^^^^
+
+PI-B&B\tests\test_pi_depth1_dataset_a2.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+PI-B&B\scripts\run_pi_depth1_dataset_a2_v1.py:181: in prepare
+    historical_manifest=read(ROOT/'results/pi_depth1_dataset_v1/a1/manifest.json')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PI-B&B\scripts\run_pi_depth1_dataset_a1_v1.py:38: in read
+    def read(p): return json.loads(Path(p).read_text(encoding='utf-8'))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python313-arm64\Lib\pathlib\_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python313-arm64\Lib\pathlib\_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/results/pi_depth1_dataset_v1/a1/manifest.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\jawad\\Desktop\\Projects\\tool_switching\\PI-B&B\\results\\pi_depth1_dataset_v1\\a1\\manifest.json'
+
+..\..\..\AppData\Local\Programs\Python\Python313-arm64\Lib\pathlib\_local.py:537: FileNotFoundError
+_____ A2Tests.test_short_native_smoke_three_exact_labels_and_one_timeout ______
+
+self = <test_pi_depth1_dataset_a2.A2Tests testMethod=test_short_native_smoke_three_exact_labels_and_one_timeout>
+
+    def test_short_native_smoke_three_exact_labels_and_one_timeout(self):
+        with self.folder() as folder:
+>           smoke(Path(folder))
+
+PI-B&B\tests\test_pi_depth1_dataset_a2.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+PI-B&B\tests\test_pi_depth1_dataset_a2.py:65: in smoke
+    out=Path(out);a.a1.tools_env();tiny=a.read(ROOT/'results/pi_depth1_dataset_v1/a1/checks/tiny_nonmemoized.json');cases=json.loads(tiny['stdout'])['cases'][:4]
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PI-B&B\scripts\run_pi_depth1_dataset_a1_v1.py:38: in read
+    def read(p): return json.loads(Path(p).read_text(encoding='utf-8'))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python313-arm64\Lib\pathlib\_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python313-arm64\Lib\pathlib\_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/results/pi_depth1_dataset_v1/a1/checks/tiny_nonmemoized.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\jawad\\Desktop\\Projects\\tool_switching\\PI-B&B\\results\\pi_depth1_dataset_v1\\a1\\checks\\tiny_nonmemoized.json'
+
+..\..\..\AppData\Local\Programs\Python\Python313-arm64\Lib\pathlib\_local.py:537: FileNotFoundError
+_______ RunnerTests.test_fixed_cohort_and_missing_reports_are_read_only _______
+
+self = <test_pi_depth1_runner.RunnerTests testMethod=test_fixed_cohort_and_missing_reports_are_read_only>
+
+    def test_fixed_cohort_and_missing_reports_are_read_only(self):
+>    cases=pilot.audit_cases();self.assertEqual(tuple(c['instance_id'] for c in cases),pilot.IDS);self.assertNotIn('phase2_full_n12_candidate005',pilot.IDS)
+           ^^^^^^^^^^^^^^^^^^^
+
+PI-B&B\tests\test_pi_depth1_runner.py:9: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+PI-B&B\scripts\run_pi_depth1_expert_pilot_v1.py:32: in audit_cases
+    selected={r['instance_id']:r for r in (json.loads(line) for line in (PHASE2/'selected_states.jsonl').read_text().splitlines())};pairs={r['case_id']:r for r in base.util.csv_read(PHASE2/'paired_oracle_results.csv')};cases=[]
+                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python313-arm64\Lib\pathlib\_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python313-arm64\Lib\pathlib\_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/results/paper_pi_oracle_phased_v1/phase_2/selected_states.jsonl')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\jawad\\Desktop\\Projects\\tool_switching\\PI-B&B\\results\\paper_pi_oracle_phased_v1\\phase_2\\selected_states.jsonl'
+
+..\..\..\AppData\Local\Programs\Python\Python313-arm64\Lib\pathlib\_local.py:537: FileNotFoundError
+___________________ ResearchTests.test_grid_and_selections ____________________
+
+self = <test_research_v2.ResearchTests testMethod=test_grid_and_selections>
+
+    def test_grid_and_selections(self):
+        self.assertEqual(len(v.METHODS),56);self.assertEqual(len(set(v.METHODS)),56)
+        self.assertEqual(sum(m.startswith('d_') for m in v.METHODS),19)
+        self.assertEqual(sum(m.startswith('a_') for m in v.METHODS),19)
+        self.assertEqual(sum(m.startswith('p_') for m in v.METHODS),12)
+>       s=v.selections();self.assertEqual([len(s[k]) for k in ('screen','confirm','bb')],[48,24,21])
+          ^^^^^^^^^^^^^^
+
+PI-B&B\tests\test_research_v2.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+PI-B&B\scripts\run_initializer_research_v2.py:82: in selections
+    require(TRAIN.read_bytes()==(ROOT/'results/initializer_campaign_v1/selection.csv').read_bytes(),'training selection bytes differ')
+            ^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python313-arm64\Lib\pathlib\_abc.py:625: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/results/initializer_experiment_A/selection.csv')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\jawad\\Desktop\\Projects\\tool_switching\\PI-B&B\\results\\initializer_experiment_A\\selection.csv'
+
+..\..\..\AppData\Local\Programs\Python\Python313-arm64\Lib\pathlib\_local.py:537: FileNotFoundError
+=========================== short test summary info ===========================
+FAILED PI-B&B/tests/test_experiment_A.py::SelectionTests::test_duplicate_missing_selection
+FAILED PI-B&B/tests/test_experiment_A.py::SelectionTests::test_frozen_selection
+FAILED PI-B&B/tests/test_experiment_A.py::ExperimentTests::test_manifest_and_report_failure_slots
+FAILED PI-B&B/tests/test_graph_campaign_v2.py::RunnerTests::test_full_mock_report_deterministic_and_critical_checks
+FAILED PI-B&B/tests/test_graph_campaign_v2.py::RunnerTests::test_prepare_idempotence_zero_status_and_hash_guard
+FAILED PI-B&B/tests/test_mlsb_width_depth.py::WidthDepthTests::test_cli_capture_and_native_probe
+FAILED PI-B&B/tests/test_paper_phase2.py::Phase2Tests::test_cbb_paths_and_certificates
+FAILED PI-B&B/tests/test_paper_phase2.py::Phase2Tests::test_hgs_iteration_reproducibility_and_seed
+FAILED PI-B&B/tests/test_paper_phase2.py::Phase2Tests::test_phase1_regression_and_residual_context
+FAILED PI-B&B/tests/test_pi_depth1.py::DepthTests::test_real_residual_original_universe
+FAILED PI-B&B/tests/test_pi_depth1_dataset_a2.py::A2Tests::test_preparation_can_be_read_back_without_starting_solvers
+FAILED PI-B&B/tests/test_pi_depth1_dataset_a2.py::A2Tests::test_short_native_smoke_three_exact_labels_and_one_timeout
+FAILED PI-B&B/tests/test_pi_depth1_runner.py::RunnerTests::test_fixed_cohort_and_missing_reports_are_read_only
+FAILED PI-B&B/tests/test_research_v2.py::ResearchTests::test_grid_and_selections
+14 failed, 151 passed, 8 skipped, 98 subtests passed in 29.90s

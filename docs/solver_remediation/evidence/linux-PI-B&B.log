@@ -1,0 +1,172 @@
+-- The CXX compiler identification is GNU 15.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (2.8s)
+-- Generating done (1.4s)
+-- Build files have been written to: /mnt/c/Users/jawad/Desktop/Projects/tool_switching/build/followup/linux-PI-B&B
+[  5%] Building CXX object CMakeFiles/ssp_depth1_tests.dir/tests/test_pi_depth1_native.cpp.o
+[  5%] Building CXX object CMakeFiles/ssp_paper.dir/src/paper_ssp/main.cpp.o
+[  5%] Building CXX object CMakeFiles/ssp_pi_depth1.dir/src/paper_ssp/depth1_main.cpp.o
+[  6%] Building CXX object CMakeFiles/ssp_core.dir/src/instance.cpp.o
+[  8%] Building CXX object CMakeFiles/ssp_core.dir/src/ktns.cpp.o
+[ 10%] Building CXX object CMakeFiles/ssp_core.dir/src/bounds.cpp.o
+[ 12%] Building CXX object CMakeFiles/ssp_core.dir/src/branching.cpp.o
+[ 13%] Building CXX object CMakeFiles/ssp_depth1_tests.dir/src/instance.cpp.o
+In file included from /usr/include/aarch64-linux-gnu/c++/15/bits/c++allocator.h:33,
+                 from /usr/include/c++/15/bits/allocator.h:46,
+                 from /usr/include/c++/15/string:45,
+                 from /usr/include/c++/15/bits/locale_classes.h:42,
+                 from /usr/include/c++/15/bits/ios_base.h:43,
+                 from /usr/include/c++/15/ios:46,
+                 from /usr/include/c++/15/istream:42,
+                 from /mnt/c/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/src/instance.hpp:2,
+                 from /mnt/c/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/src/branching.hpp:2,
+                 from /mnt/c/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/src/branching.cpp:1:
+In member function ‘void std::__new_allocator<_Tp>::construct(_Up*, _Args&& ...) [with _Up = int; _Args = {int}; _Tp = int]’,
+    inlined from ‘static void std::allocator_traits<std::allocator<_CharT> >::construct(allocator_type&, _Up*, _Args&& ...) [with _Up = int; _Args = {int}; _Tp = int]’ at /usr/include/c++/15/bits/alloc_traits.h:674:17,
+    inlined from ‘void std::vector<_Tp, _Alloc>::_M_insert_aux(iterator, _Arg&&) [with _Arg = int; _Tp = int; _Alloc = std::allocator<int>]’ at /usr/include/c++/15/bits/vector.tcc:430:31,
+    inlined from ‘std::vector<_Tp, _Alloc>::iterator std::vector<_Tp, _Alloc>::insert(const_iterator, const value_type&) [with _Tp = int; _Alloc = std::allocator<int>]’ at /usr/include/c++/15/bits/vector.tcc:162:21,
+    inlined from ‘std::vector<InsertionChild> insertion_children(const Instance&, const std::vector<int>&, int, uint64_t*, std::map<std::vector<int>, int>*)’ at /mnt/c/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/src/branching.cpp:48:21:
+/usr/include/c++/15/bits/new_allocator.h:191:11: warning: array subscript -1 is outside array bounds of ‘int [2305843009213693951]’ [-Warray-bounds=]
+  191 |         { ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In member function ‘_Tp* std::__new_allocator<_Tp>::allocate(size_type, const void*) [with _Tp = int]’,
+    inlined from ‘static _Tp* std::allocator_traits<std::allocator<_CharT> >::allocate(allocator_type&, size_type) [with _Tp = int]’ at /usr/include/c++/15/bits/alloc_traits.h:614:28,
+    inlined from ‘std::_Vector_base<_Tp, _Alloc>::pointer std::_Vector_base<_Tp, _Alloc>::_M_allocate(std::size_t) [with _Tp = int; _Alloc = std::allocator<int>]’ at /usr/include/c++/15/bits/stl_vector.h:387:33,
+    inlined from ‘void std::_Vector_base<_Tp, _Alloc>::_M_create_storage(std::size_t) [with _Tp = int; _Alloc = std::allocator<int>]’ at /usr/include/c++/15/bits/stl_vector.h:405:44,
+    inlined from ‘std::_Vector_base<_Tp, _Alloc>::_Vector_base(std::size_t, const allocator_type&) [with _Tp = int; _Alloc = std::allocator<int>]’ at /usr/include/c++/15/bits/stl_vector.h:341:26,
+    inlined from ‘std::vector<_Tp, _Alloc>::vector(const std::vector<_Tp, _Alloc>&) [with _Tp = int; _Alloc = std::allocator<int>]’ at /usr/include/c++/15/bits/stl_vector.h:633:61,
+    inlined from ‘std::vector<InsertionChild> insertion_children(const Instance&, const std::vector<int>&, int, uint64_t*, std::map<std::vector<int>, int>*)’ at /mnt/c/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/src/branching.cpp:47:22:
+/usr/include/c++/15/bits/new_allocator.h:151:73: note: at offset -4 into object of size [0, 9223372036854775804] allocated by ‘operator new’
+  151 |         return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+      |                                                                         ^
+[ 15%] Building CXX object CMakeFiles/ssp_core.dir/src/solver.cpp.o
+[ 17%] Linking CXX executable ssp_depth1_tests
+[ 18%] Building CXX object CMakeFiles/ssp_pi_depth1.dir/src/instance.cpp.o
+[ 18%] Built target ssp_depth1_tests
+[ 20%] Building CXX object CMakeFiles/ssp_pi_mlp.dir/src/paper_ssp/mlp_main.cpp.o
+[ 22%] Linking CXX executable ssp_pi_depth1
+[ 24%] Building CXX object CMakeFiles/ssp_core.dir/src/initial_solution.cpp.o
+[ 24%] Built target ssp_pi_depth1
+[ 25%] Building CXX object CMakeFiles/ssp_core.dir/src/magazine_search.cpp.o
+[ 27%] Building CXX object CMakeFiles/ssp_pi_depth1_online.dir/src/paper_ssp/online_depth1_main.cpp.o
+[ 29%] Building CXX object CMakeFiles/ssp_core.dir/src/multistart.cpp.o
+[ 31%] Building CXX object CMakeFiles/ssp_paper.dir/src/instance.cpp.o
+[ 32%] Building CXX object CMakeFiles/ssp_pi_mlp.dir/src/instance.cpp.o
+[ 34%] Linking CXX executable ssp_paper
+[ 36%] Building CXX object CMakeFiles/ssp_core.dir/src/research_initializer.cpp.o
+[ 37%] Linking CXX executable ssp_pi_mlp
+[ 39%] Building CXX object CMakeFiles/ssp_pi_depth1_online.dir/src/instance.cpp.o
+[ 39%] Built target ssp_paper
+[ 39%] Built target ssp_pi_mlp
+[ 41%] Building CXX object CMakeFiles/ssp_pi_depth1_targeted.dir/src/paper_ssp/targeted_depth1_main.cpp.o
+[ 43%] Building CXX object CMakeFiles/ssp_pi_depth1_online_tests.dir/tests/test_pi_depth1_online.cpp.o
+[ 44%] Linking CXX executable ssp_pi_depth1_online
+[ 44%] Built target ssp_pi_depth1_online
+[ 46%] Building CXX object CMakeFiles/ssp_pi_depth1_online_tests.dir/src/instance.cpp.o
+[ 48%] Building CXX object CMakeFiles/ssp_pi_depth1_targeted.dir/src/instance.cpp.o
+[ 50%] Building CXX object CMakeFiles/ssp_core.dir/src/mlsb_diagnostic.cpp.o
+[ 51%] Building CXX object CMakeFiles/ssp_core.dir/src/mlsb_capture.cpp.o
+[ 53%] Building CXX object CMakeFiles/ssp_core.dir/src/lookahead_probe.cpp.o
+/mnt/c/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/src/lookahead_probe.cpp: In function ‘diagnostic_json::J probe_lookahead_state(const Instance&, const diagnostic_json::J&, const LookaheadSettings&, uint64_t&)’:
+/mnt/c/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/src/lookahead_probe.cpp:93:29: warning: missing initializer for member ‘{anonymous}::Context::cache’ [-Wmissing-field-initializers]
+   93 |     Context base{&in,&global};base.limit=settings.seconds;std::vector<Candidate> ranked;std::vector<Record> rs;
+      |                             ^
+[ 55%] Linking CXX executable ssp_pi_depth1_targeted
+In file included from /usr/include/aarch64-linux-gnu/c++/15/bits/c++allocator.h:33,
+                 from /usr/include/c++/15/bits/allocator.h:46,
+                 from /usr/include/c++/15/string:45,
+                 from /usr/include/c++/15/bits/locale_classes.h:42,
+                 from /usr/include/c++/15/bits/ios_base.h:43,
+                 from /usr/include/c++/15/iomanip:47,
+                 from /mnt/c/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/src/diagnostic_json.hpp:6,
+                 from /mnt/c/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/src/lookahead_probe.hpp:2,
+                 from /mnt/c/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/src/lookahead_probe.cpp:1:
+In member function ‘void std::__new_allocator<_Tp>::construct(_Up*, _Args&& ...) [with _Up = int; _Args = {int}; _Tp = int]’,
+    inlined from ‘static void std::allocator_traits<std::allocator<_CharT> >::construct(allocator_type&, _Up*, _Args&& ...) [with _Up = int; _Args = {int}; _Tp = int]’ at /usr/include/c++/15/bits/alloc_traits.h:674:17,
+    inlined from ‘void std::vector<_Tp, _Alloc>::_M_insert_aux(iterator, _Arg&&) [with _Arg = int; _Tp = int; _Alloc = std::allocator<int>]’ at /usr/include/c++/15/bits/vector.tcc:430:31,
+    inlined from ‘std::vector<_Tp, _Alloc>::iterator std::vector<_Tp, _Alloc>::insert(const_iterator, const value_type&) [with _Tp = int; _Alloc = std::allocator<int>]’ at /usr/include/c++/15/bits/vector.tcc:162:21,
+    inlined from ‘std::vector<InsertionChild> {anonymous}::Context::children(const std::vector<int>&, int)’ at /mnt/c/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/src/lookahead_probe.cpp:29:169:
+/usr/include/c++/15/bits/new_allocator.h:191:11: warning: array subscript -1 is outside array bounds of ‘int [2305843009213693951]’ [-Warray-bounds=]
+  191 |         { ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In member function ‘_Tp* std::__new_allocator<_Tp>::allocate(size_type, const void*) [with _Tp = int]’,
+    inlined from ‘static _Tp* std::allocator_traits<std::allocator<_CharT> >::allocate(allocator_type&, size_type) [with _Tp = int]’ at /usr/include/c++/15/bits/alloc_traits.h:614:28,
+    inlined from ‘std::_Vector_base<_Tp, _Alloc>::pointer std::_Vector_base<_Tp, _Alloc>::_M_allocate(std::size_t) [with _Tp = int; _Alloc = std::allocator<int>]’ at /usr/include/c++/15/bits/stl_vector.h:387:33,
+    inlined from ‘void std::_Vector_base<_Tp, _Alloc>::_M_create_storage(std::size_t) [with _Tp = int; _Alloc = std::allocator<int>]’ at /usr/include/c++/15/bits/stl_vector.h:405:44,
+    inlined from ‘std::_Vector_base<_Tp, _Alloc>::_Vector_base(std::size_t, const allocator_type&) [with _Tp = int; _Alloc = std::allocator<int>]’ at /usr/include/c++/15/bits/stl_vector.h:341:26,
+    inlined from ‘std::vector<_Tp, _Alloc>::vector(const std::vector<_Tp, _Alloc>&) [with _Tp = int; _Alloc = std::allocator<int>]’ at /usr/include/c++/15/bits/stl_vector.h:633:61,
+    inlined from ‘std::vector<InsertionChild> {anonymous}::Context::children(const std::vector<int>&, int)’ at /mnt/c/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/src/lookahead_probe.cpp:29:159:
+/usr/include/c++/15/bits/new_allocator.h:151:73: note: at offset -4 into object of size [0, 9223372036854775804] allocated by ‘operator new’
+  151 |         return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+      |                                                                         ^
+[ 56%] Linking CXX executable ssp_pi_depth1_online_tests
+[ 56%] Built target ssp_pi_depth1_targeted
+[ 58%] Linking CXX static library libssp_core.a
+[ 58%] Built target ssp_pi_depth1_online_tests
+[ 58%] Built target ssp_core
+[ 65%] Building CXX object CMakeFiles/ssp_solver.dir/src/main.cpp.o
+[ 65%] Building CXX object CMakeFiles/ssp_gap_verify.dir/src/mlsb_gap_verify.cpp.o
+[ 65%] Building CXX object CMakeFiles/ssp_initializer.dir/src/initializer_main.cpp.o
+[ 65%] Building CXX object CMakeFiles/ssp_lookahead_probe.dir/src/lookahead_probe_main.cpp.o
+[ 67%] Linking CXX executable ssp_gap_verify
+[ 68%] Linking CXX executable ssp_initializer
+[ 68%] Built target ssp_gap_verify
+[ 70%] Linking CXX executable ssp_solver
+[ 72%] Building CXX object CMakeFiles/ssp_tests.dir/tests/test_ktns.cpp.o
+[ 74%] Linking CXX executable ssp_lookahead_probe
+[ 74%] Built target ssp_initializer
+[ 75%] Building CXX object pe/CMakeFiles/ssp_pe_core.dir/src/pe_bb.cpp.o
+[ 75%] Built target ssp_solver
+[ 77%] Building CXX object CMakeFiles/ssp_tests.dir/tests/test_solver.cpp.o
+[ 77%] Built target ssp_lookahead_probe
+[ 79%] Building CXX object CMakeFiles/ssp_tests.dir/tests/test_initializer.cpp.o
+[ 81%] Building CXX object CMakeFiles/ssp_tests.dir/tests/test_experiment_A.cpp.o
+[ 82%] Building CXX object CMakeFiles/ssp_tests.dir/tests/test_research_v2.cpp.o
+[ 84%] Building CXX object CMakeFiles/ssp_tests.dir/tests/test_mlsb_gap.cpp.o
+[ 86%] Building CXX object CMakeFiles/ssp_tests.dir/tests/test_mlsb_diagnostic.cpp.o
+[ 87%] Linking CXX static library libssp_pe_core.a
+[ 87%] Built target ssp_pe_core
+[ 93%] Building CXX object pe/CMakeFiles/ssp_pe_tests.dir/tests/test_pe_bb.cpp.o
+[ 93%] Building CXX object pe/CMakeFiles/ssp_pe.dir/src/pe_bb_main.cpp.o
+[ 93%] Building CXX object pe/CMakeFiles/ssp_pe_depth1.dir/src/pe_depth1_main.cpp.o
+[ 94%] Linking CXX executable ssp_tests
+[ 94%] Built target ssp_tests
+[ 96%] Linking CXX executable ../ssp_pe_depth1
+[ 98%] Linking CXX executable ../ssp_pe
+[ 98%] Built target ssp_pe_depth1
+[ 98%] Built target ssp_pe
+[100%] Linking CXX executable ../ssp_pe_tests
+[100%] Built target ssp_pe_tests
+Test project /mnt/c/Users/jawad/Desktop/Projects/tool_switching/build/followup/linux-PI-B&B
+    Start 1: ssp_tests
+1/4 Test #1: ssp_tests ........................   Passed    0.85 sec
+    Start 2: ssp_depth1_tests
+2/4 Test #2: ssp_depth1_tests .................   Passed    0.01 sec
+    Start 3: ssp_pi_depth1_online_tests
+3/4 Test #3: ssp_pi_depth1_online_tests .......   Passed    0.33 sec
+    Start 4: ssp_pe_tests
+4/4 Test #4: ssp_pe_tests .....................   Passed    1.05 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =   2.31 sec
+[ 33%] Building CXX object CMakeFiles/ssp_paper.dir/src/paper_ssp/main.cpp.o
+[ 66%] Linking CXX executable ssp_paper
+[100%] Built target ssp_paper
+Test project /mnt/c/Users/jawad/Desktop/Projects/tool_switching/build/followup/linux-PI-B&B
+    Start 1: ssp_tests
+1/4 Test #1: ssp_tests ........................   Passed    0.85 sec
+    Start 2: ssp_depth1_tests
+2/4 Test #2: ssp_depth1_tests .................   Passed    0.01 sec
+    Start 3: ssp_pi_depth1_online_tests
+3/4 Test #3: ssp_pi_depth1_online_tests .......   Passed    0.32 sec
+    Start 4: ssp_pe_tests
+4/4 Test #4: ssp_pe_tests .....................   Passed    1.05 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =   2.34 sec

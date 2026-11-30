@@ -4,16 +4,17 @@
 #ifndef _WIN32
 #include <sys/resource.h>
 #endif
+#ifdef __linux__
+#include <csignal>
+#include <sys/prctl.h>
+#include <unistd.h>
+#endif
 
 namespace {
 using namespace ssp_router;
 
 double cap(const J& request, const char* name) {
-    const auto& field = request.at(name);
-    if (field.type != J::Number) throw std::invalid_argument("Numeric wall-clock cap required");
-    const double seconds = std::stod(field.text);
-    if (!std::isfinite(seconds) || seconds <= 0.) throw std::invalid_argument("Positive wall-clock cap required");
-    return seconds;
+    return diagnostic_json::parse_seconds(request.at(name), false);
 }
 
 Instance instance(const J& encoded) {
@@ -140,6 +141,9 @@ J hgs_pilot(const J& request, const Instance& instance, Clock::time_point start,
 
 J solve(const J& request, const Instance& original, Clock::time_point start, double total,
         std::size_t memo_limit) {
+    if (request.o.count("U") || request.o.count("cutoff") || request.o.count("prefix") ||
+        request.o.count("order"))
+        throw std::invalid_argument("Router solve takes a verified snapshot and searches the full instance");
     const auto& snapshot = request.at("snapshot");
     if (snapshot.at("status").s() != "ROUTE_ELIGIBLE") throw std::invalid_argument("Snapshot is not route-eligible");
     const auto algorithm = request.at("algorithm").s();
@@ -155,32 +159,39 @@ J solve(const J& request, const Instance& original, Clock::time_point start, dou
     if (lower > provable) provable = validation.bounds(validation.model.seed()).back();
     if (lower > provable) throw std::invalid_argument("Snapshot lower bound lacks verifiable root evidence");
     students::Accounting stats;
+    if (request.o.count("strict_learned")) stats.strict = request.at("strict_learned").b();
     std::unique_ptr<students::Predictor> predictor;
     std::function<void(Engine&)> configure;
     std::string policy;
-    if (request.o.count("model_path")) {
+    if (request.o.count("model_path") || request.o.count("branching_policy")) {
         policy = request.at("branching_policy").s();
         configure = [&](Engine& engine) {
             const auto setup = Clock::now();
-            predictor = std::make_unique<students::Predictor>(policy, request.at("model_path").s(),
-                algorithm == "PE" ? pe::students::names : mlp::names);
+            predictor = stats.or_published([&]{
+                return std::make_unique<students::Predictor>(policy, request.at("model_path").s(),
+                    algorithm == "PE" ? pe::students::names : mlp::names);
+            }, []{return std::unique_ptr<students::Predictor>{};});
             stats.setup_seconds = elapsed(setup);
+            if (!predictor) return;
             if (algorithm == "PE") {
                 engine.pe_student_first = [&](const Model& model, const P& prefix, const P& remaining,
                                                int lower, int upper) {
-                    const auto began = Clock::now();
-                    const auto features = pe_order_features(model, prefix, remaining, lower, upper);
-                    const auto inference = Clock::now();
-                    const auto scores = predictor->scores(features);
-                    const int first = students::select(remaining, scores, remaining.front(), predictor->higher());
-                    stats.feature_seconds += std::chrono::duration<double>(inference - began).count();
-                    stats.inference_seconds += elapsed(inference);
-                    ++stats.scored_nodes;
-                    return first;
+                    return stats.or_published([&] {
+                        const auto began = Clock::now();
+                        const auto features = pe_order_features(model, prefix, remaining, lower, upper);
+                        const auto inference = Clock::now();
+                        const auto scores = predictor->scores(features);
+                        const int first = students::select(remaining, scores, remaining.front(), predictor->higher());
+                        stats.feature_seconds += std::chrono::duration<double>(inference - began).count();
+                        stats.inference_seconds += elapsed(inference);
+                        ++stats.scored_nodes;
+                        return first;
+                    }, [&]{return remaining.front();});
                 };
             } else {
                 engine.student_job = [&](const Model& model, const P& prefix) {
-                    return stats.choose(*predictor, model, prefix);
+                    return stats.or_published([&] {return stats.choose(*predictor, model, prefix);},
+                                              [&]{return model.job(prefix);});
                 };
             }
         };
@@ -189,8 +200,12 @@ J solve(const J& request, const Instance& original, Clock::time_point start, dou
                                total, cap(request, "final_cap"), memo_limit, configure);
     const bool proven = result.status == "TREE_COMPLETE";
     auto output = result.json();
+    output["native_search_seconds"] = seconds_json(result.native_search_seconds);
     output["status"] = proven ? "PROVEN" : result.status.c_str();
     output["optimality_proven"] = proven;
+    output["search_scope"] = "global";
+    output["search_complete"] = proven;
+    output["global_optimality_proven"] = proven;
     output["optimal_objective"] = proven ? J(result.incumbent.upper) : J();
     output["valid_LB"] = std::max(lower, result.certified_lower);
     output["initial_UB"] = seed.upper;
@@ -204,6 +219,7 @@ J solve(const J& request, const Instance& original, Clock::time_point start, dou
         output["inference_seconds"] = seconds_json(stats.inference_seconds);
         output["model_load_setup_seconds"] = seconds_json(stats.setup_seconds);
         output["scored_decisions"] = stats.scored_nodes;
+        stats.record(output);
     }
     return output;
 }
@@ -212,24 +228,37 @@ J solve(const J& request, const Instance& original, Clock::time_point start, dou
 int main() {
     const auto start = ssp_router::Clock::now();
     try {
+#ifdef __linux__
+        const auto parent = getppid();
+        if (parent == 1 || prctl(PR_SET_PDEATHSIG, SIGKILL) != 0 || getppid() != parent)
+            throw std::runtime_error("Cannot bind Router worker lifetime to its controller");
+#endif
         std::string line;
         std::getline(std::cin, line);
         const auto request = diagnostic_json::parse(line);
+        const auto memory_bytes = request.at("memory_bytes").u();
+        if (!memory_bytes) throw std::invalid_argument("Positive worker memory budget required");
 #ifndef _WIN32
-        const auto bytes = static_cast<rlim_t>(request.at("memory_bytes").u());
+        const auto bytes = static_cast<rlim_t>(memory_bytes);
+        if (static_cast<std::uint64_t>(bytes) != memory_bytes) throw std::invalid_argument("Worker memory budget out of range");
         const rlimit memory{bytes, bytes};
         if (setrlimit(RLIMIT_AS, &memory) != 0) throw std::runtime_error("Cannot set native memory limit");
 #endif
         const double total = cap(request, "native_seconds");
+        const auto loading = Clock::now();
         const auto original = instance(request.at("instance"));
+        const auto instance_seconds = elapsed(loading);
         const auto memo_limit = request.at("memo_limit").u();
         const auto mode = request.at("mode").s();
-        if (mode == "preprocess" || mode == "preprocess_without_hgs") {
-            emit(preprocess(request, original, start, total, memo_limit, mode == "preprocess"), "result");
-        }
-        else if (mode == "solve") emit(solve(request, original, start, total, memo_limit), "result");
-        else if (mode == "hgs_pilot") emit(hgs_pilot(request, original, start, total), "result");
+        J result;
+        if (mode == "preprocess" || mode == "preprocess_without_hgs")
+            result = preprocess(request, original, start, total, memo_limit, mode == "preprocess");
+        else if (mode == "solve") result = solve(request, original, start, total, memo_limit);
+        else if (mode == "hgs_pilot") result = hgs_pilot(request, original, start, total);
         else throw std::invalid_argument("Unknown native Router mode");
+        result["instance_loading_seconds"] = seconds_json(instance_seconds);
+        result["total_wall_seconds"] = seconds_json(elapsed(start));
+        emit(std::move(result), "result");
         return 0;
     } catch (const ssp_router::Limit& error) {
         const std::string reason = error.what();

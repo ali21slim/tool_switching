@@ -7,9 +7,15 @@ ENTRY = time.perf_counter()
 import argparse
 from collections import Counter
 import json
+import hashlib
 import math
 from pathlib import Path
-from subprocess import check_output
+import sys
+import os
+
+import psutil
+
+import router_generation_build as generation_build
 from tempfile import TemporaryFile
 
 import run_paired_labels as base
@@ -20,18 +26,35 @@ from router_readiness_data import development_partition
 
 DEFAULT_BUDGET = 900.
 DEFAULT_OUTPUT = base.ROOT / "results/cbb_router_dataset_v1/online/readiness_enriched_v1"
-ENRICHED_OUTPUT = base.ROOT / "results/cbb_router_dataset_v1/online/readiness_enriched_v2"
-DIAGNOSTIC_OUTPUT = base.ROOT / "results/cbb_router_dataset_v1/online/readiness_without_hgs_v2"
+ENRICHED_OUTPUT = base.ROOT / "results/cbb_router_dataset_v1/online/readiness_enriched_v3"
+EXPANDED_FORMAT = 4
+EXPANDED_PREPROCESS_CAP = 60.0
+DIAGNOSTIC_OUTPUT = base.ROOT / "results/cbb_router_dataset_v1/online/readiness_without_hgs_v3"
 
 
 def native_provenance(worker):
-    cache = worker.parent / "CMakeCache.txt"
-    if not cache.exists():
-        cache = worker.parent.parent / "CMakeCache.txt"
-    if not cache.exists() or "CMAKE_BUILD_TYPE:STRING=Release" not in cache.read_text(errors="replace"):
-        raise ValueError("Use the Router CMake Release worker. Run router/run_cbb.py smoke to build it.")
-    commit = check_output(["git", "rev-parse", "HEAD"], cwd=base.ROOT.parent, text=True).strip()
-    return dict(commit=commit, compile_mode="Release")
+    return generation_build.provenance(worker)
+
+
+def legacy_compatible(current, frozen):
+    """Only the exact shipped infrastructure-only revision may resume an old spec.
+
+    Keep the original spec/keys and all native/environment/evidence checks.
+    """
+    migration = base.targeted.a1.read(Path(__file__).with_name("generation_migration.json"))
+    for name, digest in migration["patched"].items():
+        if hashlib.sha256(Path(__file__).with_name(name).read_bytes().replace(b"\r\n", b"\n")).hexdigest() != digest:
+            return False
+    candidate = dict(current, source_sha256=dict(current["source_sha256"]))
+    for name, hashes in migration["previous"].items():
+        old = frozen["source_sha256"].get(name)
+        if old not in hashes:
+            return False
+        candidate["source_sha256"][name] = old
+    candidate["source_sha256"].pop("router_generation_build.py", None)
+    candidate.pop("sha256")
+    candidate["sha256"] = base.router.fingerprint(candidate)
+    return candidate == frozen
 
 
 def make_plan(options, verified, eligible):
@@ -53,6 +76,12 @@ def make_plan(options, verified, eligible):
     if not priority:
         raise ValueError("No eligible frozen TRAIN originals")
     return plan
+
+
+def expanded_registry(split, budget):
+    """Exactly the original balanced PI eligibility policy, no catalog precedence override."""
+    verified = base.router.balanced.scan_inputs(split, budget)
+    return verified, {**verified["original"], **verified["extension"]}, dict(verified["evidence"])
 
 
 def stratified_plan(options, verified, eligible):
@@ -123,18 +152,30 @@ def settings(args, journal=None):
         caps = parse_caps(args.caps or CAPS)
         limit = hours or args.budget_seconds or DEFAULT_BUDGET
         options = dict(base.DEFAULTS, solver_cap_seconds=caps[0], max_pairs=100, max_originals=173000,
-                       global_budget_seconds=limit, seed=args.seed if args.seed is not None else 42)
-        request = dict(options=options, caps=caps, variant=args.pipeline_variant or base.router.VARIANT)
+                       global_budget_seconds=limit, seed=args.seed if args.seed is not None else 42,
+                       preprocess_cap_seconds=args.preprocess_cap_seconds or EXPANDED_PREPROCESS_CAP)
+        if args.original_id:
+            if len(set(args.original_id)) != len(args.original_id):
+                raise ValueError("Duplicate original in the requested campaign subset")
+            options["original_ids"] = args.original_id
+        request = dict(options=options, caps=caps, variant=args.pipeline_variant or base.router.VARIANT,
+                       campaign_format=EXPANDED_FORMAT)
         extension = 0.
     else:
         request = journal.state["request"]
         if not request or "caps" not in request:
             raise ValueError("This archive is not a readiness campaign")
         extension = hours or args.extend_budget_seconds or 0.
-        limit = journal.state["budget"]["limit_seconds"] + extension
+        saved = journal.state["budget"]
+        limit = saved["limit_seconds"] + extension
+        if args.auto_mode:
+            # Every shorthand invocation gets its own wall budget, not unused time from the old one.
+            limit = max(saved["spent_seconds"], saved["reserved_through_seconds"]) + (hours or args.budget_seconds or DEFAULT_BUDGET)
+            extension = limit - saved["limit_seconds"]
     if not math.isfinite(limit):
         raise ValueError("Cumulative campaign budget is too large")
-    reserve = min(120., max(.15, .05 * limit))
+    invocation_budget = (hours or args.budget_seconds or DEFAULT_BUDGET) if args.auto_mode else limit
+    reserve = min(120., max(.15, .05 * invocation_budget))
     return request, limit, reserve, extension
 
 
@@ -142,14 +183,23 @@ def configuration(request, native, budget, frozen):
     options, caps = request["options"], request["caps"]
     variant = request.get("variant", base.router.VARIANT)
     diagnostic = variant == base.router.DIAGNOSTIC_VARIANT
-    verified, registry, evidence = base.audit_registry(Path(options["split_file"]), None, [], budget)
-    campaign_format = frozen["campaign_format"] if frozen else 3
-    plan = (stratified_plan if campaign_format == 3 else make_plan)(options, verified, registry)
-    original = base.specification(options, native, evidence, plan, frozen)
+    campaign_format = frozen["campaign_format"] if frozen else request.get("campaign_format", 3)
+    if campaign_format == EXPANDED_FORMAT:
+        verified, registry, evidence = expanded_registry(Path(options["split_file"]), budget)
+    else:
+        verified, registry, evidence = base.audit_registry(Path(options["split_file"]), None, [], budget)
+    plan = (stratified_plan if campaign_format in (3, EXPANDED_FORMAT) else make_plan)(options, verified, registry)
+    if options.get("original_ids"):
+        requested = set(options["original_ids"])
+        plan = [row for row in plan if row["instance_id"] in requested and row["status"] == "SELECTABLE"]
+        if {row["instance_id"] for row in plan} != requested:
+            raise ValueError("Every requested original must have frozen training approval")
+    original = base.specification(options, native, evidence, plan, frozen,
+                                  memory_headroom=campaign_format == EXPANDED_FORMAT)
     original.pop("sha256")
     provenance = native_provenance(native)
     module_paths = (Path(__file__), Path(__file__).with_name("router_readiness_collection.py"),
-                    Path(__file__).with_name("router_readiness_data.py"))
+                    Path(__file__).with_name("router_readiness_data.py"), Path(generation_build.__file__))
     original["source_sha256"].update({p.name: base.targeted.a1.sha(p) for p in module_paths})
     selectable = [row for row in plan if row["status"] == "SELECTABLE"]
     partition = development_partition(plan, options["seed"], job_band)
@@ -163,7 +213,9 @@ def configuration(request, native, budget, frozen):
                     available_bands=len({job_band(r["n_jobs"]) for r in selectable}))
     spec = dict(original, sha256=base.router.fingerprint(original))
     if frozen and spec != frozen:
-        raise ValueError("Resume requires the frozen worker, roster, platform and generator revision")
+        if not legacy_compatible(spec, frozen):
+            raise ValueError("Resume requires the frozen worker, roster, platform and generator revision. Use the original compatible environment or a new --output-dir.")
+        spec = frozen
     return registry, plan, spec, partition
 
 
@@ -215,7 +267,10 @@ def preview(args, directory, native):
                 workers=spec["workers"], paired_caps_seconds=spec["paired_caps_seconds"],
                 cumulative_wall_seconds=limit, additional_wall_seconds=extension,
                 shutdown_reserve_seconds=budget.deadline-budget.work_deadline,
-                eligible_originals=spec["eligible_count"], catalog_decisions=dict(Counter(r["status"] for r in plan)),
+                eligible_originals=spec["eligible_count"],
+                eligible_by_split=dict(Counter(r.get("split") for r in plan if r["status"] == "SELECTABLE")),
+                eligible_by_size=dict(Counter(r.get("n_jobs") for r in plan if r["status"] == "SELECTABLE")),
+                preprocess_cap_seconds=spec.get("preprocess_cap_seconds"), catalog_decisions=dict(Counter(r["status"] for r in plan)),
                 frozen_split=spec["split_file"], eligibility_manifest=str(directory / "candidate_originals.csv"),
                 source_sha256=spec["registry_evidence"],
                 first_preprocess=[r["instance_id"] for r in upcoming[:8]],
@@ -230,26 +285,60 @@ def progress(journal):
                 committed_offsets=state["offsets"], **state["budget"])
 
 
+def additional_active_campaigns():
+    """The old PI scanner does not know the newer PE/router controller names."""
+    conflicts = []
+    for proc in psutil.process_iter(("pid", "name", "cmdline"), ad_value=None):
+        if proc.pid == os.getpid() or not (proc.info["name"] or "").lower().startswith("python"):
+            continue
+        args = proc.info["cmdline"] or ()
+        scripts = [Path(arg).name.lower() for arg in args if arg.lower().endswith(".py")]
+        if (any(name.startswith("run_pe_depth1") or name in ("run_paired_labels.py", "run_router_readiness.py", "run_cbb.py")
+                for name in scripts) and "--dry-run" not in args and "status" not in args):
+            conflicts.append(dict(pid=proc.pid, scripts=scripts))
+    return conflicts
+
+
 def campaign(args):
     directory = args.output_dir.resolve()
+    if args.command == "auto":
+        args.command = "resume" if (directory / LEDGER).is_file() else "start"
+        if args.command == "resume" and any(getattr(args, key) is not None for key in ("caps", "seed", "pipeline_variant", "preprocess_cap_seconds")):
+            raise ValueError("Existing campaign has frozen caps, seed, variant and preprocessing watchdog; omit these or use a new --output-dir")
     destination(directory, args.command)
+    if args.original_id and args.command != "start":
+        raise ValueError("The original subset is frozen at start and cannot be supplied on resume")
     if args.command == "status":
         return progress(Journal(directory))
-    native = base.router.worker_at(base.ROOT / "build")
+    def prepare_native(journal, limit):
+        frozen = journal.state["config"] if journal else None
+        saved = journal.state["budget"] if journal else {}
+        remaining = limit - max(saved.get("spent_seconds", 0.), saved.get("reserved_through_seconds", 0.))
+        return generation_build.ensure_worker(args, frozen, ENTRY, remaining)
+
     if args.dry_run:
+        journal = Journal(directory) if args.command == "resume" else None
+        _, limit, _, _ = settings(args, journal)
+        # Serialize automatic builds, but never create or modify the requested campaign directory.
+        with base.targeted.a2.writer(base.ROOT / ".generation_host_lock"):
+            native = prepare_native(journal, limit)
         return preview(args, directory, native)
-    with base.targeted.a2.writer(directory.parent / ".router_readiness_host_lock"), base.targeted.a2.writer(directory):
+    with base.targeted.a2.writer(base.ROOT / ".generation_host_lock"), base.targeted.a2.writer(directory.parent / ".router_readiness_host_lock"), base.targeted.a2.writer(directory):
         destination(directory, args.command)
-        conflicts = base.router.balanced.active_campaigns()
+        conflicts = base.router.balanced.active_campaigns() + additional_active_campaigns()
         if conflicts:
             raise ValueError(f"Stop other solver campaigns before collecting paired timings: {conflicts}")
         journal = Journal(directory) if args.command == "resume" else None
         request, limit, reserve, extension = settings(args, journal)
         frozen = journal.state["config"] if journal else None
+        if journal and (journal.state["stop_reason"] == "SOURCE_EXHAUSTED" or
+                        (args.stop_at_readiness and journal.state["stop_reason"] == "PREFERRED_TARGET")):
+            return progress(journal)
+        if journal and max(journal.state["budget"]["spent_seconds"], journal.state["budget"]["reserved_through_seconds"]) >= limit:
+            return progress(journal)
+        native = prepare_native(journal, limit)
         if journal is None:
             journal = Journal(directory, new_limit=limit, request=request)
-        if journal.state["stop_reason"] in ("SOURCE_EXHAUSTED", "PREFERRED_TARGET"):
-            return progress(journal)
         budget = CampaignBudget(journal, ENTRY, reserve_seconds=reserve, limit_seconds=limit)
         if budget.prior >= budget.limit:
             return progress(journal)
@@ -263,7 +352,7 @@ def campaign(args):
                 budget.journal = journal = Journal(directory, repair=True)
                 if extension:
                     journal.commit(dict(budget=dict(journal.state["budget"], limit_seconds=limit)),
-                                   {CUTS: [dict(event="BUDGET_EXTENDED", seconds=extension)]})
+                                   {CUTS: [dict(event="BUDGET_REBASED" if args.auto_mode else "BUDGET_EXTENDED", seconds=extension)]})
             budget.begin()
             reason = "BUDGET_NO_FULL_CAP"
             try:
@@ -273,7 +362,8 @@ def campaign(args):
                     protocol_files(directory, spec, plan, partition, initialize=True)
                     budget.checkpoint(config=spec)
                 budget.setup = False
-                reason = collect(registry, plan, spec, native, budget)
+                reason = collect(registry, plan, spec, native, budget, stop_at_readiness=args.stop_at_readiness,
+                                 progress_seconds=args.progress_seconds)
             except base.targeted.BudgetExpired:
                 spec = journal.state["config"]
                 reason = "TIME_BUDGET_REACHED"
@@ -291,26 +381,38 @@ def campaign(args):
 
 def parse_args(argv=None):
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("command", choices=("start", "resume", "status"))
+    cli.add_argument("command", nargs="?", default="auto", choices=("auto", "start", "resume", "status"))
     cli.add_argument("--output-dir", type=Path)
     durations = cli.add_mutually_exclusive_group()
     durations.add_argument("--budget-seconds", type=base.router.positive)
     durations.add_argument("--extend-budget-seconds", type=base.router.positive)
-    durations.add_argument("--max-wall-hours", type=base.router.positive,
+    durations.add_argument("--max-wall-hours", "--hours", type=base.router.positive,
                            help="Wall hours when starting, or additional wall hours when resuming")
     cli.add_argument("--pipeline-variant", choices=(base.router.VARIANT, base.router.DIAGNOSTIC_VARIANT),
                      help="Defaults to the existing enriched HGS")
     cli.add_argument("--caps", type=base.router.positive, nargs=3)
+    cli.add_argument("--preprocess-cap-seconds", type=base.router.positive,
+                     help="Outer preprocessing watchdog, default 60 seconds; frozen at campaign creation")
     cli.add_argument("--seed", type=int)
-    cli.add_argument("--dry-run", action="store_true", help="Validate the real configuration without starting any worker")
+    cli.add_argument("--original-id", action="append", help="Restrict a new campaign to an approved original; repeat for a subset")
+    cli.add_argument("--dry-run", action="store_true", help="Validate configuration (may build executable, but does not launch native searches or write campaign)")
+    cli.add_argument("--worker", type=Path, help="Optional prebuilt CMake Release executable")
+    cli.add_argument("--build-dir", type=Path, default=base.ROOT / "build")
+    cli.add_argument("--cmake-generator")
+    cli.add_argument("--cmake-platform")
+    cli.add_argument("--stop-at-readiness", action="store_true", help="Stop at the legacy preferred sample target")
+    cli.add_argument("--progress-seconds", type=base.router.positive, default=30.)
     args = cli.parse_args(argv)
+    args.auto_mode = args.command == "auto"
     if args.output_dir is None:
         args.output_dir = DIAGNOSTIC_OUTPUT if args.pipeline_variant == base.router.DIAGNOSTIC_VARIANT else ENRICHED_OUTPUT
-    if args.command == "start" and args.extend_budget_seconds is not None:
+    if args.command in ("start", "auto") and args.extend_budget_seconds is not None:
         cli.error("Use --max-wall-hours or --budget-seconds when starting")
-    if args.command != "start" and any(getattr(args, key) is not None for key in
-                                       ("caps", "seed", "pipeline_variant", "budget_seconds")):
-        cli.error("Only start accepts changes to the caps, seed, variant and initial budget")
+    if args.command in ("resume", "status") and any(getattr(args, key) is not None for key in
+                                       ("caps", "seed", "pipeline_variant", "budget_seconds", "preprocess_cap_seconds")):
+        cli.error("Only start accepts changes to the caps, seed, variant, preprocessing watchdog and initial budget")
+    if args.auto_mode and (args.output_dir / LEDGER).is_file() and any(getattr(args, key) is not None for key in ("caps", "seed", "pipeline_variant", "preprocess_cap_seconds")):
+        cli.error("An existing campaign has frozen caps, seed, variant and preprocessing watchdog; omit these or choose a new --output-dir")
     if args.command == "status" and (args.dry_run or args.max_wall_hours or args.extend_budget_seconds):
         cli.error("Status accepts only --output-dir")
     return cli, args

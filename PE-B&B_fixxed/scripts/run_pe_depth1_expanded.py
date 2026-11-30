@@ -13,9 +13,8 @@ import uuid
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
-PE = ROOT / "PE-B&B"
-AUDIT = PE / "results/pe_depth1_dataset_v1/e11_audit"
-sys.path[:0] = [str(PE / "scripts"), str(AUDIT)]
+PE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PE / "scripts"))
 
 import pe_depth1_data as data
 from pe_depth1_store import Budget, INVOCATIONS, writer
@@ -158,10 +157,11 @@ def worker_path(args, budget, out):
                 process = shared.Process(command, log, None, budget.work_deadline - budget.clock(),
                                          "BUILD_TIME_LIMIT", budget, shared.memory_limit())
                 try:
-                    while process.child.poll() is None:
+                    child = process.child
+                    while (outcome := process.poll()) is None:
                         budget.check()
                         time.sleep(.025)
-                    if process.child.returncode:
+                    if child.returncode or outcome.reason:
                         raise RuntimeError(f"Release build failed. See {log / 'stderr.txt'} and {log / 'stdout.jsonl'}")
                 finally:
                     process.stop()

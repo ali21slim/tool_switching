@@ -1,0 +1,34 @@
+{
+  "journals": {
+    "attempts.jsonl": {
+      "committed_offset": 718754
+    },
+    "censored_labels.jsonl": {
+      "committed_offset": 1143607
+    },
+    "completed_labels.jsonl": {
+      "committed_offset": 5479761,
+      "bytes": 5480619,
+      "sha256": "f346751aa7d4f1b0f4d935bfe91a6a56d510230bce41aa48f73e7518f48140ad",
+      "crlf": 858,
+      "verified_lf_sha256": "2577b0dafe0e62caa26432b9833493a523f16ee830d92c334668bb12c35499be"
+    },
+    "scheduler.jsonl": {
+      "committed_offset": 24558
+    },
+    "snapshots.jsonl": {
+      "committed_offset": 3039299
+    }
+  },
+  "errors": [
+    "attempts.jsonl: missing journal",
+    "censored_labels.jsonl: missing journal",
+    "completed_labels.jsonl: committed offset cuts a record",
+    "scheduler.jsonl: missing journal",
+    "snapshots.jsonl: missing journal"
+  ],
+  "completed_rows": 858,
+  "historical_stop_reason": "CONTROLLER_ERROR",
+  "journal_validation_passed": false,
+  "completed_copy": "build\\remediation\\pi-completed-verified.jsonl"
+}

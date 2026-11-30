@@ -192,7 +192,7 @@ def certify(path,ident,family,extra=None):
     ceiling=min(600,1800-ledger()['certification_seconds'],2700-ledger()['selection_seconds'])
     if ceiling<=0:return None
     w=paper(directory,dict(mode='paper_pi',instance=str(path)),ceiling,'certification');o=w['output']
-    if o.get('status')!='COMPLETE' or not o.get('exact'):return None
+    if o.get('global_optimality_proven') is not True:return None
     return parent_record(dict(parent_id=ident,family=family,path=rel(path),U=o['objective'],optimal_order=o['optimal_order'],certificate_path=rel(directory/'result.json'),**(extra or {})))
 
 def pi_seed(parent):

@@ -4,6 +4,7 @@ import argparse
 import collections
 import csv
 import json
+import math
 import subprocess
 import time
 from pathlib import Path
@@ -163,7 +164,7 @@ def pilot(out=OUT, small_cap=30., large_cap=180., instance_seconds=900.):
                 raw=a2.invoke(out/'raw'/p['parent_id']/'baseline', [PAPER], min(60., instance_seconds),
                               dict(instance=str(ROOT/p['path']), mode='paper_pi', seconds=min(59., instance_seconds-1), memo_limit=1000000))
                 b=raw['output']
-                if b.get('status')=='COMPLETE' and b.get('tree_nodes',0)>0:
+                if b.get('global_optimality_proven') is True and b.get('tree_nodes',0)>0:
                     selected=p
                     break
             a1.need(selected is not None, 'No complete nontrivial baseline in the five smallest '+family+' candidates; clarification needed')
@@ -194,7 +195,9 @@ def main(argv=None):
     parser.add_argument('--duration-hours',type=float,default=12.)
     parser.add_argument('--campaign',default='generation_12h_v1')
     args=parser.parse_args(argv)
-    a1.need(args.small_cap>=0 and args.large_cap>=0 and 1<args.instance_seconds<=900, 'Invalid pilot limits')
+    a1.need(all(math.isfinite(cap) and cap >= 0 for cap in (args.small_cap, args.large_cap)) and
+            1 < args.instance_seconds <= 900 and math.isfinite(args.budget_hours) and
+            math.isfinite(args.duration_hours), 'Invalid pilot limits')
     if args.command in ('generate','report','status'):
         from pi_depth1_generation_12h import generate, report_saved, status_saved
         a1.need(args.campaign=='generation_12h_v1','Unknown generation campaign')

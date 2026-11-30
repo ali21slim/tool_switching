@@ -459,7 +459,7 @@ def dry_run(options):
                 selection_options=options, frozen_evidence=evidence)
 
 
-def specification(options, worker, evidence, plan, frozen=None):
+def specification(options, worker, evidence, plan, frozen=None, *, memory_headroom=False):
     config = router.source_config(router.PAPER_T_MAX)
     router.fidelity_gate(True, config)
     memory = targeted.memory_limit() // options["workers"]
@@ -467,9 +467,15 @@ def specification(options, worker, evidence, plan, frozen=None):
         if memory < frozen["memory_limit_bytes_per_worker"]:
             raise ValueError("Available worker memory is below the frozen per-worker limit.")
         memory = frozen["memory_limit_bytes_per_worker"]
+    elif memory_headroom:
+        # Do not freeze the instantaneous available-memory ceiling; leave headroom
+        # so ordinary OS fluctuations do not invalidate the next invocation.
+        quantum = 256 * 1024 * 1024
+        memory = max(1, (memory * 3 // 4) // quantum * quantum) if memory >= 2 * quantum else max(1, memory * 3 // 4)
     source_paths = [ROOT / name for name in ("run_paired_labels.py", "paired_journal.py", "paired_metrics.py",
                     "run_cbb.py", "feature_schema.json", "router_example_schema.json")]
     source_paths.extend(Path(module.__file__) for module in (router.balanced, targeted, targeted.a2))
+    source_paths.append(Path(targeted.__file__).with_name("campaign_resources.py"))
     spec = dict(options=options, **{key: options[key] for key in CONFIG_FIELDS},
                 preprocess=config, worker_sha256=targeted.a1.sha(worker),
                 memory_limit_bytes_per_worker=memory,

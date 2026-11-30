@@ -2,6 +2,7 @@
 
 import copy
 from contextlib import suppress
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -64,6 +65,7 @@ class Journal:
             if self.path.exists() or any((directory / name).exists() for name in STREAMS):
                 raise ValueError("Output already contains a campaign. Use resume.")
             self.state = dict(version=1, offsets=dict.fromkeys(STREAMS, 0), config=None,
+                              journal_sha256=dict.fromkeys(STREAMS, hashlib.sha256().hexdigest()),
                               budget=dict(limit_seconds=new_limit, spent_seconds=0., reserved_through_seconds=0.),
                               active=[], stop_reason=None, invocation=0, request=request)
             atomic_json(self.path, self.state)
@@ -72,13 +74,32 @@ class Journal:
         if self.state["version"] != 1 or set(self.state["offsets"]) != set(STREAMS):
             raise ValueError("Unknown paired journal version")
         self.rows = {}
+        self.digests = {}
+        sizes = {}
+        saved_hashes = self.state.get("journal_sha256")
+        if saved_hashes is not None and set(saved_hashes) != set(STREAMS):
+            raise ValueError("Invalid journal hash manifest")
         for stream, offset in self.state["offsets"].items():
             path = directory / stream
             size = path.stat().st_size if path.exists() else 0
             if type(offset) is not int or not 0 <= offset <= size:
                 raise ValueError(f"Invalid committed offset for {stream}")
-            self.rows[stream] = [json.loads(line) for line in targeted.committed_lines((path,), offset)] if offset else []
-            if repair and size != offset:
+            digest = hashlib.sha256()
+            rows = []
+            if offset:
+                for line in targeted.committed_lines((path,), offset):
+                    digest.update(line)
+                    rows.append(json.loads(line))
+            if saved_hashes is not None and digest.hexdigest() != saved_hashes[stream]:
+                raise ValueError(f"Invalid committed journal hash for {stream}")
+            self.rows[stream] = rows
+            self.digests[stream] = digest
+            sizes[stream] = size
+        if repair:
+            for stream, offset in self.state["offsets"].items():
+                if sizes[stream] == offset:
+                    continue
+                path = directory / stream
                 with path.open("r+b") as file:
                     file.truncate(offset)
                     file.flush()
@@ -90,12 +111,15 @@ class Journal:
         records = records or {}
         state = copy.deepcopy(self.state)
         state.update(changes or {})
+        digests = self.digests.copy()
         try:
             for name, rows in records.items():
                 if not rows:
                     continue
                 offset = state["offsets"][name]
                 payload = b"".join(map(json_line, rows))
+                digests[name] = digests[name].copy()
+                digests[name].update(payload)
                 with (self.directory / name).open("ab") as stream:
                     if stream.tell() != offset:
                         raise ValueError(f"Unexpected uncommitted tail in {name}")
@@ -103,11 +127,13 @@ class Journal:
                     stream.flush()
                     os.fsync(stream.fileno())
                     state["offsets"][name] = stream.tell()
+            state["journal_sha256"] = {name: digest.hexdigest() for name, digest in digests.items()}
             atomic_json(self.path, state)
         except BaseException:
             self.write_failed = True
             raise
         self.state = state
+        self.digests = digests
         for name, rows in records.items():
             self.rows[name].extend(rows)
 
@@ -118,10 +144,15 @@ class CampaignBudget(router.balanced.Deadline):
     def __init__(self, journal, began, clock=CLOCK, reserve_seconds=None, limit_seconds=None):
         self.journal = journal
         saved = journal.state["budget"]
-        self.limit = saved["limit_seconds"] if limit_seconds is None else limit_seconds
-        self.prior = max(saved["spent_seconds"], saved["reserved_through_seconds"])
-        self.recovery_debit = self.prior - saved["spent_seconds"]
-        self.reserve = min(8., max(.15, self.limit * .10)) if reserve_seconds is None else reserve_seconds
+        saved_limit = targeted.wall_seconds(saved["limit_seconds"])
+        spent = targeted.wall_seconds(saved["spent_seconds"])
+        leased = targeted.wall_seconds(saved["reserved_through_seconds"])
+        if not spent <= leased <= saved_limit:
+            raise ValueError("Invalid campaign wall-clock lease")
+        self.limit = saved_limit if limit_seconds is None else targeted.wall_seconds(limit_seconds)
+        self.prior = leased
+        self.recovery_debit = self.prior - spent
+        self.reserve = min(8., max(.15, self.limit * .10)) if reserve_seconds is None else targeted.wall_seconds(reserve_seconds)
         super().__init__(began, max(0., self.limit - self.prior), clock)
         self.work_deadline = self.deadline - self.reserve
         self.setup = True
@@ -149,6 +180,13 @@ class CampaignBudget(router.balanced.Deadline):
 
     def spent(self):
         return min(self.limit, self.prior + max(0., self.clock() - self.start))
+
+    def __exit__(self, *_):
+        try:
+            for process in tuple(self.processes):
+                process.stop()
+        finally:
+            super().__exit__(*_)
 
     def left(self):
         return max(0., self.work_deadline - self.clock())

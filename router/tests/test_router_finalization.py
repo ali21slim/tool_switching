@@ -16,6 +16,20 @@ import run_router_readiness as runner
 
 
 class FinalizationTests(unittest.TestCase):
+    def test_hash_mismatch_is_rejected_before_repairing_other_streams(self):
+        with TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            store = journal.Journal(directory, new_limit=30., request={})
+            store.commit(records={journal.PRE: [{"value": 1}], journal.CUTS: [{"value": 2}]})
+            preprocess = directory / journal.PRE
+            tail = preprocess.read_bytes() + b'{"interrupted":'
+            preprocess.write_bytes(tail)
+            cuts = directory / journal.CUTS
+            cuts.write_bytes(cuts.read_bytes().replace(b"2", b"3"))
+            with self.assertRaisesRegex(ValueError, "Invalid committed journal hash"):
+                journal.Journal(directory, repair=True)
+            self.assertEqual(preprocess.read_bytes(), tail)
+
     def args(self, *argv):
         return runner.parse_args(list(argv))[1]
 
@@ -50,7 +64,7 @@ class FinalizationTests(unittest.TestCase):
             def configuration(_request, _worker, budget, _frozen):
                 budget.check()
                 return {}, plan, spec, {}
-            with patch.object(runner.base.router, "worker_at", return_value=Path("fixture")), \
+            with patch.object(runner.generation_build, "ensure_worker", return_value=Path("fixture")), \
                     patch.object(runner, "configuration", side_effect=configuration), \
                     patch.object(runner, "collect", side_effect=AssertionError("Dry run dispatched work")):
                 result = runner.campaign(args)
@@ -76,7 +90,7 @@ class FinalizationTests(unittest.TestCase):
             tail.write_bytes(b'{"incomplete":')
             ledger = store.path.read_bytes()
             args = self.args("resume", "--output-dir", str(path), "--max-wall-hours", "1")
-            with patch.object(runner.base.router, "worker_at", return_value=Path("fixture")), \
+            with patch.object(runner.generation_build, "ensure_worker", return_value=Path("fixture")), \
                     patch.object(runner.base.router.balanced, "active_campaigns", return_value=[]), \
                     patch.object(runner, "configuration", side_effect=ValueError("Frozen input changed")):
                 with self.assertRaisesRegex(ValueError, "Frozen input changed"):
@@ -89,7 +103,8 @@ class FinalizationTests(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             output = Path(tmp) / "result.jsonl"
             fake = SimpleNamespace(child=SimpleNamespace(returncode=137), exited_before_watchdog=None,
-                                   deadline=10., begun=0., error=Path(tmp) / "stderr", output=output,
+                                   deadline=10., begun=0., memory_bytes=100, peak_tree_rss_bytes=0,
+                                   memory=SimpleNamespace(peak=0), error=Path(tmp) / "stderr", output=output,
                                    stop=lambda: None, poll=lambda: SimpleNamespace(reason="TIME_LIMIT", wall=10.,
                                                                                     events=[]))
             budget = SimpleNamespace(check=lambda: None, left=lambda: 10.)
@@ -127,7 +142,7 @@ class FinalizationTests(unittest.TestCase):
 
         with TemporaryDirectory() as tmp, ExitStack() as stack:
             path = Path(tmp) / "campaign"
-            mocks = ((runner, "ENTRY", time.perf_counter()), (runner.base.router, "worker_at", lambda _: Path("fixture")),
+            mocks = ((runner, "ENTRY", time.perf_counter()), (runner.generation_build, "ensure_worker", lambda *args: Path("fixture")),
                      (runner.base.router.balanced, "active_campaigns", lambda: []),
                      (runner, "configuration", lambda *args: ({}, plan, spec, {})),
                      (runner.base.router, "pick_training", lambda _, name: {"instance_id": name}),

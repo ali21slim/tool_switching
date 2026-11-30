@@ -1,6 +1,7 @@
 #pragma once
 
 #include "instance.hpp"
+#include <chrono>
 #include <cstdint>
 #include <functional>
 #include <limits>
@@ -71,6 +72,7 @@ struct Limits {
     double seconds = 900;
     std::uint64_t nodes = std::numeric_limits<std::uint64_t>::max();
     std::function<bool()> stop_requested;
+    std::optional<std::chrono::steady_clock::time_point> invocation_start;
 };
 
 struct Options {
@@ -102,6 +104,7 @@ struct Result {
     bool optimality_proven = false;
     Incumbent best{{}, 0};
     double elapsed_wall_s = 0;
+    double incumbent_seconds = 0, search_seconds = 0;
     std::uint64_t search_nodes = 0, branched_nodes = 0, leaves = 0, incumbent_updates = 0;
     std::uint64_t bound_prunes = 0, dominance5_prunes = 0, dominance6_prunes = 0;
     Profile profile;

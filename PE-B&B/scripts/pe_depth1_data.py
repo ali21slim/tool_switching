@@ -17,6 +17,8 @@ import run_pi_depth1_targeted_11_13 as shared
 
 a1 = shared.a1
 PE_ROOT = PE_PROJECT / "results/pe_depth1_dataset_v1"
+# The tracked E11 audit is the source for the shared dataset validation rules.
+sys.path.insert(0, str(PE_ROOT / "e11_audit"))
 DEFAULT_SPLIT = shared.DEFAULT_SPLIT
 DEFAULT_EXTENSION = SOURCE / "results/pi_depth1_dataset_v1/online/balanced_15h_v1/training_extension_manifest.json"
 DEFAULT_RESERVED = SOURCE / "results/pi_depth1_dataset_v1/reserved_parents.json"

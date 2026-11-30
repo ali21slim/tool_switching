@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+import math
 from pathlib import Path
 from router_policy_comparison import compare, score
 
@@ -12,14 +13,17 @@ def load(directory, split, names):
         with (directory / f"{split}_{kind}.csv").open(encoding="utf-8", newline="") as source:
             return list(csv.DictReader(source))
 
-    features = {r["fingerprint"]: r for r in read("features")}
+    feature_rows = read("features")
+    features = {r["fingerprint"]: r for r in feature_rows}
     labels = read("labels")
-    if len({r["fingerprint"] for r in labels}) != len(labels):
+    if len(features) != len(feature_rows) or len({r["fingerprint"] for r in labels}) != len(labels):
         raise ValueError(f"Duplicate original in {split}")
     rows = []
     for label in labels:
         source = features[label["fingerprint"]]
-        if (label["model_split"], source["model_split"], label["frozen_split"]) != (split, split, "train"):
+        if ((label["model_split"], source["model_split"]) != (split, split)
+                or label["frozen_split"] not in ("train", "train_extension")
+                or source.get("frozen_split", label["frozen_split"]) != label["frozen_split"]):
             raise ValueError("Unexpected development or frozen split")
         if source["original_id"] != label["original_id"]:
             raise ValueError("Feature/label original mismatch")
@@ -57,6 +61,10 @@ def run(directory, destination, algorithm="binary", cap=None):
     if {r["fingerprint"] for r, _ in training} & {r["fingerprint"] for r, _ in validation}:
         raise ValueError("Original leakage across model splits")
     caps = {float(row["common_cap_seconds"]) for row, _ in training+validation}
+    if any(not math.isfinite(value) or value <= 0 for value in caps):
+        raise ValueError("Observed measurement caps must be positive and finite")
+    if cap is not None and (type(cap) not in (int, float) or not math.isfinite(cap) or cap <= 0):
+        raise ValueError("Selected measurement cap must be positive and finite")
     if cap is None:
         if len(caps) != 1:
             raise ValueError("Select a single observed measurement cap with --cap-seconds")

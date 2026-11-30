@@ -1,0 +1,4 @@
+902 {'test': 100, 'train': 472, 'validation': 102}
+..s                                                                      [100%]
+2 passed, 1 skipped in 0.19s
+Router selected 902 approved originals from the extracted ZIP

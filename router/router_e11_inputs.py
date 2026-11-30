@@ -82,7 +82,7 @@ def authenticate(directory, specification, files, overrides):
     require(saved_hash == cbb.fingerprint(unsigned), "BAD_SPECIFICATION_HASH")
     require(json.loads(sidecar(directory, "training_provenance.json", files)) == specification,
             "CONFLICTING_TRAINING_PROVENANCE")
-    modern = specification.get("campaign_format") == 3
+    modern = specification.get("campaign_format") in (3, 4)
     diagnostic = modern and specification.get("pipeline_variant") == cbb.DIAGNOSTIC_VARIANT
     config = specification["preprocess"]
     valid_variant = (config["HGS"] == "disabled" and config["t_max"] == cbb.PAPER_T_MAX and
@@ -104,11 +104,16 @@ def authenticate(directory, specification, files, overrides):
         split = collector.targeted.DEFAULT_SPLIT
     extension = overrides.approved_train_extension or options["approved_train_extension"]
     reserved = overrides.reserved_manifest or options["reserved_manifest"]
-    verified, eligible, evidence = collector.audit_registry(
-        split, Path(extension) if extension else None, list(map(Path, reserved)), Offline())
+    if specification.get("campaign_format") == 4:
+        from run_router_readiness import expanded_registry
+        require(not extension and not reserved, "EXPANDED_REGISTRY_OVERRIDE_NOT_ALLOWED")
+        verified, eligible, evidence = expanded_registry(split, Offline())
+    else:
+        verified, eligible, evidence = collector.audit_registry(
+            split, Path(extension) if extension else None, list(map(Path, reserved)), Offline())
     require(Counter(evidence.values()) == Counter(specification["registry_evidence"].values()), "FROZEN_EVIDENCE_CHANGED")
     files["frozen_registry"] = evidence
-    tiered = specification.get("campaign_format") in (2, 3)
+    tiered = specification.get("campaign_format") in (2, 3, 4)
     if tiered:
         from run_router_readiness import stratified_plan, make_plan
         parse_caps(specification["paired_caps_seconds"])
@@ -153,7 +158,7 @@ def check_pre(row, catalog, eligible, plan, spec):
             "ORIGINAL_FINGERPRINT_OR_SPLIT_CONFLICT")
     expected_key = collector.campaign_keys([pick], spec["sha256"])[name]
     require(row["key"] == expected_key, "BAD_RECORD_KEY")
-    if spec.get("campaign_format") == 3:
+    if spec.get("campaign_format") in (3, 4):
         require(row["pipeline_variant"] == spec["pipeline_variant"], "BAD_PREPROCESS_VARIANT")
     snapshot = row["snapshot"]
     if snapshot is None:
@@ -197,7 +202,7 @@ def check_pair(pair, pre, attempts, spec):
                 (diag["watchdog"] is not None or diag["exit_code"] == 0), "INVALID_WATCHDOG_OR_EXIT")
         checked = collector.validate_arm(native, snapshot, name, cap)
         require(checked["status"] != "ERROR", checked["error_reason"])
-        if spec.get("campaign_format") in (2, 3):
+        if spec.get("campaign_format") in (2, 3, 4):
             checked["timeout_origin"] = ("EXTERNAL_WATCHDOG" if diag["watchdog"] == "TIME_LIMIT" else "NATIVE"
                                          ) if arm["status"] == "TIME_LIMIT" else None
         require(arm == checked, "EXACT_ATTEMPT_METADATA_MISMATCH")
@@ -211,7 +216,7 @@ def check_pair(pair, pre, attempts, spec):
             require(other["valid_LB"] <= proven["optimal_objective"] <= other["UB"],
                     "HARD_ERROR_INCONSISTENT_PROOF_OBJECTIVE_OR_BOUND")
     expected = collector.make_pair(pre, observations, spec)
-    if spec.get("campaign_format") in (2, 3):
+    if spec.get("campaign_format") in (2, 3, 4):
         expected.update(paired_tier=spec["paired_caps_seconds"].index(cap), pipeline_variant=spec["pipeline_variant"])
     require(pair == expected, "PAIRED_RECORD_MISMATCH")
     return observations
@@ -268,7 +273,7 @@ def read_source(directory, ledger_path, overrides):
     counts.update(Counter(row["status"] for row in roster))
     counts["candidate_catalog"] = len(roster)
     pre = index_unique(streams[PRE], lambda row: row["key"], lambda row, reason: omit(row, reason, PRE))
-    tiered = spec.get("campaign_format") in (2, 3)
+    tiered = spec.get("campaign_format") in (2, 3, 4)
     arms = defaultdict(dict)
     unique = index_unique(streams[ARMS], lambda row: (row["key"], row["algorithm"]),
                           lambda row, reason: omit(row, reason, ARMS)) if not tiered else {}

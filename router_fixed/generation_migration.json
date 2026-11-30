@@ -1,0 +1,17 @@
+{
+  "previous": {
+    "run_router_readiness.py": [
+      "84b168675cd5e065e002a070eebf3024d96c42f2a8d06b52afcd5255f17927f8",
+      "766b3ad0a07f0e4e48af68f6591c469243d3c5e181742ca5db6660d548a1ee07"
+    ],
+    "router_readiness_collection.py": [
+      "4139c01960dba9194c8c5a923060fdee23cc495b4842a9d5dbe828267dc14648",
+      "1ff20924cb6c191a78b944e276a58ca4f10fb8684ecd00e6e1ee109b0c59bf96"
+    ]
+  },
+  "patched": {
+    "run_router_readiness.py": "e15221bb88a2e30db78cb4b26fa7212907ccc535dc36658374082cf859baa471",
+    "router_readiness_collection.py": "95fff765aa01b5d378975e087ead6c1bb4e089ee9702277c7424326bb5e3ec04",
+    "router_generation_build.py": "78bccee6cc2ae08c67cc6cac9e04292879aafa6629d15fd2f49344a2c3c9079c"
+  }
+}

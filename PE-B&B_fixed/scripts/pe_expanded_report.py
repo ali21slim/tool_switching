@@ -7,8 +7,8 @@ from tempfile import NamedTemporaryFile
 
 from pe_expanded_campaign import COMPLETE, CENSORED, OPERATIONS, QUARANTINE, SOURCE, PIPELINE, shared
 from pe_depth1_store import percentile
-from pe_e11_metrics import quantities
 import pe_depth1_data as data
+from pe_e11_metrics import quantities
 
 
 def atomic_text(path, write):

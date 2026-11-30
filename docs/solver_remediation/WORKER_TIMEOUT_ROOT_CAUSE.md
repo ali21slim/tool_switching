@@ -1,0 +1,9 @@
+# N01 worker timeout root cause
+
+The original test required a new Python interpreter to start, spawn a descendant and flush a JSON line within a 350 ms end-to-end cap. The watchdog started before request preparation, process creation and containment. A legitimate timeout could therefore leave an empty stdout file and an empty event list. The test conflated a worker that never reached its first event with the case it needed to verify, which is a live process tree interrupted after a complete record has been flushed.
+
+The deadline still includes worker startup. The fixture starts a real process and descendant, waits under an independent synchronization deadline for the flushed complete JSON line and a second partial record, and then advances the injected monotonic clock to the worker deadline. It checks the controller's timeout reason, the exact retained complete event, and OS process identities for the parent and descendant. An exited Linux zombie counts as terminated because it cannot run. A separate gate fixture holds startup output until released and verifies that a watchdog can legitimately return zero events. The gate is never released in that case.
+
+Affected code includes `PI-B&B/scripts/run_pi_depth1_targeted_11_13.py`, the POSIX cleanup in `run_pi_depth1_dataset_a2_v1.py`, the timeout regression in all three PE test directories, and `PI-B&B/tests/test_campaign_resources.py`. Windows starts a suspended process and assigns a kill-on-close Job Object before resuming it. POSIX starts a separate session and signals the process group and any observed descendants. The reader accepts only newline-terminated JSON objects and discards a trailing partial record.
+
+The regression passed ten consecutive executions per platform. [Windows repetitions](evidence/windows-watchdog-repetitions.log) · [Ubuntu repetitions](evidence/linux-watchdog-repetitions.log)

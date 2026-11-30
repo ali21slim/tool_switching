@@ -37,7 +37,7 @@ class PIStyleTests(unittest.TestCase):
             self.assertEqual(collection.collect({}, [], spec, None, budget, stop_at_readiness=True), 'PREFERRED_TARGET')
             self.assertEqual(collection.collect({}, [], spec, None, budget), 'SOURCE_EXHAUSTED')
 
-    def test_legacy_resume_preserves_original_spec_and_rejects_worker_change(self):
+    def test_legacy_resume_rejects_unpinned_expanded_sources_and_worker_change(self):
         migration = runner.base.targeted.a1.read(Path(runner.__file__).with_name('generation_migration.json'))
         old = dict(source_sha256={k:v[0] for k,v in migration['previous'].items()}, worker_sha256='old')
         old['source_sha256']['run_cbb.py'] = 'unchanged'
@@ -46,7 +46,7 @@ class PIStyleTests(unittest.TestCase):
         new['source_sha256'].update(migration['patched'])
         new.pop('sha256')
         new['sha256'] = runner.base.router.fingerprint(new)
-        self.assertTrue(runner.legacy_compatible(new, old))
+        self.assertFalse(runner.legacy_compatible(new, old))
         self.assertFalse(runner.legacy_compatible(dict(new, worker_sha256='different'), old))
         new['source_sha256']['run_cbb.py'] = 'changed'
         self.assertFalse(runner.legacy_compatible(new, old))
@@ -62,6 +62,22 @@ class PIStyleTests(unittest.TestCase):
                 builder.release_cache(root / 'Debug' / 'ssp_router.exe')
             cache.write_text('CMAKE_BUILD_TYPE:STRING=Release\n')
             self.assertEqual(builder.release_cache(root / 'ssp_router'), cache)
+
+    def test_worker_fingerprint_tracks_pe_source_and_compiler_options(self):
+        old = builder.source_fingerprint()
+        original = builder.targeted.a1.sha
+
+        def modified(path):
+            return "replacement-pe-header" if path.name == "pe_students.hpp" else original(path)
+
+        with patch.object(builder.targeted.a1, "sha", side_effect=modified):
+            self.assertNotEqual(builder.source_fingerprint(), old)
+        with TemporaryDirectory() as tmp:
+            cache = Path(tmp) / "CMakeCache.txt"
+            cache.write_text("CMAKE_CXX_FLAGS_RELEASE:STRING=-O2\n")
+            old = builder.toolchain_fingerprint(cache)
+            cache.write_text("CMAKE_CXX_FLAGS_RELEASE:STRING=-O3\n")
+            self.assertNotEqual(builder.toolchain_fingerprint(cache), old)
 
     def test_auto_resume_after_preferred_target(self):
         with TemporaryDirectory() as tmp:

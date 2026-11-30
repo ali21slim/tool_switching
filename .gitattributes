@@ -5,3 +5,14 @@
 /PE-B&B/results/pe_depth1_students_v1/** -text
 /router/results/cbb_students_v1/** -text
 /router/results/cbb_pi_only_v1/** -text
+/PI-B&B/completed_labels.jsonl -text
+/PI-B&B/label_commit.json -text
+/PI-B&B/**/completed_labels.jsonl -text
+/PI-B&B/**/censored_labels.jsonl -text
+/PI-B&B/**/censored.jsonl -text
+/PI-B&B/**/snapshots.jsonl -text
+/PI-B&B/**/attempts.jsonl -text
+/PI-B&B/**/scheduler.jsonl -text
+/PI-B&B/**/label_commit.json -text
+/artifacts/recovered_pi/pi-completed-verified.jsonl -text
+/docs/solver_remediation/evidence/** -text -whitespace

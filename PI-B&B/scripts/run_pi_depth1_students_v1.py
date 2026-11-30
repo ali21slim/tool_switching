@@ -522,7 +522,14 @@ def native(binary, mode, instance, method, *, destination=None, **extra):
         request["model_path"] = str(destination / "models" / f"{method}.sspmodel")
     payload = json.dumps(request) + "\n"
     start = time.perf_counter()
-    execution = subprocess.run([str(binary)], input=payload, encoding="utf-8", capture_output=True, cwd=ROOT)
+    cap = request.get("seconds", SOLVER_LIMIT_SECONDS)
+    if type(cap) not in (int, float) or not math.isfinite(cap) or cap < 0:
+        raise ValueError("Invalid native comparison duration")
+    try:
+        execution = subprocess.run([str(binary)], input=payload, encoding="utf-8", capture_output=True,
+                                   cwd=ROOT, timeout=cap + 5.)
+    except subprocess.TimeoutExpired:
+        return dict(status="TIME_LIMIT", termination_reason="EXTERNAL_WATCHDOG", proven_optimal=False), time.perf_counter() - start
     elapsed = time.perf_counter() - start
     try:
         result = json.loads(execution.stdout)

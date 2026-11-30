@@ -72,6 +72,9 @@ public:
 
 inline int select(const P& candidates, const mlp::V& scores, int pi, bool higher) {
     if (candidates.empty() || scores.size() != candidates.size()) throw std::invalid_argument("invalid student scores");
+    const S unique(candidates.begin(), candidates.end());
+    if (unique.size() != candidates.size() || *unique.begin() < 0 || !unique.count(pi))
+        throw std::invalid_argument("invalid student candidate set");
     std::size_t best = 0;
     for (std::size_t i = 0; i < candidates.size(); ++i) {
         if (!std::isfinite(scores[i])) throw std::runtime_error("nonfinite student score");
@@ -166,6 +169,8 @@ public:
 
     double score(const mlp::V& row) const {
         if (row.size() != dimension) throw std::invalid_argument("invalid student input dimension");
+        if (std::any_of(row.begin(), row.end(), [](double x){ return !std::isfinite(x); }))
+            throw std::invalid_argument("nonfinite student feature");
         if (method == 1) {
             double value = 0;
             for (std::size_t i = 0; i < dimension; ++i) value += linear[i] * ((row[i] - means[i]) / scales[i]);
@@ -207,6 +212,35 @@ public:
 struct Accounting {
     double setup_seconds = 0, feature_seconds = 0, inference_seconds = 0;
     U64 scored_nodes = 0;
+    U64 fallback_count = 0;
+    std::string model_error;
+    bool strict = true;
+
+    void failure(const std::exception& error) {
+        if (strict) throw;
+        if (model_error.empty()) model_error = error.what();
+        ++fallback_count;
+    }
+
+    template<class Operation, class Published>
+    auto or_published(Operation operation, Published published) {
+        try {
+            return operation();
+        } catch (const Limit&) {
+            throw;
+        } catch (const std::bad_alloc&) {
+            throw;
+        } catch (const std::exception& error) {
+            failure(error);
+            return published();
+        }
+    }
+
+    void record(J& output) const {
+        output["learned_fallback_count"] = fallback_count;
+        output["learned_fallback_reason"] = model_error.empty() ? J() : J(model_error);
+        output["learned_policy_degraded"] = fallback_count != 0;
+    }
 
     int choose(const Predictor& predictor, const Model& model, const P& prefix) {
         if (static_cast<int>(prefix.size()) + 1 == model.in.n) return model.job(prefix);

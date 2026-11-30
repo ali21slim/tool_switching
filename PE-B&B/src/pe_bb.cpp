@@ -420,6 +420,8 @@ public:
 
     Result run(const std::optional<Incumbent>& initial, const Snapshot* parent = nullptr,
                const Sequence* replay_order = nullptr) {
+        const auto incumbent_start = Clock::now();
+        std::optional<Clock::time_point> search_start;
         try {
             if (!std::isfinite(options.limits.seconds) || options.limits.seconds < 0)
                 throw std::invalid_argument("seconds must be finite and nonnegative");
@@ -439,6 +441,8 @@ public:
                 std::iota(reference.begin(), reference.end(), 0);
                 result.best = {reference, work.witness_cost(reference)};
             }
+            result.incumbent_seconds = std::chrono::duration<double>(Clock::now() - incumbent_start).count();
+            search_start = Clock::now();
             for (int k = 0; k < model->instance.n; ++k) {
                 rank[reference[k]] = k;
                 remaining_ranks[k / 64] |= bit(k);
@@ -449,15 +453,20 @@ public:
             dfs(replay_order);
             // Observe a stop even if it arrived during the last node's evaluation.
             check_stop();
+            if (!parent && work.witness_cost(result.best.sequence) != result.best.objective)
+                throw std::logic_error("final PE incumbent objective mismatch");
             result.status = parent ? Status::SubtreeComplete : Status::Proven;
             result.optimality_proven = !parent;
         } catch (const Stop& stop) {
             result.status = stop.status;
+        } catch (const std::bad_alloc&) {
+            result.error = "MEMORY_LIMIT";
         } catch (const std::exception& error) {
             result.error = error.what();
         } catch (...) {
             result.error = "unexpected PE search error";
         }
+        if (search_start) result.search_seconds = std::chrono::duration<double>(Clock::now() - *search_start).count();
         result.elapsed_wall_s = elapsed();
         return std::move(result);
     }
@@ -507,7 +516,9 @@ private:
 
     void check_stop() const {
         if (options.limits.stop_requested && options.limits.stop_requested()) throw Stop{Status::Cancelled};
-        if (elapsed() >= options.limits.seconds) throw Stop{Status::TimeLimit};
+        const auto origin = options.limits.invocation_start.value_or(start);
+        if (std::chrono::duration<double>(Clock::now() - origin).count() >= options.limits.seconds)
+            throw Stop{Status::TimeLimit};
     }
 
     template<class Fn>

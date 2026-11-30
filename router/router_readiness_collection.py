@@ -127,7 +127,7 @@ def usable_tier(pre, latest, spec):
     return None
 
 
-def collect(registry, plan, spec, worker, budget):
+def collect(registry, plan, spec, worker, budget, *, stop_at_readiness=False, progress_seconds=30.):
     journal = budget.journal
     caps = spec["paired_caps_seconds"]
     latest = tier_index(journal.rows[ARMS], caps)
@@ -141,13 +141,15 @@ def collect(registry, plan, spec, worker, budget):
         if keys[row["instance_id"]] not in previous)
     pending = {key: row for key, row in previous.items() if row["status"] == "READY" and
                key not in finalized and key not in failed}
-    stratified = spec.get("campaign_format") == 3
+    stratified = spec.get("campaign_format") in (3, 4)
     sampled = Counter()
     for (key, tier), arms in latest.items():
         if tier == 0 and arms and key in previous:
             row = previous[key]
             sampled[row["family"], row["n_jobs"], row["gap_bucket"]] += 1
 
+    next_progress = budget.clock()
+    target_reported = False
     while True:
         valid_count = len(finalized)
         informative = sum(decisive(pair) for pair in finalized.values())
@@ -157,7 +159,16 @@ def collect(registry, plan, spec, worker, budget):
         if (valid_count >= TARGET_PAIRS and informative >= TARGET_PREFERENCES and
                 len(families) >= min(3, spec["available_families"]) and
                 len(sizes) >= min(2, spec["available_bands"]) and len(final_sides) == 2):
-            return "PREFERRED_TARGET"
+            if stop_at_readiness:
+                return "PREFERRED_TARGET"
+            if not target_reported:
+                print("Preferred readiness target reached; continuing collection.", file=sys.stderr, flush=True)
+                target_reported = True
+        if budget.clock() >= next_progress:
+            print(f"[router] preprocessed={len(previous)}/{spec['eligible_count']} pairs={valid_count} "
+                  f"identifiable={informative} pending={len(pending)} remaining_originals={len(todo)} "
+                  f"invocation_work_seconds_left={budget.left():.1f}", file=sys.stderr, flush=True)
+            next_progress = budget.clock() + progress_seconds
         budget.check()
         prep_cap = spec["preprocess_cap_seconds"]
         ready = []

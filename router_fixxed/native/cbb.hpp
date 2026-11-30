@@ -60,14 +60,7 @@ inline J upper_json(const Incumbent& witness) {
 }
 
 inline void verify(const Model& model, const Incumbent& witness) {
-    P sorted = witness.order;
-    std::sort(sorted.begin(), sorted.end());
-    P expected(model.in.n);
-    std::iota(expected.begin(), expected.end(), 0);
-    if (sorted != expected || witness.upper < 0 ||
-        model.iga(witness.order) != witness.upper || model.ktns(witness.order).first != witness.upper) {
-        throw std::invalid_argument("Incumbent permutation or objective does not match KTNS and IGA");
-    }
+    verify_incumbent(model, witness.order, witness.upper);
 }
 
 inline const char* threshold_route(int upper, int m, int c, int delta) {

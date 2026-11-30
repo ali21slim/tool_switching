@@ -1,0 +1,17 @@
+-- Configuring done (1.3s)
+-- Generating done (1.7s)
+-- Build files have been written to: /mnt/c/Users/jawad/Desktop/Projects/tool_switching/build/remediation/linux-router_fixxed
+[ 77%] Building CXX object CMakeFiles/ssp_router.dir/native/main.cpp.o
+[ 77%] Built target ssp_router_hgs_tests
+[ 77%] Built target ssp_router_stage_tests
+[ 88%] Linking CXX executable ssp_router
+[100%] Built target ssp_router
+Test project /mnt/c/Users/jawad/Desktop/Projects/tool_switching/build/remediation/linux-router_fixxed
+    Start 1: ssp_router_stage_tests
+1/2 Test #1: ssp_router_stage_tests ...........   Passed    0.00 sec
+    Start 2: ssp_router_hgs_tests
+2/2 Test #2: ssp_router_hgs_tests .............   Passed    0.02 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   0.05 sec

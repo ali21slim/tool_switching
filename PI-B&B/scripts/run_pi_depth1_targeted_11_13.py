@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter, defaultdict, deque
 import csv
+import hashlib
 import json
 import math
 import os
@@ -19,6 +20,7 @@ import time
 ENTRY = time.monotonic()
 sys.dont_write_bytecode = True
 import pi_depth1_generation_12h as campaign
+from campaign_resources import CampaignMemory, initialization_lock, setting
 import run_pi_depth1_online_data_v1 as online
 from pi_mlp_training import FEATURE_NAMES
 
@@ -106,6 +108,8 @@ def committed_extent(directory, name, *, legacy=False, ledger="label_commit.json
         offset = 0
     else:
         raise ValueError(f"Committed offset missing for {path}")
+    if offset and not parts:
+        raise ValueError(f"Missing committed journal {path}")
     if type(offset) is not int or not 0 <= offset <= size:
         raise ValueError(f"Invalid committed offset for {path}")
     return parts, offset
@@ -225,11 +229,23 @@ class BudgetExpired(Exception):
     pass
 
 
+def wall_seconds(value):
+    if type(value) not in (int, float):
+        raise ValueError("Wall duration must be finite and nonnegative")
+    try:
+        value = float(value)
+    except OverflowError as error:
+        raise ValueError("Wall duration exceeds the supported range") from error
+    if not math.isfinite(value) or value < 0:
+        raise ValueError("Wall duration must be finite and nonnegative")
+    return value
+
+
 class Budget:
     def __init__(self, start, seconds, clock=time.monotonic):
         self.clock = clock
         self.start = start
-        self.deadline = start + seconds
+        self.deadline = wall_seconds(start + wall_seconds(seconds))
         self.work_deadline = self.deadline - min(campaign.RESERVE, seconds / 10)
 
     def check(self):
@@ -337,10 +353,21 @@ class Store:
             if any((out / name).exists() for name in streams):
                 raise ValueError("Targeted streams exist without a commit ledger")
             self.ledger = {**dict.fromkeys(streams, 0), "config": config, "cursor": 0,
+                           "journal_sha256": dict.fromkeys(streams, hashlib.sha256().hexdigest()),
                            "active": {}, "parents": {}, "serial": 0, "parent_cursor": 0, "invocation": 0}
             durable_save(self.path, self.ledger)
+        self.journal_hashes = {}
+        saved_hashes = self.ledger.get("journal_sha256", {})
+        if "journal_sha256" in self.ledger and set(saved_hashes) != set(streams):
+            raise ValueError("Incorrect journal hash manifest")
         for name in streams:
-            for row in committed(out, name):
+            digest = hashlib.sha256()
+            self.journal_hashes[name] = digest
+            for line in committed_lines(*committed_extent(out, name)):
+                if line.endswith(b"\r\n"):
+                    raise ValueError(f"CRLF conversion in committed journal {name}")
+                digest.update(line)
+                row = json.loads(line)
                 if name in self.extra_streams:
                     self.load_extra(name, row)
                     continue
@@ -368,6 +395,10 @@ class Store:
                     raise ValueError("Invalid committed targeted complete label")
                 if name == self.complete_stream:
                     self.keys[key] = r
+            if name in saved_hashes and digest.hexdigest() != saved_hashes[name]:
+                raise ValueError(f"Incorrect hash for committed journal {name}")
+        # Validate every committed stream before changing any uncommitted tail.
+        for name in streams:
             path = self.out / name
             with path.open("ab") as stream:
                 if stream.tell() != self.ledger[name]:
@@ -385,24 +416,32 @@ class Store:
         if self.write_failed:
             raise RuntimeError("A prior commit failed. Reopen the store from its durable ledger.")
         offsets = {}
+        updated = {}
         try:
             for name, rows in ((name, rows), *extra):
                 if name is None or not rows:
                     continue
+                digest = updated.get(name, self.journal_hashes[name]).copy()
+                expected = offsets.get(name, self.ledger[name])
                 with (self.out / name).open("ab") as stream:
-                    if stream.tell() != self.ledger[name]:
+                    if stream.tell() != expected:
                         raise ValueError(f"Unrecovered JSONL tail in {name}")
                     for row in rows:
-                        line = json.dumps(row, sort_keys=True, allow_nan=False) + "\n"
-                        stream.write(line.encode("utf-8"))
+                        line = (json.dumps(row, sort_keys=True, allow_nan=False) + "\n").encode("utf-8")
+                        stream.write(line)
+                        digest.update(line)
                     stream.flush()
                     os.fsync(stream.fileno())
                     offsets[name] = stream.tell()
-            durable_save(self.path, {**self.ledger, **offsets})
-        except OSError:
+                updated[name] = digest
+            hashes = {name: digest.hexdigest()
+                      for name, digest in {**self.journal_hashes, **updated}.items()}
+            durable_save(self.path, {**self.ledger, **offsets, "journal_sha256": hashes})
+        except (OSError, ValueError):
             self.write_failed = True
             raise
-        self.ledger.update(offsets)
+        self.ledger.update(offsets, journal_sha256=hashes)
+        self.journal_hashes.update(updated)
 
     def retryable(self, reason):
         return self.optimized and reason in RETRYABLE_INTERRUPTS
@@ -553,24 +592,34 @@ class Process:
         self.clock = budget.clock
         self.budget = budget
         self.begun = self.clock()
-        self.deadline = min(budget.work_deadline, self.begun + cap)
+        self.deadline = min(budget.work_deadline, wall_seconds(self.begun + wall_seconds(cap)))
         if self.deadline == budget.work_deadline:
             self.cap_reason = "GLOBAL_DEADLINE"
         self.child = self.job = None
+        self.memory = None
+        self.resource_reason = None
+        self.peak_tree_rss_bytes = 0
         cap = self.deadline - self.begun
         if cap <= 0:
             raise BudgetExpired
         directory.mkdir(parents=True, exist_ok=True)
-        if request is not None:
-            # Allow the native evaluator to publish a final partial diagnostic before
-            # the external deadline. The whole worker still shares one cutoff.
-            native = dict(request, seconds=cap - min(.25, cap / 8), memory_bytes=memory)
-            durable_save(directory / "request.json", native)
-        if self.clock() >= self.deadline:
-            raise BudgetExpired
         options = {"creationflags": 0x4} if os.name == "nt" else {"start_new_session": True}
         input_path = directory / "request.json" if request is not None else Path(os.devnull)
         try:
+            with initialization_lock:
+                if not hasattr(budget, "campaign_memory"):
+                    headroom = 0 if os.environ.get("SSP_MEMORY_HEADROOM_PERCENT") == "0" else setting("SSP_MEMORY_HEADROOM_PERCENT", 20)
+                    budget.campaign_memory = CampaignMemory(memory_limit(), headroom_percent=headroom,
+                        workers=setting("SSP_MAX_WORKERS", None))
+            self.memory = budget.campaign_memory
+            memory = self.memory.acquire(self, memory)
+            self.memory_bytes = memory
+            if request is not None:
+                # The watchdog includes launch and request preparation.
+                native = dict(request, seconds=cap - min(.25, cap / 8), memory_bytes=memory)
+                durable_save(directory / "request.json", native)
+            if self.clock() >= self.deadline:
+                raise BudgetExpired
             with input_path.open("rb") as stdin, self.output.open("wb") as stdout, self.error.open("wb") as stderr:
                 self.child = subprocess.Popen(command, cwd=ROOT, stdin=stdin, stdout=stdout, stderr=stderr, **options)
                 if hasattr(budget, "track"):
@@ -581,24 +630,28 @@ class Process:
             raise
 
     def stop(self):
-        if self.child is not None:
-            try:
+        try:
+            if self.child is not None:
                 a2.kill_tree(self.child, self.job)
-            finally:
+        finally:
+            if self.child is not None:
                 if self.job:
                     self.job[0].CloseHandle(self.job[1])
                     self.job = None
                 self.child = None
                 if hasattr(self.budget, "untrack"):
                     self.budget.untrack(self)
+            if self.memory is not None:
+                self.memory.release(self)
 
     def poll(self):
         now = self.clock()
         returncode = self.child.poll()
-        if now < self.deadline and returncode is None:
+        pressure = self.memory.check(self)
+        if now < self.deadline and returncode is None and pressure is None:
             return None
         self.exited_before_watchdog = returncode
-        reason = self.cap_reason if now >= self.deadline else None
+        reason = pressure or (self.cap_reason if now >= self.deadline else None)
         self.stop()
         events = read_events(self.output)
         outcome = Outcome(now - self.begun, events, reason)
@@ -614,7 +667,7 @@ class Process:
 
 
 def memory_limit():
-    limit = a1.common.memory_limit()
+    limit = min(a1.common.memory_limit(), setting("SSP_CAMPAIGN_MEMORY_BYTES", (1 << 63) - 1))
     proc = Path("/proc/meminfo")
     if proc.is_file():
         for line in proc.read_text().splitlines():

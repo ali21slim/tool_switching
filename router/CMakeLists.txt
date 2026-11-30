@@ -1,5 +1,9 @@
 cmake_minimum_required(VERSION 3.16)
 project(ssp_router LANGUAGES CXX)
+# Avoid exposing the ampersand in the shared object's path to cmd.exe.
+if(WIN32 AND CMAKE_GENERATOR MATCHES "Ninja")
+  set(CMAKE_NINJA_FORCE_RESPONSE_FILE ON)
+endif()
 set(PI_SOURCE "${CMAKE_CURRENT_SOURCE_DIR}/../PI-B&B/src")
 add_executable(ssp_router native/main.cpp "${PI_SOURCE}/instance.cpp")
 target_include_directories(ssp_router PRIVATE "${PI_SOURCE}" "${CMAKE_CURRENT_SOURCE_DIR}/../PE-B&B/src")

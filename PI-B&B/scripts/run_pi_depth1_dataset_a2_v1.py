@@ -83,7 +83,14 @@ def kill_tree(p,job):
     elif os.name=='nt':
         if p.poll() is None:p.kill()
     else:
+        import psutil
+        descendants = []
+        with contextlib.suppress(psutil.NoSuchProcess, psutil.AccessDenied):
+            descendants = psutil.Process(p.pid).children(recursive=True)
         with contextlib.suppress(ProcessLookupError):os.killpg(p.pid,signal.SIGKILL)
+        for child in descendants:
+            with contextlib.suppress(psutil.NoSuchProcess, psutil.AccessDenied):
+                child.kill()
     with contextlib.suppress(subprocess.TimeoutExpired):p.wait(timeout=1)
 
 def invoke(directory,command,cap,request=None,budget=None,memory=None):

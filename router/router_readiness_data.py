@@ -13,8 +13,8 @@ def development_partition(plan, seed, job_band):
     groups = defaultdict(list)
     for row in plan:
         if row["status"] == "SELECTABLE":
-            if row["split"] != "train":
-                raise ValueError("Readiness collection is restricted to frozen E11 TRAIN")
+            if row["split"] not in ("train", "train_extension"):
+                raise ValueError("Readiness collection is restricted to frozen or approved training originals")
             groups[row["family"], job_band(row["n_jobs"])].append(row)
     quotas = {key: floor(len(rows) / 5) for key, rows in groups.items()}
     target = (sum(map(len, groups.values())) + 2) // 5
@@ -31,7 +31,7 @@ def development_partition(plan, seed, job_band):
         for i, row in enumerate(shuffled):
             assignments.append(dict(original_id=row["instance_id"], fingerprint=row["fingerprint"],
                                     family=row["family"], n_jobs=row["n_jobs"], job_band=key[1],
-                                    frozen_split="train", model_split="validation" if i < quotas[key] else "train"))
+                                    frozen_split=row["split"], model_split="validation" if i < quotas[key] else "train"))
     if len({row["fingerprint"] for row in assignments}) != len(assignments):
         raise ValueError("Duplicate original fingerprint in development partition")
     return dict(schema_version=SCHEMA_VERSION, target_validation_fraction=.20, seed=seed,
