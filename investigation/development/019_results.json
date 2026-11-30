@@ -1,0 +1,59 @@
+{
+  "entry": {
+    "instance_id": "Crama__Tabela1__s2n006",
+    "canonical_sha256": "92672306c47736fb3ebd970ef7e7c46ca93e9279a34f38401d12ab5080202b3c",
+    "cohort": "routing_development"
+  },
+  "order": [
+    "pi",
+    "mlp",
+    "pe"
+  ],
+  "results": {
+    "pi": {
+      "status": "TIME_LIMIT",
+      "termination_reason": "TIME_LIMIT",
+      "diagnostics": {
+        "exit_code": 137,
+        "memory_limit_bytes": 8589934592,
+        "watchdog": "TIME_LIMIT",
+        "charged_wall_seconds": 12.000132799963467,
+        "native_cap_seconds": 11.98,
+        "effective_watchdog_cap_seconds": 12.0
+      },
+      "charged_seconds": 12.00485910003772,
+      "cap_seconds": 12.0,
+      "native_attested": false
+    },
+    "mlp": {
+      "status": "TIME_LIMIT",
+      "termination_reason": "TIME_LIMIT",
+      "diagnostics": {
+        "exit_code": 137,
+        "memory_limit_bytes": 8589934592,
+        "watchdog": "TIME_LIMIT",
+        "charged_wall_seconds": 12.000000600004569,
+        "native_cap_seconds": 11.98,
+        "effective_watchdog_cap_seconds": 12.0
+      },
+      "charged_seconds": 12.006913199962582,
+      "cap_seconds": 12.0,
+      "native_attested": false
+    },
+    "pe": {
+      "status": "TIME_LIMIT",
+      "termination_reason": "TIME_LIMIT",
+      "diagnostics": {
+        "exit_code": 137,
+        "memory_limit_bytes": 8589934592,
+        "watchdog": "TIME_LIMIT",
+        "charged_wall_seconds": 12.000470500031952,
+        "native_cap_seconds": 11.98,
+        "effective_watchdog_cap_seconds": 12.0
+      },
+      "charged_seconds": 12.007797199999914,
+      "cap_seconds": 12.0,
+      "native_attested": false
+    }
+  }
+}

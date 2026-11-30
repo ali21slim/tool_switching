@@ -1,0 +1,11 @@
+matched: 114/114 original records agree with manifests and attested snapshot inputs
+development: 23/23 original records agree with manifests and attested snapshot inputs
+diagnostic: 1/1 original records agree with manifests and attested snapshot inputs
+Report links, figure XML, and required joined CSV row counts verified
+Native parity: Catanzaro__Tabela1__datA10 pe 786 nodes
+Native parity: Catanzaro__Tabela1__datA10 pi 252 nodes
+Native parity: Catanzaro__Tabela1__datA10 mlp 39 nodes
+Native parity: Yanasse__Tabela2__L3-2 pe 11077 nodes
+Native parity: Yanasse__Tabela2__L3-2 pi 1246 nodes
+Native parity: Yanasse__Tabela2__L3-2 mlp 2245 nodes
+Uninstrumented worker SHA-256 a075eb428ebf65f911600c0cf20a5e06f485bdcbac58063312d1abe74db19876

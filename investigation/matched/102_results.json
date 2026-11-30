@@ -1,0 +1,59 @@
+{
+  "entry": {
+    "canonical_sha256": "93c4a6efb52cec80d221c799c4aae3d2a4320e7991258cdbac043afb2e4be039",
+    "cohort": "cross_size",
+    "instance_id": "Yanasse__Tabela4__L18-7"
+  },
+  "order": [
+    "mlp",
+    "pe",
+    "pi"
+  ],
+  "results": {
+    "mlp": {
+      "status": "TIME_LIMIT",
+      "termination_reason": "TIME_LIMIT",
+      "diagnostics": {
+        "exit_code": 137,
+        "memory_limit_bytes": 8589934592,
+        "watchdog": "TIME_LIMIT",
+        "charged_wall_seconds": 12.000539899978321,
+        "native_cap_seconds": 11.98,
+        "effective_watchdog_cap_seconds": 12.0
+      },
+      "charged_seconds": 12.005573400005233,
+      "cap_seconds": 12.0,
+      "native_attested": false
+    },
+    "pe": {
+      "status": "TIME_LIMIT",
+      "termination_reason": "TIME_LIMIT",
+      "diagnostics": {
+        "exit_code": 137,
+        "memory_limit_bytes": 8589934592,
+        "watchdog": "TIME_LIMIT",
+        "charged_wall_seconds": 12.000457599991933,
+        "native_cap_seconds": 11.98,
+        "effective_watchdog_cap_seconds": 12.0
+      },
+      "charged_seconds": 12.00372249999782,
+      "cap_seconds": 12.0,
+      "native_attested": false
+    },
+    "pi": {
+      "status": "TIME_LIMIT",
+      "termination_reason": "TIME_LIMIT",
+      "diagnostics": {
+        "exit_code": 137,
+        "memory_limit_bytes": 8589934592,
+        "watchdog": "TIME_LIMIT",
+        "charged_wall_seconds": 12.000314000004437,
+        "native_cap_seconds": 11.98,
+        "effective_watchdog_cap_seconds": 12.0
+      },
+      "charged_seconds": 12.004015500016976,
+      "cap_seconds": 12.0,
+      "native_attested": false
+    }
+  }
+}

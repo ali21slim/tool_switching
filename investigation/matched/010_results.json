@@ -1,0 +1,91 @@
+{
+  "entry": {
+    "canonical_sha256": "397e241daeb24363b296c474d7b996daf289faa5726961fa3279ff5debe35a1b",
+    "cohort": "frozen_e11",
+    "instance_id": "Crama__Tabela1__s2n003"
+  },
+  "order": [
+    "pe",
+    "standalone_pi",
+    "mlp",
+    "pi",
+    "standalone_mlp"
+  ],
+  "results": {
+    "pe": {
+      "status": "TIME_LIMIT",
+      "termination_reason": "TIME_LIMIT",
+      "diagnostics": {
+        "exit_code": 137,
+        "memory_limit_bytes": 8589934592,
+        "watchdog": "TIME_LIMIT",
+        "charged_wall_seconds": 12.00195269996766,
+        "native_cap_seconds": 11.98,
+        "effective_watchdog_cap_seconds": 12.0
+      },
+      "charged_seconds": 12.005359100003261,
+      "cap_seconds": 12.0,
+      "native_attested": false
+    },
+    "standalone_pi": {
+      "status": "TIME_LIMIT",
+      "termination_reason": "TIME_LIMIT",
+      "diagnostics": {
+        "exit_code": 137,
+        "memory_limit_bytes": 8589934592,
+        "watchdog": "TIME_LIMIT",
+        "charged_wall_seconds": 12.000138300005347,
+        "native_cap_seconds": 11.98,
+        "effective_watchdog_cap_seconds": 12.0
+      },
+      "charged_seconds": 12.003776600002311,
+      "cap_seconds": 12.0,
+      "native_attested": false
+    },
+    "mlp": {
+      "status": "TIME_LIMIT",
+      "termination_reason": "TIME_LIMIT",
+      "diagnostics": {
+        "exit_code": 137,
+        "memory_limit_bytes": 8589934592,
+        "watchdog": "TIME_LIMIT",
+        "charged_wall_seconds": 12.000720100011677,
+        "native_cap_seconds": 11.98,
+        "effective_watchdog_cap_seconds": 12.0
+      },
+      "charged_seconds": 12.004948300018441,
+      "cap_seconds": 12.0,
+      "native_attested": false
+    },
+    "pi": {
+      "status": "TIME_LIMIT",
+      "termination_reason": "TIME_LIMIT",
+      "diagnostics": {
+        "exit_code": 137,
+        "memory_limit_bytes": 8589934592,
+        "watchdog": "TIME_LIMIT",
+        "charged_wall_seconds": 12.000005199981388,
+        "native_cap_seconds": 11.98,
+        "effective_watchdog_cap_seconds": 12.0
+      },
+      "charged_seconds": 12.00418200000422,
+      "cap_seconds": 12.0,
+      "native_attested": false
+    },
+    "standalone_mlp": {
+      "status": "TIME_LIMIT",
+      "termination_reason": "TIME_LIMIT",
+      "diagnostics": {
+        "exit_code": 137,
+        "memory_limit_bytes": 8589934592,
+        "watchdog": "TIME_LIMIT",
+        "charged_wall_seconds": 12.000215500011109,
+        "native_cap_seconds": 11.98,
+        "effective_watchdog_cap_seconds": 12.0
+      },
+      "charged_seconds": 12.005052499996964,
+      "cap_seconds": 12.0,
+      "native_attested": false
+    }
+  }
+}

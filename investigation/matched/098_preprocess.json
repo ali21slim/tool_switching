@@ -1,0 +1,343 @@
+{
+  "entry": {
+    "canonical_sha256": "6db3f5363e0e37117b50eef4ef9a14d16eebc9b0c0b4bd73bcb01776ac6228aa",
+    "cohort": "frozen_e11",
+    "instance_id": "Yanasse__Tabela5__L4-10"
+  },
+  "snapshot": {
+    "schema_version": 2,
+    "variant": "CBB_independent_enriched_HGS",
+    "published_fidelity": true,
+    "author_parity_verified": false,
+    "fidelity_reasons": [
+      "Section 7 and Algorithm 2 define the reproduced stage order, proof rules and threshold.",
+      "PE evaluates the input-order first candidate inside its short stage when no incumbent exists.",
+      "Unspecified HGS conventions: raw IGA matrix for 0-blocks, 20n consecutive non-improving offspring, seed 42.",
+      "PI-H uses positional DFS after the preferred child and reports certified root bounds on timeout."
+    ],
+    "status": "PREPROCESS_PROVEN",
+    "instance": {
+      "instance_id": "Yanasse__Tabela5__L4-10",
+      "family": "Yanasse",
+      "n": 10,
+      "m": 10,
+      "c": 7,
+      "requirements": [
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "fingerprint": "95fe233dffcd0211a92ecbcbbd2faf3085807125b9c9d4a5c8ecf1ce2e4dedbe",
+      "requirements_sha256": "cea5b83e4e25cba050854f7b83868516dc0a591766c2450f6a003a0b4fcf1b23"
+    },
+    "witness": [
+      0,
+      1,
+      3,
+      8,
+      2,
+      4,
+      5,
+      6,
+      7,
+      9
+    ],
+    "UB": 3,
+    "LB": 3,
+    "root_L3_empty": 0,
+    "gap": 0,
+    "baseline_route": null,
+    "proving_stage": "PE_short",
+    "stages": {
+      "PE_short": {
+        "UB": 3,
+        "certified_LB": 3,
+        "cpu_seconds": 0,
+        "first_candidate": {
+          "UB": 4,
+          "policy": "PE_INPUT_ORDER",
+          "wall_seconds": 3.25e-05
+        },
+        "nodes": 56,
+        "nonexact_prunes": 0,
+        "proves_optimality": true,
+        "root_LB": 3,
+        "status": "TREE_COMPLETE",
+        "termination_reason": "TREE_COMPLETE",
+        "valid_LB_promoted": true,
+        "wall_seconds": 0.0007152,
+        "witness": [
+          0,
+          1,
+          3,
+          8,
+          2,
+          4,
+          5,
+          6,
+          7,
+          9
+        ]
+      },
+      "PIH_short": {
+        "status": "NOT_RUN",
+        "wall_seconds": 0.0
+      },
+      "HGS": {
+        "status": "NOT_REQUIRED",
+        "wall_seconds": 0.0
+      }
+    },
+    "PIH_TIMED_OUT": false,
+    "PIH_NONEXACT_RULE_USED": false,
+    "preprocessing_wall_seconds": 0.057252999977208674,
+    "config": {
+      "t_max": 0.001,
+      "hgs": {
+        "seed": 42,
+        "population": 20,
+        "offspring_batch": 40,
+        "elite": 10,
+        "closest": 3,
+        "no_improvement": 0
+      },
+      "PE_first_candidate": "PE_INPUT_ORDER",
+      "HGS": "independent HGS, IGA scalar and partial trace",
+      "PE": "paper_ssp Engine",
+      "PIH": "paper_ssp PI-H DFS",
+      "memo_limit": 10000000,
+      "source_sha256": {
+        "router/run_cbb.py": "c5f0b398a0dcd122d0b08c6869a3ed33afdb5c589ad279ad1acb5f08551f1550",
+        "router/native/cbb.hpp": "8946139f2b010af7ddc55d5326a98e3062de4b7a324ab48be462986763d58ba6",
+        "router/native/main.cpp": "343ba1dfd8dd34cb40258e3eff1bf74e5ef92ee44c6842de9779c055bad444e1",
+        "router/native/enriched_hgs.hpp": "72d0de2b7e42fa2a30db18b7b75a9cc05182189ec24cd17b4a3bacd2aa60440c",
+        "PI-B&B/src/paper_ssp/core.hpp": "9b9dd64f6a713723bfa381f05e966b612802e0995f7c3d8e3d8f378bd828a05f",
+        "PI-B&B/src/instance.hpp": "06d8007ae3c529c14efcc5c870f5d1c18ba051ce640244cf041aa865088e7341",
+        "PI-B&B/src/instance.cpp": "1f42f28646314edbbf2184ad574015976ff4bbe1d2c73d56ad329a6af6a2bfec",
+        "PI-B&B/src/diagnostic_json.hpp": "95cdd1c0051cf3a2d757d38967d96cce97a5cd9a68236aec3bc989d9458c0e4a"
+      }
+    },
+    "feature_names": [
+      "n",
+      "m",
+      "c",
+      "requirements_sha256",
+      "UB",
+      "LB",
+      "gap",
+      "preprocessing_wall_seconds",
+      "PE_short_status",
+      "PE_short_wall_seconds",
+      "PIH_short_status",
+      "PIH_short_wall_seconds",
+      "PIH_NONEXACT_RULE_USED",
+      "HGS_status",
+      "HGS_wall_seconds"
+    ],
+    "features": {
+      "n": 10,
+      "m": 10,
+      "c": 7,
+      "requirements_sha256": "cea5b83e4e25cba050854f7b83868516dc0a591766c2450f6a003a0b4fcf1b23",
+      "UB": 3,
+      "LB": 3,
+      "gap": 0,
+      "preprocessing_wall_seconds": 0.057252999977208674,
+      "PE_short_status": "TREE_COMPLETE",
+      "PE_short_wall_seconds": 0.0007152,
+      "PIH_short_status": "NOT_RUN",
+      "PIH_short_wall_seconds": 0.0,
+      "PIH_NONEXACT_RULE_USED": false,
+      "HGS_status": "NOT_REQUIRED",
+      "HGS_wall_seconds": 0.0
+    },
+    "sha256": "9fdebf4460ce1131210d20fb70987eaf46ac0b89e9a0c88c22468a754137b873"
+  },
+  "preprocessing": {
+    "LB": 3,
+    "UB": 3,
+    "event": "result",
+    "stages": {
+      "PE_short": {
+        "UB": 3,
+        "bound_evals": 0,
+        "branching_decisions": 0,
+        "cache_hits": 0,
+        "certified_LB": 3,
+        "cpu_seconds": 0,
+        "first_candidate": {
+          "UB": 4,
+          "policy": "PE_INPUT_ORDER",
+          "wall_seconds": 3.25e-05
+        },
+        "mst_evals": 0,
+        "nodes": 56,
+        "nonexact_prunes": 0,
+        "proves_optimality": true,
+        "prunes": 45,
+        "root_LB": 3,
+        "status": "TREE_COMPLETE",
+        "termination_reason": "TREE_COMPLETE",
+        "valid_LB_promoted": true,
+        "wall_seconds": 0.0007152,
+        "witness": [
+          0,
+          1,
+          3,
+          8,
+          2,
+          4,
+          5,
+          6,
+          7,
+          9
+        ]
+      }
+    },
+    "witness": [
+      0,
+      1,
+      3,
+      8,
+      2,
+      4,
+      5,
+      6,
+      7,
+      9
+    ],
+    "PIH_NONEXACT_RULE_USED": false,
+    "PIH_TIMED_OUT": false,
+    "native_preprocess_seconds": 0.0013062,
+    "proving_stage": "PE_short",
+    "root_L3_empty": 0,
+    "status": "PREPROCESS_PROVEN",
+    "diagnostics": {
+      "exit_code": 0,
+      "memory_limit_bytes": 8589934592,
+      "watchdog": null,
+      "charged_wall_seconds": 0.055429200001526624,
+      "native_cap_seconds": 59.98,
+      "effective_watchdog_cap_seconds": 60.0
+    },
+    "charged_seconds": 0.057252999977208674,
+    "cap_seconds": 60.0
+  }
+}

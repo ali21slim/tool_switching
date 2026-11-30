@@ -1,0 +1,69 @@
+{
+  "tag": "pilot",
+  "start_utc": "2026-11-30T10:16:51.517471+00:00",
+  "final_cap": 12.0,
+  "preprocessing_cap": 60.0,
+  "solver_order_seed": 42861,
+  "solver_order": "Shuffle per original using seed + index; one active solver",
+  "memory_limit_bytes": 8589934592,
+  "threads": 1,
+  "model_sha256": "3a46ccc64c7f3682ddf191cfd05eb4fa839dcfc3c3e0b14977f13ba1134b8b0c",
+  "model_path": "PI-B&B/results/pi_depth1_students_expanded_v1/models/mlp.sspmodel",
+  "worker_sha256": "f9ef114c4f2b44b39d0d9b18014ccbe8e1ba46886a1d5e78bd28ec6007c43400",
+  "generated_sources": {
+    "cbb.hpp": "af3de1b968c6777a2e5347a51d949be4f89607d5f5d09c8227bfca1a306e8e25",
+    "core.hpp": "e714591e46d5a6323b40fc3992543c74541a5d2c21c0f2a6334864964ecef9c1",
+    "depth1.hpp": "c4e419e98082c3aa35c18e76e874f095d5f52b0c901915dc4961657e0ef92e15",
+    "enriched_hgs.hpp": "52c44bece4f226b5adbde097db9c67d705214e35bb9edf43a141dc8c57c37ac7",
+    "learned_order.hpp": "e358da9059890116331faedfdc5928e447888325d6f484fecbc67f973e79bc75",
+    "main.cpp": "013a4e4872b86f93badda39c3753e2eefceb4c7d990786c58c727ed8f20c3ed2",
+    "mlp.hpp": "b117fa67dd087357e9096744f9e124f874a30ddc9321cd70b3e8336ae8129166",
+    "pe_students.hpp": "11188322dba78da58f48ad50c0bd281cea29dfcf2d188b12ea1881fdc1265323",
+    "students.hpp": "13214c1f8a22608faa3ad18a5e041656c8f5e96b49d61fc53696f7142ef7f934"
+  },
+  "preprocess_config": {
+    "t_max": 0.001,
+    "hgs": {
+      "seed": 42,
+      "population": 20,
+      "offspring_batch": 40,
+      "elite": 10,
+      "closest": 3,
+      "no_improvement": 0
+    },
+    "PE_first_candidate": "PE_INPUT_ORDER",
+    "HGS": "independent HGS, IGA scalar and partial trace",
+    "PE": "paper_ssp Engine",
+    "PIH": "paper_ssp PI-H DFS",
+    "memo_limit": 10000000,
+    "source_sha256": {
+      "router/run_cbb.py": "c5f0b398a0dcd122d0b08c6869a3ed33afdb5c589ad279ad1acb5f08551f1550",
+      "router/native/cbb.hpp": "8946139f2b010af7ddc55d5326a98e3062de4b7a324ab48be462986763d58ba6",
+      "router/native/main.cpp": "343ba1dfd8dd34cb40258e3eff1bf74e5ef92ee44c6842de9779c055bad444e1",
+      "router/native/enriched_hgs.hpp": "72d0de2b7e42fa2a30db18b7b75a9cc05182189ec24cd17b4a3bacd2aa60440c",
+      "PI-B&B/src/paper_ssp/core.hpp": "9b9dd64f6a713723bfa381f05e966b612802e0995f7c3d8e3d8f378bd828a05f",
+      "PI-B&B/src/instance.hpp": "06d8007ae3c529c14efcc5c870f5d1c18ba051ce640244cf041aa865088e7341",
+      "PI-B&B/src/instance.cpp": "1f42f28646314edbbf2184ad574015976ff4bbe1d2c73d56ad329a6af6a2bfec",
+      "PI-B&B/src/diagnostic_json.hpp": "95cdd1c0051cf3a2d757d38967d96cce97a5cd9a68236aec3bc989d9458c0e4a"
+    }
+  },
+  "platform": "Windows-11-10.0.28000-SP0",
+  "cpu": "ARMv8 (64-bit) Family 8 Model 2 Revision 201, Qualcomm Technologies Inc",
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:57:35) [MSC v.1944 64 bit (ARM64)]",
+  "command": [
+    "investigation/replay.py",
+    "--pilot"
+  ],
+  "originals": [
+    {
+      "canonical_sha256": "264c2534f2cba72198a49dd1e07c095fb5b9c1d649d8ded2f91ff69813f29c0b",
+      "cohort": "frozen_e11",
+      "instance_id": "Catanzaro__Tabela1__datA10"
+    },
+    {
+      "canonical_sha256": "e71cfeaba168fdfb7e4e6b4bb6343c3017d4849262d35e01bb501712c88aa1d3",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela2__L3-2"
+    }
+  ]
+}

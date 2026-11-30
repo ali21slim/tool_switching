@@ -1,0 +1,175 @@
+{
+  "tag": "development",
+  "start_utc": "2026-11-30T10:37:51.301902+00:00",
+  "final_cap": 12.0,
+  "preprocessing_cap": 60.0,
+  "solver_order_seed": 42861,
+  "solver_order": "Shuffle per original using seed + index; one active solver",
+  "memory_limit_bytes": 8589934592,
+  "threads": 1,
+  "model_sha256": "3a46ccc64c7f3682ddf191cfd05eb4fa839dcfc3c3e0b14977f13ba1134b8b0c",
+  "model_path": "PI-B&B/results/pi_depth1_students_expanded_v1/models/mlp.sspmodel",
+  "worker_sha256": "f9ef114c4f2b44b39d0d9b18014ccbe8e1ba46886a1d5e78bd28ec6007c43400",
+  "generated_sources": {
+    "cbb.hpp": "af3de1b968c6777a2e5347a51d949be4f89607d5f5d09c8227bfca1a306e8e25",
+    "core.hpp": "e714591e46d5a6323b40fc3992543c74541a5d2c21c0f2a6334864964ecef9c1",
+    "depth1.hpp": "c4e419e98082c3aa35c18e76e874f095d5f52b0c901915dc4961657e0ef92e15",
+    "enriched_hgs.hpp": "52c44bece4f226b5adbde097db9c67d705214e35bb9edf43a141dc8c57c37ac7",
+    "learned_order.hpp": "e358da9059890116331faedfdc5928e447888325d6f484fecbc67f973e79bc75",
+    "main.cpp": "013a4e4872b86f93badda39c3753e2eefceb4c7d990786c58c727ed8f20c3ed2",
+    "mlp.hpp": "b117fa67dd087357e9096744f9e124f874a30ddc9321cd70b3e8336ae8129166",
+    "pe_students.hpp": "11188322dba78da58f48ad50c0bd281cea29dfcf2d188b12ea1881fdc1265323",
+    "students.hpp": "13214c1f8a22608faa3ad18a5e041656c8f5e96b49d61fc53696f7142ef7f934"
+  },
+  "preprocess_config": {
+    "t_max": 0.001,
+    "hgs": {
+      "seed": 42,
+      "population": 20,
+      "offspring_batch": 40,
+      "elite": 10,
+      "closest": 3,
+      "no_improvement": 0
+    },
+    "PE_first_candidate": "PE_INPUT_ORDER",
+    "HGS": "independent HGS, IGA scalar and partial trace",
+    "PE": "paper_ssp Engine",
+    "PIH": "paper_ssp PI-H DFS",
+    "memo_limit": 10000000,
+    "source_sha256": {
+      "router/run_cbb.py": "c5f0b398a0dcd122d0b08c6869a3ed33afdb5c589ad279ad1acb5f08551f1550",
+      "router/native/cbb.hpp": "8946139f2b010af7ddc55d5326a98e3062de4b7a324ab48be462986763d58ba6",
+      "router/native/main.cpp": "343ba1dfd8dd34cb40258e3eff1bf74e5ef92ee44c6842de9779c055bad444e1",
+      "router/native/enriched_hgs.hpp": "72d0de2b7e42fa2a30db18b7b75a9cc05182189ec24cd17b4a3bacd2aa60440c",
+      "PI-B&B/src/paper_ssp/core.hpp": "9b9dd64f6a713723bfa381f05e966b612802e0995f7c3d8e3d8f378bd828a05f",
+      "PI-B&B/src/instance.hpp": "06d8007ae3c529c14efcc5c870f5d1c18ba051ce640244cf041aa865088e7341",
+      "PI-B&B/src/instance.cpp": "1f42f28646314edbbf2184ad574015976ff4bbe1d2c73d56ad329a6af6a2bfec",
+      "PI-B&B/src/diagnostic_json.hpp": "95cdd1c0051cf3a2d757d38967d96cce97a5cd9a68236aec3bc989d9458c0e4a"
+    }
+  },
+  "platform": "Windows-11-10.0.28000-SP0",
+  "cpu": "ARMv8 (64-bit) Family 8 Model 2 Revision 201, Qualcomm Technologies Inc",
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:57:35) [MSC v.1944 64 bit (ARM64)]",
+  "command": [
+    "investigation/replay.py",
+    "--development"
+  ],
+  "originals": [
+    {
+      "instance_id": "Yanasse__Tabela1__L20-1",
+      "canonical_sha256": "d06037cf1e5edffee0f2c8a410eed3eef6a5db99bbde785e49dd97d79959497f",
+      "cohort": "routing_development"
+    },
+    {
+      "instance_id": "Yanasse__Tabela1__L25-6",
+      "canonical_sha256": "a5e6e1ae14b85823e0cd7313f1df1c2255df2d64d99765e76d9d7588c7b89617",
+      "cohort": "routing_development"
+    },
+    {
+      "instance_id": "Yanasse__Tabela1__L4-9",
+      "canonical_sha256": "d7ae807812917aed79330b4fd1f0745deaa6fc3b3303baa8e714d4232558b050",
+      "cohort": "routing_development"
+    },
+    {
+      "instance_id": "Yanasse__Tabela1__L27-3",
+      "canonical_sha256": "62e49b7b687d8498c08f57e938436280055429e879560cbad22cdfe8148ed231",
+      "cohort": "routing_development"
+    },
+    {
+      "instance_id": "Yanasse__Tabela1__L10-6",
+      "canonical_sha256": "1e5279f573367a0673e14b7015c4a6b2a3c92822f590c36434fb94d37b06265f",
+      "cohort": "routing_development"
+    },
+    {
+      "instance_id": "Yanasse__Tabela1__L12-1",
+      "canonical_sha256": "9a4953190e686058137a5fd030b5ac175511b2b641c5cfe426d233fce9ad5aeb",
+      "cohort": "routing_development"
+    },
+    {
+      "instance_id": "Yanasse__Tabela2__L10-2",
+      "canonical_sha256": "ded2cfeef79ecf187703c875635fdd9b33b4e9ac0c277fbbf069b3558d052183",
+      "cohort": "routing_development"
+    },
+    {
+      "instance_id": "Yanasse__Tabela2__L4-8",
+      "canonical_sha256": "7a07d7dccf536bbb8bd8c591fd3eab8f281308450cd2f374f1ae297e5813fdb3",
+      "cohort": "routing_development"
+    },
+    {
+      "instance_id": "Yanasse__Tabela2__L22-10",
+      "canonical_sha256": "812f245dc701b0288c041849140be4ff9f4cfa22c723f8840b61ee5b9ad47152",
+      "cohort": "routing_development"
+    },
+    {
+      "instance_id": "Yanasse__Tabela2__L11-3",
+      "canonical_sha256": "83492201c2a7826ea2e4864834b017aa77db513c0a134682faa152981b9c4434",
+      "cohort": "routing_development"
+    },
+    {
+      "instance_id": "Yanasse__Tabela2__L14-1",
+      "canonical_sha256": "6e563720b5fe5a282d4e70b7d95cac6746066617add90cb5a3fc41cdc920f611",
+      "cohort": "routing_development"
+    },
+    {
+      "instance_id": "Yanasse__Tabela2__L27-5",
+      "canonical_sha256": "42dc831542aca7c157631d8b4961faf72ff36662e76bdc15a82c3971520cab1d",
+      "cohort": "routing_development"
+    },
+    {
+      "instance_id": "Crama__Tabela2__s1n006",
+      "canonical_sha256": "3498ab1c9430cca27854fdf445bfaff5557a7a497e4f36c49f74a98f675cb509",
+      "cohort": "routing_development"
+    },
+    {
+      "instance_id": "Crama__Tabela1__s1n003",
+      "canonical_sha256": "b073990181a35104f2ae4990f860dfbf80e9d788d184136ec497bb681d9e52db",
+      "cohort": "routing_development"
+    },
+    {
+      "instance_id": "Catanzaro__Tabela1__datA6",
+      "canonical_sha256": "0bd356906eef0659c970ceb67b7f02267792155019dbfb05ddbdd7de4c87c8dd",
+      "cohort": "routing_development"
+    },
+    {
+      "instance_id": "Yanasse__Tabela5__L3-6",
+      "canonical_sha256": "7fe169b1d4d7481345343eccc87cf503f2b3db050afc816c632f36d0f9ba7f9e",
+      "cohort": "routing_development"
+    },
+    {
+      "instance_id": "Catanzaro__Tabela4__datA1",
+      "canonical_sha256": "a2a47cf0583504fbb499c701383f06b45f41e49649b1a43b361b557a4b726c75",
+      "cohort": "routing_development"
+    },
+    {
+      "instance_id": "Catanzaro__Tabela2__datA7",
+      "canonical_sha256": "86c1f1b3482bd4f174758cb992814b7a588373acb5596067c5d2a3a6d849d928",
+      "cohort": "routing_development"
+    },
+    {
+      "instance_id": "Catanzaro__Tabela2__datB7",
+      "canonical_sha256": "d29b0699eb796841e96691581509592ff08968491bc471a325db79d26d0a19fa",
+      "cohort": "routing_development"
+    },
+    {
+      "instance_id": "Crama__Tabela1__s2n006",
+      "canonical_sha256": "92672306c47736fb3ebd970ef7e7c46ca93e9279a34f38401d12ab5080202b3c",
+      "cohort": "routing_development"
+    },
+    {
+      "instance_id": "Crama__Tabela1__s2n010",
+      "canonical_sha256": "07b0e812a2298656bfa2b405f15f7588022e4d7fb1eb865b1e6a2cb9a88f86c4",
+      "cohort": "routing_development"
+    },
+    {
+      "instance_id": "Crama__Tabela1__s2n009",
+      "canonical_sha256": "f3a2dad696153ecbfc61abaaeeecc3ccd679d5e610d5073279fedca2e8089371",
+      "cohort": "routing_development"
+    },
+    {
+      "instance_id": "Catanzaro__Tabela2__datB4",
+      "canonical_sha256": "c99f79a03a837f351645621ab6677bb22e9c561439077ab5534b087c5dc81feb",
+      "cohort": "routing_development"
+    }
+  ],
+  "selection": "Existing E11 validation originals, all at 15 jobs plus six per size at 8, 9 and 10, seed 42861; frozen test and cross-size excluded by ID and hash."
+}

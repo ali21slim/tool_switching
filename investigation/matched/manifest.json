@@ -1,0 +1,628 @@
+{
+  "tag": "matched",
+  "start_utc": "2026-11-30T10:17:01.939642+00:00",
+  "final_cap": 12.0,
+  "preprocessing_cap": 60.0,
+  "solver_order_seed": 42861,
+  "solver_order": "Shuffle per original using seed + index; one active solver",
+  "memory_limit_bytes": 8589934592,
+  "threads": 1,
+  "model_sha256": "3a46ccc64c7f3682ddf191cfd05eb4fa839dcfc3c3e0b14977f13ba1134b8b0c",
+  "model_path": "PI-B&B/results/pi_depth1_students_expanded_v1/models/mlp.sspmodel",
+  "worker_sha256": "f9ef114c4f2b44b39d0d9b18014ccbe8e1ba46886a1d5e78bd28ec6007c43400",
+  "generated_sources": {
+    "cbb.hpp": "af3de1b968c6777a2e5347a51d949be4f89607d5f5d09c8227bfca1a306e8e25",
+    "core.hpp": "e714591e46d5a6323b40fc3992543c74541a5d2c21c0f2a6334864964ecef9c1",
+    "depth1.hpp": "c4e419e98082c3aa35c18e76e874f095d5f52b0c901915dc4961657e0ef92e15",
+    "enriched_hgs.hpp": "52c44bece4f226b5adbde097db9c67d705214e35bb9edf43a141dc8c57c37ac7",
+    "learned_order.hpp": "e358da9059890116331faedfdc5928e447888325d6f484fecbc67f973e79bc75",
+    "main.cpp": "013a4e4872b86f93badda39c3753e2eefceb4c7d990786c58c727ed8f20c3ed2",
+    "mlp.hpp": "b117fa67dd087357e9096744f9e124f874a30ddc9321cd70b3e8336ae8129166",
+    "pe_students.hpp": "11188322dba78da58f48ad50c0bd281cea29dfcf2d188b12ea1881fdc1265323",
+    "students.hpp": "13214c1f8a22608faa3ad18a5e041656c8f5e96b49d61fc53696f7142ef7f934"
+  },
+  "preprocess_config": {
+    "t_max": 0.001,
+    "hgs": {
+      "seed": 42,
+      "population": 20,
+      "offspring_batch": 40,
+      "elite": 10,
+      "closest": 3,
+      "no_improvement": 0
+    },
+    "PE_first_candidate": "PE_INPUT_ORDER",
+    "HGS": "independent HGS, IGA scalar and partial trace",
+    "PE": "paper_ssp Engine",
+    "PIH": "paper_ssp PI-H DFS",
+    "memo_limit": 10000000,
+    "source_sha256": {
+      "router/run_cbb.py": "c5f0b398a0dcd122d0b08c6869a3ed33afdb5c589ad279ad1acb5f08551f1550",
+      "router/native/cbb.hpp": "8946139f2b010af7ddc55d5326a98e3062de4b7a324ab48be462986763d58ba6",
+      "router/native/main.cpp": "343ba1dfd8dd34cb40258e3eff1bf74e5ef92ee44c6842de9779c055bad444e1",
+      "router/native/enriched_hgs.hpp": "72d0de2b7e42fa2a30db18b7b75a9cc05182189ec24cd17b4a3bacd2aa60440c",
+      "PI-B&B/src/paper_ssp/core.hpp": "9b9dd64f6a713723bfa381f05e966b612802e0995f7c3d8e3d8f378bd828a05f",
+      "PI-B&B/src/instance.hpp": "06d8007ae3c529c14efcc5c870f5d1c18ba051ce640244cf041aa865088e7341",
+      "PI-B&B/src/instance.cpp": "1f42f28646314edbbf2184ad574015976ff4bbe1d2c73d56ad329a6af6a2bfec",
+      "PI-B&B/src/diagnostic_json.hpp": "95cdd1c0051cf3a2d757d38967d96cce97a5cd9a68236aec3bc989d9458c0e4a"
+    }
+  },
+  "platform": "Windows-11-10.0.28000-SP0",
+  "cpu": "ARMv8 (64-bit) Family 8 Model 2 Revision 201, Qualcomm Technologies Inc",
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:57:35) [MSC v.1944 64 bit (ARM64)]",
+  "command": [
+    "investigation/replay.py"
+  ],
+  "originals": [
+    {
+      "canonical_sha256": "264c2534f2cba72198a49dd1e07c095fb5b9c1d649d8ded2f91ff69813f29c0b",
+      "cohort": "frozen_e11",
+      "instance_id": "Catanzaro__Tabela1__datA10"
+    },
+    {
+      "canonical_sha256": "e2d0492bb038184408cda1d264c59abedfdc8e5be55fdd779a31ea53697d856c",
+      "cohort": "frozen_e11",
+      "instance_id": "Catanzaro__Tabela1__datA7"
+    },
+    {
+      "canonical_sha256": "61df81ddf7c3e7400c145445bc384bb833a31b49f270a4c05dd76fbd52515cfa",
+      "cohort": "frozen_e11",
+      "instance_id": "Catanzaro__Tabela1__datA8"
+    },
+    {
+      "canonical_sha256": "4f578f145eae28f8e6e37a037df72a0ac0e854cc46e9e3fb76b66bcae5ca1685",
+      "cohort": "frozen_e11",
+      "instance_id": "Catanzaro__Tabela1__datB4"
+    },
+    {
+      "canonical_sha256": "37555c1b36c29590cc6f47eadb8a6175d8c020dcd8965fe9fc83bd3f8d4c26c6",
+      "cohort": "frozen_e11",
+      "instance_id": "Catanzaro__Tabela1__datB5"
+    },
+    {
+      "canonical_sha256": "545066812f0b38a8ed4fae70df60f023efcbcbb1fa182d1d5022fc695d138b5b",
+      "cohort": "frozen_e11",
+      "instance_id": "Catanzaro__Tabela1__datB7"
+    },
+    {
+      "canonical_sha256": "a9e9fadec851e750eceede901ba2b395930353f97fde78bd832c0d80d3839fa7",
+      "cohort": "frozen_e11",
+      "instance_id": "Catanzaro__Tabela3__datA1"
+    },
+    {
+      "canonical_sha256": "d8f1b602783dd52cee17c66ecb54dace23bd8f007e4aafeccecbe600ed3249ac",
+      "cohort": "frozen_e11",
+      "instance_id": "Catanzaro__Tabela3__datA7"
+    },
+    {
+      "canonical_sha256": "7809c4e254c64503070a2cac1675003244a10d2de9d89b6b274f28cd5e080c72",
+      "cohort": "frozen_e11",
+      "instance_id": "Catanzaro__Tabela4__datA6"
+    },
+    {
+      "canonical_sha256": "621b8a8a09e7712a78bab08b14e51ecc17191e630129de39fb1931038f6f07e7",
+      "cohort": "frozen_e11",
+      "instance_id": "Crama__Tabela1__s1n005"
+    },
+    {
+      "canonical_sha256": "397e241daeb24363b296c474d7b996daf289faa5726961fa3279ff5debe35a1b",
+      "cohort": "frozen_e11",
+      "instance_id": "Crama__Tabela1__s2n003"
+    },
+    {
+      "canonical_sha256": "e8a0d665af53ff797f36284baaa62c23298e6a5f7d979a36ef9733c007b056da",
+      "cohort": "frozen_e11",
+      "instance_id": "Crama__Tabela2__s1n005"
+    },
+    {
+      "canonical_sha256": "e98125137571e9b74d90ad20beb856420aee9baa355662709b656f5ee30762cc",
+      "cohort": "frozen_e11",
+      "instance_id": "Crama__Tabela2__s2n009"
+    },
+    {
+      "canonical_sha256": "a01d051170981be4c099b56f221de963fd9d25b47592fa6cd6ed6e2c00774cd5",
+      "cohort": "frozen_e11",
+      "instance_id": "Crama__Tabela3__s1n002"
+    },
+    {
+      "canonical_sha256": "4d2d6a58faa7144659f0cf3f2054a32b213d665a7fde83d3627ff15f7b6c8237",
+      "cohort": "frozen_e11",
+      "instance_id": "Crama__Tabela3__s1n003"
+    },
+    {
+      "canonical_sha256": "2d505a6f3e63237d24fda774f0d15ab1e1e77d229c34f2f5aa39ec8b3d5ef7e9",
+      "cohort": "frozen_e11",
+      "instance_id": "Crama__Tabela3__s1n008"
+    },
+    {
+      "canonical_sha256": "97584223b10be7489e1088b9f9078f96679a6a364a2255f55a89ca8e4f53b831",
+      "cohort": "frozen_e11",
+      "instance_id": "Crama__Tabela4__s1n004"
+    },
+    {
+      "canonical_sha256": "58bf117133ce349ebf1d0fc29420730c77675aebd6b312f530448b3d3b9c0211",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela1__L1-1"
+    },
+    {
+      "canonical_sha256": "3a923a9d8cd87f6001df98430e8808676263a0168e55cc64d0588edb6fabf7b7",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela1__L1-3"
+    },
+    {
+      "canonical_sha256": "870dd45d42748f3e4d59b73dc3bcd74789f09c26343d9b68108b9d9d05f73bcd",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela1__L10-10"
+    },
+    {
+      "canonical_sha256": "20fca0c3541797be6039b8e2a0ff194abc3d627001d4e4b9d3d78d9e1d9e34ab",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela1__L10-9"
+    },
+    {
+      "canonical_sha256": "016abdf2acc86b4e1d00c01020609d16a5187580ed18c046fea61900b298eb2a",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela1__L11-9"
+    },
+    {
+      "canonical_sha256": "ae620f92a6487ad65dc7871a842e4f703bafea3848a739b979bccf47fe3b58d2",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela1__L12-5"
+    },
+    {
+      "canonical_sha256": "e36562af438e6ae2a1b7caa4abaa8f3af49d26dee45f59d7d23749a07491e0c1",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela1__L13-1"
+    },
+    {
+      "canonical_sha256": "e617ea30f055da6fae6e32a046bc5e92702d103e628562fde0040eb355a0fa55",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela1__L13-3"
+    },
+    {
+      "canonical_sha256": "749132de3202e3254489ee5acd039026c898a70d90e22e4fbaeec00ff810f4f0",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela1__L13-8"
+    },
+    {
+      "canonical_sha256": "52d969c2ba24bcd9931c4ca7cb50098d700d7cd3ecf107ae4f467606ec1667f4",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela1__L15-6"
+    },
+    {
+      "canonical_sha256": "07a18ea47a49b53d054ba3c38a51d5aad2a29c60c5826884316a993550319f00",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela1__L15-7"
+    },
+    {
+      "canonical_sha256": "29958f9c46fddb859199480300d7fd0f22c0aab7fb703adfe38574010e5465cc",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela1__L17-6"
+    },
+    {
+      "canonical_sha256": "5ff61e174738acda47c697e6498d74c8fb127e4290eaffb849f0dd8ccb692579",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela1__L18-5"
+    },
+    {
+      "canonical_sha256": "e424e6ab2ef31cb4f34a6ca1863c01559f844c87605c3e7b272f141b8fe0cfed",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela1__L21-10"
+    },
+    {
+      "canonical_sha256": "fd38da879576aca6436a5d9c1221cbf0fe9b326e7fec06a515825af23fc8f593",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela1__L21-5"
+    },
+    {
+      "canonical_sha256": "0ee4fadf53552e8ccc02edbc0d765babda63b3394262b91b5181602a78cdbc65",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela1__L21-7"
+    },
+    {
+      "canonical_sha256": "ca6b120a392b46f95fb648f8d37f9092f770aa281b5336ade21fc0f6005421ce",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela1__L23-1"
+    },
+    {
+      "canonical_sha256": "1094290b2660318c5600efc15d7cb59ad4a8ed4e9ab2669c42491f80a2f5cdfd",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela1__L23-6"
+    },
+    {
+      "canonical_sha256": "8a8476009ea8e86b2cff6660f21a15f7c3611ed9ce8a9c2b3af67305b1bf4a97",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela1__L23-7"
+    },
+    {
+      "canonical_sha256": "dc5e05fc824f21573881f9f33d18da937a817da94ba1d31e555bebecd21b253d",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela1__L24-9"
+    },
+    {
+      "canonical_sha256": "bf148637eaeef22858e285df46ecbea2e66df76a7ec2631715d7fbd710164aa4",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela1__L25-5"
+    },
+    {
+      "canonical_sha256": "bf63b9e54a0064d6128e009295a669ffb8ccf63a1e16154660c6b025607cf718",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela1__L27-1"
+    },
+    {
+      "canonical_sha256": "58b64278cdf6b918dc09910382e238eb1db2d934a77fb932263524b0b881d76c",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela1__L27-10"
+    },
+    {
+      "canonical_sha256": "fc47b28f54c27731b71b5a81c425683883ceccc3999c57b462efd4ec82f65f71",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela1__L27-5"
+    },
+    {
+      "canonical_sha256": "14cf828aae91000207ef7f369c26b7341228426a9edb407b29f67d5980d20087",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela1__L27-7"
+    },
+    {
+      "canonical_sha256": "9c72a613a37a255069e149a04400c790309a13ce3a82e3aec9a6cb04047539ca",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela1__L27-9"
+    },
+    {
+      "canonical_sha256": "97a79f7335b75c162665d82e440f912ce1b36d33435059e1236b2c9c410d3084",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela1__L3-7"
+    },
+    {
+      "canonical_sha256": "768acf599abc349e26f78f6936a23afda38fa7c0f5f7627544a66c306d970aa9",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela1__L32-1"
+    },
+    {
+      "canonical_sha256": "d3df1a59520a9e108cc5c8aeeb6c1393fed0f03e10da55ea117a72cafe44736f",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela1__L4-4"
+    },
+    {
+      "canonical_sha256": "2a57969677ff9491bdbbf08ced077ceb03c3279b59dd7a2d3aed9c51b2c3921c",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela1__L5-7"
+    },
+    {
+      "canonical_sha256": "45565de13a0e011d20e08df0f1df8919cbeada03b6a029ebf6e2246a2322fa8f",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela1__L6-5"
+    },
+    {
+      "canonical_sha256": "0e34da05ae9ef28f63ef5d7fc01b694e8f8248f59adc9143f52c138802de846c",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela1__L8-9"
+    },
+    {
+      "canonical_sha256": "b2d9b4c11e053ab1648a3d8cae71a9ba3585470f81944e67b40e0d6d88569848",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela1__L9-5"
+    },
+    {
+      "canonical_sha256": "f2aeebef742a81ab540cb3c7e723894c450447db7cc1314641394d866fe92aa7",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela2__L1-10"
+    },
+    {
+      "canonical_sha256": "d4665a5d0ef79db48dec32847f032a4bf70b939d3731ae4edb845e40f782afe0",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela2__L1-6"
+    },
+    {
+      "canonical_sha256": "16c215a6c5e5f5ae06d3f76559c078dc2a740f5ac148675953ba6e1db3420eb7",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela2__L10-8"
+    },
+    {
+      "canonical_sha256": "383d4ca1e03ae33a51b92b5da09dcb6d7ed0307b7722293fe6c12d2e7621e90e",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela2__L10-9"
+    },
+    {
+      "canonical_sha256": "9f5bfcc653991e244cafb5221d34313c857c5a8e92bbdcf0683c4941ce91f81b",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela2__L11-10"
+    },
+    {
+      "canonical_sha256": "de8c4eeb46debce12cef687d6a321620b2cb5333f626636b4e7629bb618ee784",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela2__L11-2"
+    },
+    {
+      "canonical_sha256": "ad8d29619a8806e4c40c6f1335848b31ca1b17dfc043fc76b569c397671b5795",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela2__L12-1"
+    },
+    {
+      "canonical_sha256": "621ed6aef8c53ecea864ffada96014ef4f6e18d27e06981ceb3eb6fac24d2020",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela2__L12-9"
+    },
+    {
+      "canonical_sha256": "75dd6c2c3472a857803bb139bbcbbe955b47ad409ce07af5bd7a118b1a2a6149",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela2__L13-9"
+    },
+    {
+      "canonical_sha256": "4cf3b5f5e7e37aab26b5f0866e233f054ba80f3c2bd7a456a94ceabe94a95705",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela2__L14-4"
+    },
+    {
+      "canonical_sha256": "8f67cd3e13c0846f20ec318aa4a5bb9b2caf8b787234acd9a3796fd97b1dab49",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela2__L15-1"
+    },
+    {
+      "canonical_sha256": "f47bbaf289947b4bc5b5ca91baf8d7531cdb049e99b6c67f7061ca8e702156ec",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela2__L17-10"
+    },
+    {
+      "canonical_sha256": "57d5387bab4d3758dddf7093d2b95a282ddc5a62d0daa1175f91584217a84b99",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela2__L17-7"
+    },
+    {
+      "canonical_sha256": "1c7c93b66809f66f813252b52d9e48171d9964a7ab1a855de95183fb293a7665",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela2__L19-9"
+    },
+    {
+      "canonical_sha256": "caf56c7c5e6412f2027f6d55029731ed5b7114dad0e26a745bc4128d1127255e",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela2__L23-10"
+    },
+    {
+      "canonical_sha256": "25333a230af0ce0ba5ceb8e0917769b3a862b71b93bccc1f186d522ef000aaf5",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela2__L23-5"
+    },
+    {
+      "canonical_sha256": "1553382a3cb7b84963c0a50d14645d0a479fd907125e934d72930428ad523518",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela2__L24-3"
+    },
+    {
+      "canonical_sha256": "6dc26138af26c1e8c0694aecccd9c85de5afa3cbc58ac9e53f58d811a29032f6",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela2__L25-1"
+    },
+    {
+      "canonical_sha256": "1d3d4cdaa8862eaa3941a875d284b098adc9af9db118e1e317562222ce05508f",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela2__L25-10"
+    },
+    {
+      "canonical_sha256": "d0f11832c575e9862e75f02560ee5013f36ddd4958088a09f9cea3e606ec4384",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela2__L25-3"
+    },
+    {
+      "canonical_sha256": "1e5d1f8bb1406b6a65fec0810a81b14e695ace8c8b3437149d789354867307a9",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela2__L25-5"
+    },
+    {
+      "canonical_sha256": "6adb84ccb3e0ee5cc28f7c5030e3bd3c68b0c9d9b0b73300c1a6f901beac2a02",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela2__L26-9"
+    },
+    {
+      "canonical_sha256": "8a6cb657d85470bf85385c9dcb8031c596bb46693e8af3ec2439e7cecb544f37",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela2__L27-4"
+    },
+    {
+      "canonical_sha256": "a7773399c3443827d2f88f4aadca564309aece8571e2f676602a27ea49e42af6",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela2__L27-8"
+    },
+    {
+      "canonical_sha256": "e71cfeaba168fdfb7e4e6b4bb6343c3017d4849262d35e01bb501712c88aa1d3",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela2__L3-2"
+    },
+    {
+      "canonical_sha256": "4a8a483abd61ef3a109da8fa468e3fcb61c45a4723a6140685f90f872a53e92c",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela2__L3-9"
+    },
+    {
+      "canonical_sha256": "ccdaa3169313688d06e8cb710975494f2ce1a4ba3ee36148431b897347bf727a",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela2__L30-5"
+    },
+    {
+      "canonical_sha256": "1dcef6d1824e330c365e0436a6057f7bc88ed4a61f3bd48698bbae93eb4f12b4",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela2__L4-1"
+    },
+    {
+      "canonical_sha256": "2047745e5cd1fc363c5fb9b565145f62eca8ae82e313aa27507a3f541454c871",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela2__L4-10"
+    },
+    {
+      "canonical_sha256": "8298744475681263670f821036b9d0111a8ed742b24ad471b59eb45d95acb456",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela2__L4-4"
+    },
+    {
+      "canonical_sha256": "a2fc92a0b90bcff7ffe5bec1c6891ef1f6b22860939cd8ba5fbc27e4e514eef3",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela2__L5-9"
+    },
+    {
+      "canonical_sha256": "e6d8ed896ce6881ac2440dcac10f98665d618b994596674cfa0a39ad0ee73fb1",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela2__L7-1"
+    },
+    {
+      "canonical_sha256": "3075fcb90dd9165528635c183018d7599e069ab105c359f422a384656f6a80ff",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela2__L7-7"
+    },
+    {
+      "canonical_sha256": "c7037178872ff0675b1cb2613126208a06364bae23a16509aff65fe629c34f08",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela2__L8-2"
+    },
+    {
+      "canonical_sha256": "83b76567ee9bd48c38b23185d96467dcb70b62e88ca823f63eb51b8bc2c624ec",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela2__L9-8"
+    },
+    {
+      "canonical_sha256": "2d848a025edee0d44c2eb650682bcf076511736555d47df73f67758835debe6d",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela3__L1-1"
+    },
+    {
+      "canonical_sha256": "5e2c90c5fb66c36a6486fe25f84038276a8de7a6a9849b8819339aa3deaa5d5f",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela3__L1-4"
+    },
+    {
+      "canonical_sha256": "c7166ef1f71d17d3423dd2835bc20bab31e0110feda7a7046078684b7835be6a",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela3__L1-5"
+    },
+    {
+      "canonical_sha256": "028479c0f0898a6ef3d473f958855658414fc03a1e48acac849fededaa4ada8f",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela3__L1-8"
+    },
+    {
+      "canonical_sha256": "7f618d0d22167e99089009ac053b32a1b73f2985c2bcaa4437976ca6f1b65df6",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela3__L2-1"
+    },
+    {
+      "canonical_sha256": "29fc9e291baf6dd3cc11becaafec44837432096cc13e8a0ad51d1cb6038c86b3",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela3__L2-2"
+    },
+    {
+      "canonical_sha256": "fd5ce25f819b0043c33cad2a4f7b912c6cbe8ee11b3d52839cc3d27993fc69e3",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela3__L3-1"
+    },
+    {
+      "canonical_sha256": "0fc7cdd018bd8687f8db409c03f9f2ceef6d7443f4067b5033f85ef4b214290e",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela5__L1-10"
+    },
+    {
+      "canonical_sha256": "eeedef0fca2baf5c6e0139ba5ce6a19c8d2b7698b9cfeff958d38f353afa5306",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela5__L1-2"
+    },
+    {
+      "canonical_sha256": "3bf9da3eaa24985b4cca6c8dc2c73686494ea9f31a2c4b70f26c68e775d5879a",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela5__L1-3"
+    },
+    {
+      "canonical_sha256": "fefa41206717da70d675411bfd926521a7018683d3e5768730060b324b7b6a44",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela5__L2-2"
+    },
+    {
+      "canonical_sha256": "a04daf8fbfa2c13fb44842a559ce5539ad737631612385836e8fc0f42175e5be",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela5__L3-10"
+    },
+    {
+      "canonical_sha256": "89f18ec7e2af12f555f345cdfb4fb5c9d204cc941729e4aa030208b96df551f4",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela5__L3-4"
+    },
+    {
+      "canonical_sha256": "6db3f5363e0e37117b50eef4ef9a14d16eebc9b0c0b4bd73bcb01776ac6228aa",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela5__L4-10"
+    },
+    {
+      "canonical_sha256": "d073d970838a4e88e30150d9e0144f6e9522d645443267ffab5f25cfd6c70ef5",
+      "cohort": "frozen_e11",
+      "instance_id": "Yanasse__Tabela5__L4-5"
+    },
+    {
+      "canonical_sha256": "a006a2e3ff7621725dd9db219b50b7f7c99007e6681bf8efcdffce2e07ec62e2",
+      "cohort": "cross_size",
+      "instance_id": "Yanasse__Tabela4__L12-5"
+    },
+    {
+      "canonical_sha256": "bd32933a7ca9ea9f69a2a6fb2f5932d131e25b92dc7ed9a344b02b6684e39db3",
+      "cohort": "cross_size",
+      "instance_id": "Yanasse__Tabela4__L15-8"
+    },
+    {
+      "canonical_sha256": "93c4a6efb52cec80d221c799c4aae3d2a4320e7991258cdbac043afb2e4be039",
+      "cohort": "cross_size",
+      "instance_id": "Yanasse__Tabela4__L18-7"
+    },
+    {
+      "canonical_sha256": "91329b33dcab86da1240ef48bc02fd9fb4250c2460c8fab513e1ca16215a9c3e",
+      "cohort": "cross_size",
+      "instance_id": "Yanasse__Tabela4__L3-4"
+    },
+    {
+      "canonical_sha256": "7d9bcf525502f699a6f5fef9c5be2f0619e9b7babc04a2c90742ec4ef449f436",
+      "cohort": "cross_size",
+      "instance_id": "Yanasse__Tabela4__L13-8"
+    },
+    {
+      "canonical_sha256": "b7f25280c24c26a17ebe4759efd843073178c6b1021c155e38de6fa6b608b504",
+      "cohort": "cross_size",
+      "instance_id": "Yanasse__Tabela4__L7-8"
+    },
+    {
+      "canonical_sha256": "0d43423fa7b4a6f113821844104696cc71752732965cd403709f73408aa71453",
+      "cohort": "cross_size",
+      "instance_id": "Yanasse__Tabela4__L23-6"
+    },
+    {
+      "canonical_sha256": "86e907e5833dc007f60ed5cae012a51ee6254566b2137fd8fc3c737392cbf120",
+      "cohort": "cross_size",
+      "instance_id": "Yanasse__Tabela4__L23-8"
+    },
+    {
+      "canonical_sha256": "0b0478ec18177e9f7f8782c01ac801ff907bc6c90311b0937c4c313ac26793ec",
+      "cohort": "cross_size",
+      "instance_id": "Catanzaro__Tabela1__datC4"
+    },
+    {
+      "canonical_sha256": "46b28dd9be99f4a912940b3b4d07cbdf594540c5571f686e569616f3574695f0",
+      "cohort": "cross_size",
+      "instance_id": "Yanasse__Tabela4__L18-3"
+    },
+    {
+      "canonical_sha256": "4bd301b6a844044bd4f2fc1bd00af45f3669950c7b3ed766677c2e4bd50ab09b",
+      "cohort": "cross_size",
+      "instance_id": "Yanasse__Tabela4__L6-7"
+    },
+    {
+      "canonical_sha256": "4b3c9bab4da36d918a3fbd7d5acfe70fb6c629a5f61632e28d9dddba4600876a",
+      "cohort": "cross_size",
+      "instance_id": "Yanasse__Tabela4__L10-5"
+    },
+    {
+      "canonical_sha256": "0cd2764c268878bea85a56721fa42eb712468384d7c4134d8ae5a282104018fc",
+      "cohort": "cross_size",
+      "instance_id": "Yanasse__Tabela4__L7-1"
+    },
+    {
+      "canonical_sha256": "ca597f319d72ed9ab99ce5b2ec890b1460beeaf9ebf4da75597cdafbba28b671",
+      "cohort": "cross_size",
+      "instance_id": "Yanasse__Tabela4__L16-4"
+    }
+  ]
+}

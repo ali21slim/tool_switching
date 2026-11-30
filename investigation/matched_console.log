@@ -1,0 +1,114 @@
+1/114 Catanzaro__Tabela1__datA10 PE pi=PROVEN:0.120 pe=PROVEN:0.042 mlp=PROVEN:0.081
+2/114 Catanzaro__Tabela1__datA7 PE pe=PROVEN:0.086 pi=PROVEN:0.052 mlp=PROVEN:0.042
+3/114 Catanzaro__Tabela1__datA8 PE pi=PROVEN:0.068 mlp=PROVEN:0.084 pe=PROVEN:0.033
+4/114 Catanzaro__Tabela1__datB4 PE mlp=PROVEN:6.655 pe=TIME_LIMIT:12.004 pi=PROVEN:8.540
+5/114 Catanzaro__Tabela1__datB5 PI pe=TIME_LIMIT:12.004 standalone_pi=TIME_LIMIT:12.006 pi=TIME_LIMIT:12.007 mlp=TIME_LIMIT:12.006 standalone_mlp=TIME_LIMIT:12.005
+6/114 Catanzaro__Tabela1__datB7 PE pi=PROVEN:3.829 mlp=PROVEN:4.568 pe=PROVEN:2.949
+7/114 Catanzaro__Tabela3__datA1 None
+8/114 Catanzaro__Tabela3__datA7 None
+9/114 Catanzaro__Tabela4__datA6 None
+10/114 Crama__Tabela1__s1n005 PE mlp=PROVEN:0.096 pe=PROVEN:0.046 pi=PROVEN:0.044
+11/114 Crama__Tabela1__s2n003 PI pe=TIME_LIMIT:12.005 standalone_pi=TIME_LIMIT:12.004 mlp=TIME_LIMIT:12.005 pi=TIME_LIMIT:12.004 standalone_mlp=TIME_LIMIT:12.005
+12/114 Crama__Tabela2__s1n005 None
+13/114 Crama__Tabela2__s2n009 PE mlp=PROVEN:0.379 pi=PROVEN:1.129 pe=PROVEN:0.601
+14/114 Crama__Tabela3__s1n002 PE pe=PROVEN:0.108 pi=PROVEN:0.084 mlp=PROVEN:0.082
+15/114 Crama__Tabela3__s1n003 None
+16/114 Crama__Tabela3__s1n008 PE mlp=PROVEN:0.212 pe=PROVEN:0.100 pi=PROVEN:0.132
+17/114 Crama__Tabela4__s1n004 None
+18/114 Yanasse__Tabela1__L1-1 PE mlp=PROVEN:0.037 pe=PROVEN:0.040 pi=PROVEN:0.046
+19/114 Yanasse__Tabela1__L1-3 None
+20/114 Yanasse__Tabela1__L10-10 PE pi=PROVEN:0.081 mlp=PROVEN:0.043 pe=PROVEN:0.079
+21/114 Yanasse__Tabela1__L10-9 PI mlp=PROVEN:0.066 standalone_mlp=PROVEN:0.074 pi=PROVEN:0.063 standalone_pi=PROVEN:0.087 pe=PROVEN:0.097
+22/114 Yanasse__Tabela1__L11-9 PI mlp=PROVEN:0.087 standalone_mlp=PROVEN:0.126 standalone_pi=PROVEN:0.129 pe=PROVEN:0.158 pi=PROVEN:0.197
+23/114 Yanasse__Tabela1__L12-5 PI pe=PROVEN:0.107 pi=PROVEN:0.044 standalone_pi=PROVEN:0.116 standalone_mlp=PROVEN:0.059 mlp=PROVEN:0.091
+24/114 Yanasse__Tabela1__L13-1 PE pe=PROVEN:0.065 pi=PROVEN:0.085 mlp=PROVEN:0.099
+25/114 Yanasse__Tabela1__L13-3 PI standalone_mlp=PROVEN:0.147 pi=PROVEN:0.125 mlp=PROVEN:0.112 pe=PROVEN:0.078 standalone_pi=PROVEN:0.109
+26/114 Yanasse__Tabela1__L13-8 PI mlp=PROVEN:0.181 standalone_mlp=PROVEN:0.207 standalone_pi=PROVEN:0.214 pe=PROVEN:0.159 pi=PROVEN:0.180
+27/114 Yanasse__Tabela1__L15-6 None
+28/114 Yanasse__Tabela1__L15-7 PI standalone_pi=PROVEN:0.179 pe=PROVEN:0.203 mlp=PROVEN:0.242 pi=PROVEN:0.220 standalone_mlp=PROVEN:0.254
+29/114 Yanasse__Tabela1__L17-6 PI mlp=PROVEN:0.062 pe=PROVEN:0.075 standalone_mlp=PROVEN:0.090 pi=PROVEN:0.069 standalone_pi=PROVEN:0.099
+30/114 Yanasse__Tabela1__L18-5 PI mlp=PROVEN:0.269 pi=PROVEN:0.317 standalone_mlp=PROVEN:0.355 standalone_pi=PROVEN:0.322 pe=PROVEN:0.304
+31/114 Yanasse__Tabela1__L21-10 PE pe=PROVEN:0.048 pi=PROVEN:0.091 mlp=PROVEN:0.040
+32/114 Yanasse__Tabela1__L21-5 None
+33/114 Yanasse__Tabela1__L21-7 PI pi=PROVEN:0.102 pe=PROVEN:0.190 mlp=PROVEN:0.109 standalone_pi=PROVEN:0.113 standalone_mlp=PROVEN:0.098
+34/114 Yanasse__Tabela1__L23-1 PE pe=PROVEN:0.193 mlp=PROVEN:0.080 pi=PROVEN:0.077
+35/114 Yanasse__Tabela1__L23-6 None
+36/114 Yanasse__Tabela1__L23-7 None
+37/114 Yanasse__Tabela1__L24-9 PE pi=PROVEN:0.096 pe=PROVEN:0.060 mlp=PROVEN:0.076
+38/114 Yanasse__Tabela1__L25-5 None
+39/114 Yanasse__Tabela1__L27-1 PI standalone_mlp=PROVEN:0.309 standalone_pi=PROVEN:0.352 mlp=PROVEN:0.242 pi=PROVEN:0.286 pe=PROVEN:0.359
+40/114 Yanasse__Tabela1__L27-10 PI pi=PROVEN:0.104 standalone_pi=PROVEN:0.146 standalone_mlp=PROVEN:0.256 pe=PROVEN:0.178 mlp=PROVEN:0.194
+41/114 Yanasse__Tabela1__L27-5 PI standalone_mlp=PROVEN:0.113 mlp=PROVEN:0.097 pe=PROVEN:0.110 pi=PROVEN:0.081 standalone_pi=PROVEN:0.113
+42/114 Yanasse__Tabela1__L27-7 PI pe=PROVEN:0.146 standalone_mlp=PROVEN:0.464 pi=PROVEN:0.224 mlp=PROVEN:0.303 standalone_pi=PROVEN:0.280
+43/114 Yanasse__Tabela1__L27-9 PI pe=PROVEN:0.234 pi=PROVEN:0.413 standalone_pi=PROVEN:0.507 mlp=PROVEN:0.211 standalone_mlp=PROVEN:0.443
+44/114 Yanasse__Tabela1__L3-7 PE pi=PROVEN:0.275 pe=PROVEN:0.274 mlp=PROVEN:0.225
+45/114 Yanasse__Tabela1__L32-1 None
+46/114 Yanasse__Tabela1__L4-4 PE mlp=PROVEN:0.061 pi=PROVEN:0.102 pe=PROVEN:0.075
+47/114 Yanasse__Tabela1__L5-7 PE mlp=PROVEN:0.059 pi=PROVEN:0.063 pe=PROVEN:0.046
+48/114 Yanasse__Tabela1__L6-5 PE mlp=PROVEN:0.056 pi=PROVEN:0.063 pe=PROVEN:0.066
+49/114 Yanasse__Tabela1__L8-9 PE pe=PROVEN:0.035 pi=PROVEN:0.049 mlp=PROVEN:0.034
+50/114 Yanasse__Tabela1__L9-5 None
+51/114 Yanasse__Tabela2__L1-10 PE mlp=PROVEN:0.038 pe=PROVEN:0.051 pi=PROVEN:0.051
+52/114 Yanasse__Tabela2__L1-6 PE pe=PROVEN:0.126 pi=PROVEN:0.100 mlp=PROVEN:0.054
+53/114 Yanasse__Tabela2__L10-8 PE mlp=PROVEN:0.126 pi=PROVEN:0.091 pe=PROVEN:0.050
+54/114 Yanasse__Tabela2__L10-9 PE pe=PROVEN:0.111 pi=PROVEN:0.054 mlp=PROVEN:0.079
+55/114 Yanasse__Tabela2__L11-10 PI standalone_pi=PROVEN:0.604 standalone_mlp=PROVEN:0.536 pe=PROVEN:0.395 mlp=PROVEN:0.294 pi=PROVEN:0.364
+56/114 Yanasse__Tabela2__L11-2 PI pi=PROVEN:0.344 mlp=PROVEN:0.179 standalone_pi=PROVEN:0.247 pe=PROVEN:0.608 standalone_mlp=PROVEN:0.432
+57/114 Yanasse__Tabela2__L12-1 PE pe=PROVEN:0.112 mlp=PROVEN:0.067 pi=PROVEN:0.090
+58/114 Yanasse__Tabela2__L12-9 PE pi=PROVEN:0.100 pe=PROVEN:0.075 mlp=PROVEN:0.048
+59/114 Yanasse__Tabela2__L13-9 PI pi=PROVEN:0.491 standalone_pi=PROVEN:0.580 mlp=PROVEN:0.397 pe=PROVEN:0.305 standalone_mlp=PROVEN:0.449
+60/114 Yanasse__Tabela2__L14-4 PE pe=PROVEN:0.097 mlp=PROVEN:0.077 pi=PROVEN:0.074
+61/114 Yanasse__Tabela2__L15-1 PE mlp=PROVEN:0.106 pe=PROVEN:0.118 pi=PROVEN:0.071
+62/114 Yanasse__Tabela2__L17-10 PI mlp=PROVEN:0.323 pi=PROVEN:0.400 standalone_mlp=PROVEN:0.403 standalone_pi=PROVEN:0.388 pe=PROVEN:0.417
+63/114 Yanasse__Tabela2__L17-7 PI standalone_pi=PROVEN:0.555 standalone_mlp=PROVEN:0.428 pe=PROVEN:1.020 mlp=PROVEN:0.324 pi=PROVEN:0.474
+64/114 Yanasse__Tabela2__L19-9 None
+65/114 Yanasse__Tabela2__L23-10 PE pi=PROVEN:0.054 mlp=PROVEN:0.061 pe=PROVEN:0.078
+66/114 Yanasse__Tabela2__L23-5 PE pe=PROVEN:0.089 pi=PROVEN:0.041 mlp=PROVEN:0.058
+67/114 Yanasse__Tabela2__L24-3 PE mlp=PROVEN:0.359 pe=PROVEN:0.141 pi=PROVEN:0.340
+68/114 Yanasse__Tabela2__L25-1 PI pi=PROVEN:0.419 mlp=PROVEN:0.390 standalone_mlp=PROVEN:0.390 standalone_pi=PROVEN:0.408 pe=PROVEN:0.913
+69/114 Yanasse__Tabela2__L25-10 PI pe=PROVEN:0.680 standalone_mlp=PROVEN:0.207 mlp=PROVEN:0.209 pi=PROVEN:0.238 standalone_pi=PROVEN:0.259
+70/114 Yanasse__Tabela2__L25-3 PE pi=PROVEN:0.132 mlp=PROVEN:0.103 pe=PROVEN:0.085
+71/114 Yanasse__Tabela2__L25-5 PI pi=PROVEN:0.568 standalone_mlp=PROVEN:0.727 mlp=PROVEN:0.373 standalone_pi=PROVEN:0.772 pe=PROVEN:0.304
+72/114 Yanasse__Tabela2__L26-9 PI pe=PROVEN:0.612 standalone_pi=PROVEN:1.477 standalone_mlp=PROVEN:0.543 mlp=PROVEN:0.642 pi=PROVEN:1.254
+73/114 Yanasse__Tabela2__L27-4 None
+74/114 Yanasse__Tabela2__L27-8 PE pe=PROVEN:0.037 pi=PROVEN:0.050 mlp=PROVEN:0.049
+75/114 Yanasse__Tabela2__L3-2 PI pi=PROVEN:0.251 mlp=PROVEN:0.475 standalone_pi=PROVEN:0.316 standalone_mlp=PROVEN:0.531 pe=PROVEN:0.355
+76/114 Yanasse__Tabela2__L3-9 None
+77/114 Yanasse__Tabela2__L30-5 None
+78/114 Yanasse__Tabela2__L4-1 PE mlp=PROVEN:0.150 pe=PROVEN:0.060 pi=PROVEN:0.070
+79/114 Yanasse__Tabela2__L4-10 PI pe=PROVEN:0.110 mlp=PROVEN:0.176 standalone_mlp=PROVEN:0.213 pi=PROVEN:0.234 standalone_pi=PROVEN:0.188
+80/114 Yanasse__Tabela2__L4-4 PE pe=PROVEN:0.191 mlp=PROVEN:0.088 pi=PROVEN:0.068
+81/114 Yanasse__Tabela2__L5-9 PI mlp=PROVEN:0.244 pi=PROVEN:0.237 standalone_pi=PROVEN:0.328 pe=PROVEN:0.452 standalone_mlp=PROVEN:0.255
+82/114 Yanasse__Tabela2__L7-1 None
+83/114 Yanasse__Tabela2__L7-7 None
+84/114 Yanasse__Tabela2__L8-2 PE pi=PROVEN:0.129 pe=PROVEN:0.086 mlp=PROVEN:0.138
+85/114 Yanasse__Tabela2__L9-8 PE pi=PROVEN:0.172 mlp=PROVEN:0.303 pe=PROVEN:0.093
+86/114 Yanasse__Tabela3__L1-1 PI standalone_mlp=TIME_LIMIT:12.005 standalone_pi=TIME_LIMIT:12.005 pe=TIME_LIMIT:12.003 pi=PROVEN:2.654 mlp=PROVEN:1.401
+87/114 Yanasse__Tabela3__L1-4 PI standalone_pi=TIME_LIMIT:12.005 pe=TIME_LIMIT:12.003 standalone_mlp=TIME_LIMIT:12.006 pi=PROVEN:6.568 mlp=PROVEN:3.797
+88/114 Yanasse__Tabela3__L1-5 PI mlp=TIME_LIMIT:12.008 standalone_mlp=TIME_LIMIT:12.012 standalone_pi=TIME_LIMIT:12.004 pi=PROVEN:9.751 pe=TIME_LIMIT:12.007
+89/114 Yanasse__Tabela3__L1-8 PI pe=TIME_LIMIT:12.013 standalone_mlp=TIME_LIMIT:12.005 pi=TIME_LIMIT:12.009 standalone_pi=TIME_LIMIT:12.009 mlp=TIME_LIMIT:12.007
+90/114 Yanasse__Tabela3__L2-1 None
+91/114 Yanasse__Tabela3__L2-2 None
+92/114 Yanasse__Tabela3__L3-1 PE mlp=PROVEN:0.764 pi=PROVEN:0.114 pe=PROVEN:1.402
+93/114 Yanasse__Tabela5__L1-10 PE pi=PROVEN:0.058 pe=PROVEN:0.067 mlp=PROVEN:0.067
+94/114 Yanasse__Tabela5__L1-2 PE pi=PROVEN:0.072 pe=PROVEN:0.116 mlp=PROVEN:0.072
+95/114 Yanasse__Tabela5__L1-3 PE mlp=PROVEN:0.040 pi=PROVEN:0.058 pe=PROVEN:0.042
+96/114 Yanasse__Tabela5__L2-2 PE mlp=PROVEN:0.214 pi=PROVEN:0.194 pe=PROVEN:0.060
+97/114 Yanasse__Tabela5__L3-10 PE pe=PROVEN:0.045 pi=PROVEN:0.075 mlp=PROVEN:0.088
+98/114 Yanasse__Tabela5__L3-4 None
+99/114 Yanasse__Tabela5__L4-10 None
+100/114 Yanasse__Tabela5__L4-5 None
+101/114 Yanasse__Tabela4__L12-5 PI pi=TIME_LIMIT:12.005 standalone_mlp=TIME_LIMIT:12.009 mlp=TIME_LIMIT:12.010 standalone_pi=TIME_LIMIT:12.010 pe=TIME_LIMIT:12.007
+102/114 Yanasse__Tabela4__L15-8 None
+103/114 Yanasse__Tabela4__L18-7 PE mlp=TIME_LIMIT:12.006 pe=TIME_LIMIT:12.004 pi=TIME_LIMIT:12.004
+104/114 Yanasse__Tabela4__L3-4 PI standalone_pi=TIME_LIMIT:12.006 pe=TIME_LIMIT:12.004 standalone_mlp=TIME_LIMIT:12.005 mlp=TIME_LIMIT:12.004 pi=TIME_LIMIT:12.013
+105/114 Yanasse__Tabela4__L13-8 TIME_LIMIT standalone_mlp=TIME_LIMIT:12.003 standalone_pi=TIME_LIMIT:12.003
+106/114 Yanasse__Tabela4__L7-8 PE mlp=TIME_LIMIT:12.008 pe=TIME_LIMIT:12.004 pi=PROVEN:2.260
+107/114 Yanasse__Tabela4__L23-6 None
+108/114 Yanasse__Tabela4__L23-8 None
+109/114 Catanzaro__Tabela1__datC4 TIME_LIMIT
+110/114 Yanasse__Tabela4__L18-3 PI pi=TIME_LIMIT:12.006 pe=TIME_LIMIT:12.004 standalone_mlp=TIME_LIMIT:12.005 standalone_pi=TIME_LIMIT:12.004 mlp=TIME_LIMIT:12.004
+111/114 Yanasse__Tabela4__L6-7 None
+112/114 Yanasse__Tabela4__L10-5 None
+113/114 Yanasse__Tabela4__L7-1 PE pe=TIME_LIMIT:12.004 pi=TIME_LIMIT:12.003 mlp=TIME_LIMIT:12.004
+114/114 Yanasse__Tabela4__L16-4 None

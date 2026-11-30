@@ -1,0 +1,23 @@
+1/23 Yanasse__Tabela1__L20-1 None
+2/23 Yanasse__Tabela1__L25-6 PE pe=PROVEN:0.071 pi=PROVEN:0.053 mlp=PROVEN:0.042
+3/23 Yanasse__Tabela1__L4-9 PI pi=PROVEN:0.090 mlp=PROVEN:0.073 pe=PROVEN:0.058
+4/23 Yanasse__Tabela1__L27-3 PI mlp=PROVEN:0.113 pe=PROVEN:0.148 pi=PROVEN:0.196
+5/23 Yanasse__Tabela1__L10-6 PE mlp=PROVEN:0.048 pi=PROVEN:0.122 pe=PROVEN:0.110
+6/23 Yanasse__Tabela1__L12-1 PE pi=PROVEN:0.063 mlp=PROVEN:0.067 pe=PROVEN:0.067
+7/23 Yanasse__Tabela2__L10-2 PI mlp=PROVEN:0.324 pi=PROVEN:0.286 pe=PROVEN:0.231
+8/23 Yanasse__Tabela2__L4-8 PE pi=PROVEN:0.268 pe=PROVEN:0.243 mlp=PROVEN:0.230
+9/23 Yanasse__Tabela2__L22-10 None
+10/23 Yanasse__Tabela2__L11-3 PI mlp=PROVEN:0.198 pe=PROVEN:0.461 pi=PROVEN:0.306
+11/23 Yanasse__Tabela2__L14-1 PE mlp=PROVEN:0.281 pi=PROVEN:0.425 pe=PROVEN:0.126
+12/23 Yanasse__Tabela2__L27-5 PE pe=PROVEN:0.123 pi=PROVEN:0.106 mlp=PROVEN:0.056
+13/23 Crama__Tabela2__s1n006 PE mlp=PROVEN:0.176 pi=PROVEN:0.068 pe=PROVEN:0.035
+14/23 Crama__Tabela1__s1n003 PE pe=PROVEN:0.147 pi=PROVEN:0.064 mlp=PROVEN:0.069
+15/23 Catanzaro__Tabela1__datA6 PE pe=PROVEN:0.272 pi=PROVEN:0.431 mlp=PROVEN:0.241
+16/23 Yanasse__Tabela5__L3-6 PE mlp=PROVEN:0.142 pe=PROVEN:0.044 pi=PROVEN:0.050
+17/23 Catanzaro__Tabela4__datA1 None
+18/23 Catanzaro__Tabela2__datA7 PE mlp=PROVEN:0.057 pe=PROVEN:0.051 pi=PROVEN:0.065
+19/23 Catanzaro__Tabela2__datB7 None
+20/23 Crama__Tabela1__s2n006 PI pi=TIME_LIMIT:12.005 mlp=TIME_LIMIT:12.007 pe=TIME_LIMIT:12.008
+21/23 Crama__Tabela1__s2n010 PE pi=TIME_LIMIT:12.011 pe=PROVEN:11.801 mlp=PROVEN:0.679
+22/23 Crama__Tabela1__s2n009 PE pe=TIME_LIMIT:12.005 mlp=PROVEN:1.593 pi=PROVEN:5.142
+23/23 Catanzaro__Tabela2__datB4 PE mlp=PROVEN:1.057 pe=PROVEN:0.870 pi=PROVEN:2.932
