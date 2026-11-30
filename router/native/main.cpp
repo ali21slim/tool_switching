@@ -1,4 +1,5 @@
 #include "enriched_hgs.hpp"
+#include "learned_order.hpp"
 #include <iostream>
 #ifndef _WIN32
 #include <sys/resource.h>
@@ -153,8 +154,39 @@ J solve(const J& request, const Instance& original, Clock::time_point start, dou
     int provable = std::max(validation.l3({}), validation.l4({}));
     if (lower > provable) provable = validation.bounds(validation.model.seed()).back();
     if (lower > provable) throw std::invalid_argument("Snapshot lower bound lacks verifiable root evidence");
+    students::Accounting stats;
+    std::unique_ptr<students::Predictor> predictor;
+    std::function<void(Engine&)> configure;
+    std::string policy;
+    if (request.o.count("model_path")) {
+        policy = request.at("branching_policy").s();
+        configure = [&](Engine& engine) {
+            const auto setup = Clock::now();
+            predictor = std::make_unique<students::Predictor>(policy, request.at("model_path").s(),
+                algorithm == "PE" ? pe::students::names : mlp::names);
+            stats.setup_seconds = elapsed(setup);
+            if (algorithm == "PE") {
+                engine.pe_student_first = [&](const Model& model, const P& prefix, const P& remaining,
+                                               int lower, int upper) {
+                    const auto began = Clock::now();
+                    const auto features = pe_order_features(model, prefix, remaining, lower, upper);
+                    const auto inference = Clock::now();
+                    const auto scores = predictor->scores(features);
+                    const int first = students::select(remaining, scores, remaining.front(), predictor->higher());
+                    stats.feature_seconds += std::chrono::duration<double>(inference - began).count();
+                    stats.inference_seconds += elapsed(inference);
+                    ++stats.scored_nodes;
+                    return first;
+                };
+            } else {
+                engine.student_job = [&](const Model& model, const P& prefix) {
+                    return stats.choose(*predictor, model, prefix);
+                };
+            }
+        };
+    }
     const auto result = search(original, algorithm == "PE" ? Algorithm::PE : Algorithm::PI, seed, start,
-                               total, cap(request, "final_cap"), memo_limit);
+                               total, cap(request, "final_cap"), memo_limit, configure);
     const bool proven = result.status == "TREE_COMPLETE";
     auto output = result.json();
     output["status"] = proven ? "PROVEN" : result.status.c_str();
@@ -166,6 +198,13 @@ J solve(const J& request, const Instance& original, Clock::time_point start, dou
     output["initial_witness"] = ints(seed.order);
     output["snapshot_sha256"] = snapshot.at("sha256").s();
     output["algorithm"] = algorithm;
+    if (configure) {
+        output["branching_policy"] = policy;
+        output["feature_seconds"] = seconds_json(stats.feature_seconds);
+        output["inference_seconds"] = seconds_json(stats.inference_seconds);
+        output["model_load_setup_seconds"] = seconds_json(stats.setup_seconds);
+        output["scored_decisions"] = stats.scored_nodes;
+    }
     return output;
 }
 }

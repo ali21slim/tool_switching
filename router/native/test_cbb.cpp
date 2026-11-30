@@ -1,4 +1,5 @@
 #include "cbb.hpp"
+#include "learned_order.hpp"
 
 using namespace ssp_router;
 
@@ -53,4 +54,33 @@ int main() {
 
     require(std::string(threshold_route(7, 8, 5, 4)) == "PE" &&
             std::string(threshold_route(8, 8, 5, 4)) == "PI", "Incorrect threshold partition");
+
+    const Instance with_unused{4, 6, 3, {{0, 1, 0, 0, 0, 0}, {0, 0, 1, 1, 0, 0},
+                                        {0, 1, 0, 0, 0, 0}, {0, 0, 0, 1, 1, 0}}};
+    const auto features = pe_order_features(Model(with_unused), {2, 0}, {3, 1}, 1, 2);
+    require(features == std::vector<mlp::V>{
+        {4, 6, 3, 2, 2, 2, 0, 0, 0, 2, 0, 1, 0, 1, 2, 1},
+        {4, 6, 3, 2, 2, 2, 0, 0, 1, 1, 1, 1, 0, 1, 2, 1}},
+        "PE student features must use the full tool universe and supplied reference order");
+
+    const P order{0, 3, 2, 4, 1};
+    const Incumbent initial{order, Model(counterexample).iga(order)};
+    for (auto algorithm : {Algorithm::PE, Algorithm::PI}) {
+        const auto baseline = search(counterexample, algorithm, initial, Clock::now(), 2., 1., 10000);
+        int decisions = 0;
+        const auto alternative = search(counterexample, algorithm, initial, Clock::now(), 2., 1., 10000,
+            [&](Engine& alternate) {
+                alternate.pe_student_first = [&](const Model&, const P&, const P& remaining, int, int) {
+                    ++decisions;
+                    return remaining.back();
+                };
+                alternate.student_job = [&](const Model& model, const P& prefix) {
+                    ++decisions;
+                    return model.rest(prefix).back();
+                };
+            });
+        require(decisions > 0 && alternative.status == "TREE_COMPLETE" &&
+                baseline.status == "TREE_COMPLETE" && baseline.incumbent.upper == alternative.incumbent.upper,
+                "Changing final branching must preserve the exact objective");
+    }
 }

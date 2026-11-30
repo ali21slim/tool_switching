@@ -105,7 +105,8 @@ struct Search {
 };
 
 inline Search search(const Instance& original, Algorithm algorithm, const Incumbent& seed,
-                     Clock::time_point invocation_start, double total, double cap, std::size_t memo_limit) {
+                     Clock::time_point invocation_start, double total, double cap, std::size_t memo_limit,
+                     const std::function<void(Engine&)>& configure = {}) {
     const auto stage_start = Clock::now();
     const auto stage_cpu = thread_cpu_seconds();
     const double stage_offset = std::chrono::duration<double>(stage_start - invocation_start).count();
@@ -120,6 +121,7 @@ inline Search search(const Instance& original, Algorithm algorithm, const Incumb
     result.status = "TREE_COMPLETE";
     result.reason = "TREE_COMPLETE";
     try {
+        if (configure) configure(engine);
         engine.check();
         const bool pe = algorithm == Algorithm::PE;
         P root;

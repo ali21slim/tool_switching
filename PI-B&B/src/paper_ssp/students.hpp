@@ -5,7 +5,6 @@
 #include <cstring>
 
 namespace paper_ssp::students {
-inline constexpr std::size_t dimension = 31;
 inline const std::array<std::string, 5> policies = {"pi", "svmrank", "xgboost", "extratrees", "mlp"};
 
 class Reader {
@@ -89,11 +88,12 @@ class Predictor {
     struct Layer { std::size_t inputs, outputs; mlp::V weights, bias; };
     std::vector<Tree> trees;
     std::vector<Layer> layers;
-    std::array<double, dimension> means{}, scales{}, linear{};
+    std::array<double, 64> means{}, scales{}, linear{};
+    std::size_t dimension;
     std::size_t method;
     float base = 0;
 
-    double tree_value(const Tree& tree, const std::array<float, dimension>& inputs) const {
+    double tree_value(const Tree& tree, const std::array<float, 64>& inputs) const {
         std::size_t index = 0;
         while (tree[index].feature >= 0) {
             const auto& node = tree[index];
@@ -105,26 +105,29 @@ class Predictor {
     }
 
 public:
-    Predictor(const std::string& policy, const std::string& path) {
+    Predictor(const std::string& policy, const std::string& path,
+              const std::vector<std::string>& features = mlp::names)
+        : dimension(features.size()) {
         Reader input(path);
         const auto magic = input.string(8);
         method = input.u32();
         if (magic != std::string("SSPSTU1\0", 8) || method == 0 || method >= policies.size()
-            || policies[method] != policy || input.u32() != dimension) {
+            || policies[method] != policy || dimension == 0 || dimension > means.size()
+            || input.u32() != dimension) {
             throw std::invalid_argument("student artifact version, policy, or dimension mismatch");
         }
-        for (const auto& name : mlp::names) {
+        for (const auto& name : features) {
             if (input.string(input.u32()) != name) throw std::invalid_argument("student feature order mismatch");
         }
         if (method == 1 || method == 4) {
-            for (auto& value : means) value = input.real();
-            for (auto& value : scales) {
-                value = input.real();
-                if (value <= 0) throw std::invalid_argument("nonpositive student scale");
+            for (std::size_t i = 0; i < dimension; ++i) means[i] = input.real();
+            for (std::size_t i = 0; i < dimension; ++i) {
+                scales[i] = input.real();
+                if (scales[i] <= 0) throw std::invalid_argument("nonpositive student scale");
             }
         }
         if (method == 1) {
-            for (auto& weight : linear) weight = input.real();
+            for (std::size_t i = 0; i < dimension; ++i) linear[i] = input.real();
         } else if (method == 4) {
             const std::array<std::size_t, 4> dims = {dimension, 64, 32, 1};
             for (std::size_t i = 1; i < dims.size(); ++i) {
@@ -181,7 +184,7 @@ public:
             }
             return active[0];
         }
-        std::array<float, dimension> input;
+        std::array<float, 64> input;
         std::copy(row.begin(), row.end(), input.begin());
         if (method == 2) {
             float sum = base;

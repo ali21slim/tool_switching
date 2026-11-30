@@ -1,0 +1,97 @@
+{
+  "cohort": [
+    {
+      "canonical_sha256": "016abdf2acc86b4e1d00c01020609d16a5187580ed18c046fea61900b298eb2a",
+      "cohort": "other_frozen_pi_routes",
+      "instance_id": "Yanasse__Tabela1__L11-9",
+      "prior_pair": "router/results/cbb_students_v1/pairs/021.json",
+      "prior_pair_sha256": "6ab77471252762fcd0ebe3d12f722c656491a2eca6d22c8d0bb74ac89b61e657"
+    },
+    {
+      "canonical_sha256": "ae620f92a6487ad65dc7871a842e4f703bafea3848a739b979bccf47fe3b58d2",
+      "cohort": "other_frozen_pi_routes",
+      "instance_id": "Yanasse__Tabela1__L12-5",
+      "prior_pair": "router/results/cbb_students_v1/pairs/022.json",
+      "prior_pair_sha256": "078f51be3ff9872f92c414f191b028b1c3ac81ac047b79b99bbf123e8699912e"
+    },
+    {
+      "canonical_sha256": "e617ea30f055da6fae6e32a046bc5e92702d103e628562fde0040eb355a0fa55",
+      "cohort": "other_frozen_pi_routes",
+      "instance_id": "Yanasse__Tabela1__L13-3",
+      "prior_pair": "router/results/cbb_students_v1/pairs/024.json",
+      "prior_pair_sha256": "4696519e05818db707b6de6c13974c8bd3f22c54318f7c885f411dfa6f8ae399"
+    },
+    {
+      "canonical_sha256": "29958f9c46fddb859199480300d7fd0f22c0aab7fb703adfe38574010e5465cc",
+      "cohort": "other_frozen_pi_routes",
+      "instance_id": "Yanasse__Tabela1__L17-6",
+      "prior_pair": "router/results/cbb_students_v1/pairs/028.json",
+      "prior_pair_sha256": "b619e792fc213cd7bf0e5b2707d11e479683a49e09837a1745b646bdb5852e57"
+    },
+    {
+      "canonical_sha256": "5ff61e174738acda47c697e6498d74c8fb127e4290eaffb849f0dd8ccb692579",
+      "cohort": "other_frozen_pi_routes",
+      "instance_id": "Yanasse__Tabela1__L18-5",
+      "prior_pair": "router/results/cbb_students_v1/pairs/029.json",
+      "prior_pair_sha256": "bb91a6dc92a5ba13a04ca05597f5c6a79545aa901cc8b2c932c24c5e4c344b6a"
+    },
+    {
+      "canonical_sha256": "58b64278cdf6b918dc09910382e238eb1db2d934a77fb932263524b0b881d76c",
+      "cohort": "other_frozen_pi_routes",
+      "instance_id": "Yanasse__Tabela1__L27-10",
+      "prior_pair": "router/results/cbb_students_v1/pairs/039.json",
+      "prior_pair_sha256": "6ef906aeb88e3ba215f5c7acab953e65f30a7d4a2293d61af8e73be3451c1d1a"
+    },
+    {
+      "canonical_sha256": "14cf828aae91000207ef7f369c26b7341228426a9edb407b29f67d5980d20087",
+      "cohort": "other_frozen_pi_routes",
+      "instance_id": "Yanasse__Tabela1__L27-7",
+      "prior_pair": "router/results/cbb_students_v1/pairs/041.json",
+      "prior_pair_sha256": "4d9d83c522c20ebbaeb266004cded4fe0904a23506ca94b5d98dfe87dc710345"
+    },
+    {
+      "canonical_sha256": "de8c4eeb46debce12cef687d6a321620b2cb5333f626636b4e7629bb618ee784",
+      "cohort": "other_frozen_pi_routes",
+      "instance_id": "Yanasse__Tabela2__L11-2",
+      "prior_pair": "router/results/cbb_students_v1/pairs/055.json",
+      "prior_pair_sha256": "b81746aeafe3b57da91ba8e22552be3b8a1a79dca792288eea640934f114f533"
+    },
+    {
+      "canonical_sha256": "1d3d4cdaa8862eaa3941a875d284b098adc9af9db118e1e317562222ce05508f",
+      "cohort": "other_frozen_pi_routes",
+      "instance_id": "Yanasse__Tabela2__L25-10",
+      "prior_pair": "router/results/cbb_students_v1/pairs/068.json",
+      "prior_pair_sha256": "0e318018d487c442f2acf2d585068281b36b1c37bc8e97f0db807a097dec58e0"
+    },
+    {
+      "canonical_sha256": "1e5d1f8bb1406b6a65fec0810a81b14e695ace8c8b3437149d789354867307a9",
+      "cohort": "other_frozen_pi_routes",
+      "instance_id": "Yanasse__Tabela2__L25-5",
+      "prior_pair": "router/results/cbb_students_v1/pairs/070.json",
+      "prior_pair_sha256": "37860814abc3d21711af1ce76e1e4d0f4a5a5e9735ffbafba2159c1af8daecd7"
+    },
+    {
+      "canonical_sha256": "e71cfeaba168fdfb7e4e6b4bb6343c3017d4849262d35e01bb501712c88aa1d3",
+      "cohort": "other_frozen_pi_routes",
+      "instance_id": "Yanasse__Tabela2__L3-2",
+      "prior_pair": "router/results/cbb_students_v1/pairs/074.json",
+      "prior_pair_sha256": "2b12029caa2142718ed10e366aa48108e76a647e613a751ab396fca0e99b3b17"
+    },
+    {
+      "canonical_sha256": "2047745e5cd1fc363c5fb9b565145f62eca8ae82e313aa27507a3f541454c871",
+      "cohort": "other_frozen_pi_routes",
+      "instance_id": "Yanasse__Tabela2__L4-10",
+      "prior_pair": "router/results/cbb_students_v1/pairs/078.json",
+      "prior_pair_sha256": "0126ae3768a6a6bb87c490dada77695f85548851104dd41dc74ee35b28c36bef"
+    },
+    {
+      "canonical_sha256": "c7166ef1f71d17d3423dd2835bc20bab31e0110feda7a7046078684b7835be6a",
+      "cohort": "other_frozen_pi_routes",
+      "instance_id": "Yanasse__Tabela3__L1-5",
+      "prior_pair": "router/results/cbb_students_v1/pairs/087.json",
+      "prior_pair_sha256": "646f82ade7a6e8acd91d85010e256dc4e2ce501b64469f45ed2daa13f5069fbe"
+    }
+  ],
+  "original_manifest_sha256": "68f009ee396466fc30e0a834153189846662653242cbd64111862d7fb3b8e6df",
+  "rule": "All remaining frozen E11 cases routed to PI in saved C-B&B preprocessing"
+}

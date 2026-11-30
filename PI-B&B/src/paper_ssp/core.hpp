@@ -34,8 +34,9 @@ struct Model {
   if(trace)*trace=std::move(mag);
   return total-intervals-std::min(in.c,sz(used(p)));
  }
- std::pair<int,std::vector<S>> ktns(const P&p)const{
+ std::pair<int,std::vector<S>> ktns(const P&p,bool include_unused=false)const{
   if(p.empty())return {0,{}};P labels(all.begin(),all.end());for(int t=0;sz(S(labels.begin(),labels.end()))<in.c;++t)if(!all.count(t))labels.push_back(t);
+  if(include_unused){labels.resize(in.m);std::iota(labels.begin(),labels.end(),0);}
   auto next=[&](int t,int pos){for(int k=pos;k<int(p.size());++k)if(tools[p[k]].count(t))return k;return int(p.size());};
   std::sort(labels.begin(),labels.end(),[&](int a,int b){return std::make_pair(next(a,0),a)<std::make_pair(next(b,0),b);});S loaded(labels.begin(),labels.begin()+in.c);int cost=0;std::vector<S> mags;
   for(int k=0;k<int(p.size());++k){for(int t:tools[p[k]])if(!loaded.count(t)){int victim=-1;for(int u:loaded)if(!tools[p[k]].count(u) && (victim<0 || std::make_pair(next(u,k+1),u)>std::make_pair(next(victim,k+1),victim)))victim=u;if(victim<0)throw std::logic_error("KTNS no victim");loaded.erase(victim);loaded.insert(t);++cost;}mags.push_back(loaded);}return {cost,mags};
@@ -72,6 +73,7 @@ struct Engine {
  U64 bound_evals=0,mst_evals=0,cache_hits=0,nodes=0,prunes=0,dom5=0,dom6=0,heuristic_fathoms=0;
  U64 job_selection_count=0;
  std::function<int(const Model&,const P&)> student_job;
+ std::function<int(const Model&,const P&,const P&,int,int)> pe_student_first;
  // Optional depth-1 probe instrumentation; the recurrence and returned values are unchanged.
  bool profile_pi_continuations=false;
  U64 pi_value_calls=0,pi_value_cache_hits=0,pi_value_logical_sum=0,bound_calls=0,bound_cache_hits=0;
@@ -122,9 +124,19 @@ struct Engine {
  static P insert(P p,int j,int pos){p.insert(p.begin()+pos,j);return p;}
  U64 value(const P&p,bool optimal,bool usememo=true){if(profile_pi_continuations)pi_value_calls=add(pi_value_calls,1);check();if(usememo){auto it=memo.find(p);if(it!=memo.end()){++cache_hits;if(profile_pi_continuations)pi_value_cache_hits=add(pi_value_cache_hits,1);return note_pi_value(it->second);}}U64 v=1;if(int(p.size())<model.in.n&&bounds(p)[3]<U){P remaining=optimal?model.rest(p):P{model.job(p)};U64 minimum=std::numeric_limits<U64>::max();std::vector<std::pair<int,U64>> q;for(int j:remaining){U64 cost=1;for(int pos=0;pos<=int(p.size());++pos)cost=add(cost,value(insert(p,j,pos),optimal,usememo));q.emplace_back(j,cost);minimum=std::min(minimum,cost);}v=minimum;if(optimal)labels[p]=q;}if(usememo)memo[p]=v;return note_pi_value(v);}
  void capture(const P&p,U64 node_limit=30000){check();if(nodes>=node_limit)throw Limit("NODE_LIMIT");++nodes;if(int(p.size())==model.in.n)return;auto b=bounds(p);if(b[3]>=U)return;int remaining=model.in.n-int(p.size());if((remaining==9||remaining==10)&&captured_counts[remaining]<100){captured.a.push_back(J::object({{"prefix",diagnostic_json::ints(p)},{"remaining_n",remaining},{"visit_index",nodes},{"bounds",diagnostic_json::ints(b)}}));++captured_counts[remaining];}int j=model.job(p);for(int k=0;k<=int(p.size());++k)capture(insert(p,j,k),node_limit);}
- void dfs(const P&p,const std::string& mode,bool freeze=false,bool dominance=true){check();if(reference_order.empty())reference_order=best;nodes=add(nodes,1);if(int(p.size())==model.in.n){int z=model.iga(p);if(!freeze&&z<U){U=z;best=p;}return;}bool pe=mode=="paper_pe",h=mode=="paper_pi_h";if((pe?l4(p):bounds(p)[3])>=U){++prunes;return;}auto km=model.ktns(p);if(pe&&dominance&&dominated(p,km.second))return;
+ void dfs(const P&p,const std::string& mode,bool freeze=false,bool dominance=true){check();if(reference_order.empty())reference_order=best;nodes=add(nodes,1);if(int(p.size())==model.in.n){int z=model.iga(p);if(!freeze&&z<U){U=z;best=p;}return;}bool pe=mode=="paper_pe",h=mode=="paper_pi_h";const int lower=pe?l4(p):bounds(p)[3];if(lower>=U){++prunes;return;}auto km=model.ktns(p);if(pe&&dominance&&dominated(p,km.second))return;
   if(h){for(int k=1;k<int(p.size());++k)if(p[k-1]>p[k]&&subset(model.tools[p[k-1]],km.second[k])){++heuristic_fathoms;return;}P complete=p;bool covered=true;for(int j:model.rest(p)){int where=-1;for(int k=0;k<int(p.size());++k)if(subset(model.tools[j],km.second[k])){where=int(std::find(complete.begin(),complete.end(),p[k])-complete.begin())+1;break;}if(where<0){covered=false;break;}complete=insert(complete,j,where);}if(covered){int z=model.iga(complete);if(z<U){U=z;best=complete;}++prunes;return;}}
-  if(pe){P order=reference_order.empty()?model.rest(p):reference_order;for(int j:order)if(std::find(p.begin(),p.end(),j)==p.end()){P child=p;child.push_back(j);dfs(child,mode,freeze,dominance);}}
+  if(pe){P order=reference_order.empty()?model.rest(p):reference_order;
+   if(pe_student_first && p.size()+1<order.size()){
+    order.erase(std::remove_if(order.begin(),order.end(),[&](int j){return std::find(p.begin(),p.end(),j)!=p.end();}),order.end());
+    if(order.size()>1){
+     const auto first=std::find(order.begin(),order.end(),pe_student_first(model,p,order,lower,U));
+     if(first==order.end())throw std::logic_error("PE student chose an illegal child");
+     std::rotate(order.begin(),first,std::next(first));
+    }
+   }
+   for(int j:order)if(std::find(p.begin(),p.end(),j)==p.end()){P child=p;child.push_back(j);dfs(child,mode,freeze,dominance);}
+  }
   else{int j=student_job?student_job(model,p):model.job(p);++job_selection_count;P positions(p.size()+1);std::iota(positions.begin(),positions.end(),0);if(h){int chosen=0,score=std::numeric_limits<int>::max();for(int k:positions){S left=k?km.second[k-1]:model.all,right=k<int(p.size())?km.second[k]:model.all;int s=std::min(sz(join(left,model.tools[j])),sz(join(right,model.tools[j])));if(s<score){score=s;chosen=k;}}std::rotate(positions.begin(),std::find(positions.begin(),positions.end(),chosen),std::find(positions.begin(),positions.end(),chosen)+1);}for(int k:positions)dfs(insert(p,j,k),mode,freeze,dominance);}
  }
 };

@@ -138,15 +138,19 @@ class Store:
 class Budget:
     """A renewable prepaid wall-time lease survives process termination."""
 
-    def __init__(self, path, limit, *, began=None, reserve=None, extend=False):
+    def __init__(self, path, limit, *, began=None, reserve=None, extend=False, per_invocation=False):
         self.path = path
         self.clock = time.monotonic
         self.start = self.clock() if began is None else began
         previous = a1.read(path) if path.exists() else {"limit_s": limit, "charged_s": 0.}
         self.limit = previous["limit_s"]
-        if extend and limit is not None and limit > self.limit:
+        if per_invocation:
+            if limit is None:
+                raise ValueError("An invocation wall budget is required")
+            self.limit = previous["charged_s"] + limit
+        elif extend and limit is not None and limit > self.limit:
             self.limit = limit
-        if limit is not None and limit != self.limit:
+        if not per_invocation and limit is not None and limit != self.limit:
             raise ValueError("Resume must keep the original global wall budget")
         self.base = previous["charged_s"]
         self.deadline = self.start + max(0., self.limit - self.base)

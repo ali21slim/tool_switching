@@ -1,0 +1,67 @@
+{
+  "data_preparation_seconds": 8.072057100012898,
+  "enrollment_sha256": "daa0e3547aa02486447a9caf96619ad038921fe38d7d67c9ad2550fb6c9d8a89",
+  "expanded_training": {
+    "balanced_train_states": 6998,
+    "original_ids": 755,
+    "original_train_states": 19105,
+    "states": 26162,
+    "targeted_train_states": 59
+  },
+  "feature_names": [
+    "n",
+    "r",
+    "prefix_length",
+    "m",
+    "capacity",
+    "capacity_over_m",
+    "r_over_n",
+    "prefix_tools_over_m",
+    "remaining_tools_over_m",
+    "remaining_count_mean_over_m",
+    "remaining_count_min_over_m",
+    "remaining_count_max_over_m",
+    "candidate_count_over_m",
+    "candidate_count_over_capacity",
+    "prefix_overlap_over_m",
+    "prefix_union_over_m",
+    "prefix_jaccard",
+    "first_overlap_over_m",
+    "first_jaccard",
+    "last_overlap_over_m",
+    "last_jaccard",
+    "other_overlap_min_over_m",
+    "other_overlap_mean_over_m",
+    "other_overlap_max_over_m",
+    "other_union_mean_over_m",
+    "candidate_tool_frequency",
+    "absent_count_over_m",
+    "absent_fraction",
+    "PI_score_over_m",
+    "PI_rank_fraction",
+    "PI_margin_over_m"
+  ],
+  "hashes": {
+    "results/pi_depth1_dataset_v1/e11_audit/split_assignments.csv": "a0d3d24b49a93ad2cdfa9def6fc5d2abcd4621aad199cfcc0990c063226353d3",
+    "results/pi_depth1_dataset_v1/online/completed_labels.jsonl": "c10a346723d2f4ab40d12d5e895ae70e0ddc5a287ec940c0918741a66b725d75",
+    "results/pi_depth1_dataset_v1/online/generation_12h_v1/completed_labels.jsonl": "44f940758d0805f66c3fbd2ca0901215ceeeee304a00bf15521f0739b7f200e2",
+    "results/pi_depth1_dataset_v1/online/generation_12h_v1/label_commit.json": "f1fa427d30a83b07e1509990e236d994dc51e3e9ecb9eb03f86aae9d32fa06b8",
+    "results/pi_depth1_dataset_v1/online/instance_cap_calibration/completed_labels.jsonl": "477f63f104300aaa2e70acdb4515c37fd00d3bbd92ef77842efb6aedae5dfcd3"
+  },
+  "shared_training_preparation_seconds": 0.18259919999400154,
+  "split_counts": {
+    "test": {
+      "instances": 100,
+      "states": 6359
+    },
+    "train": {
+      "instances": 755,
+      "states": 26162
+    },
+    "validation": {
+      "instances": 102,
+      "states": 5209
+    }
+  },
+  "union_sha256": "12f46b4fb83b3e6ae9734d07f5616937e0e37fcc7920ac3e38d893092a9715f0"
+}

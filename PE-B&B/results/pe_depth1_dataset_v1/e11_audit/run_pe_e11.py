@@ -144,14 +144,17 @@ def invocation_modes(invocations, caps):
     return cohorts
 
 
-def read_run(directory, policy, hashes, complete, attempts, exclusions, names, *, expanded=False):
+def read_run(directory, policy, hashes, complete, attempts, exclusions, names, *,
+             expanded=False, balanced=False, eligible_fingerprints=None):
     source = directory.relative_to(ONLINE).as_posix() if ONLINE in directory.parents else path_id(directory)
     census = dict(source=source, cohort="unverified", stop_reason=None, charged_wall_s=None,
                   enrolled_parents=None, collected_parents=None, pending_snapshots=None, snapshot_states=0,
                   source_pool_exhausted=None, committed_complete_rows=0, committed_censored_rows=0)
     def pinned_object(file):
         content = file.read_bytes()
-        hashes[file] = dict(sha256=hashlib.sha256(content).hexdigest())
+        sha = hashlib.sha256(content).hexdigest()
+        require(file not in hashes or hashes[file]["sha256"] == sha, f"Input changed: {file}")
+        hashes[file] = dict(sha256=sha)
         return decode_object(content)
 
     expected_parents = {}
@@ -166,11 +169,19 @@ def read_run(directory, policy, hashes, complete, attempts, exclusions, names, *
         parent_file = directory / "manifest.json"
         manifest = pinned_object(parent_file)
         config = manifest["config"]
-        require(manifest["schema_version"] == SCHEMA_VERSION and config["split"] == "train"
+        require((config.get("schema") == "pe_depth1_balanced_v1" if balanced else
+                 manifest["schema_version"] == SCHEMA_VERSION) and config["split"] == "train"
                 and config["trajectory_source"] == SOURCE and config["pipeline_variant"] == PIPELINE,
                 "Expanded E11 input must be a standalone TRAIN archive")
-        enrollment = roster("train", [Path(item) for item in config["reserved_manifests"]])
-        require(enrollment == manifest["enrollment"], "Expanded frozen enrollment does not match its evidence")
+        enrollment = roster("train", [Path(item) for item in config["reserved_manifests"]], balanced=balanced)
+        if balanced:
+            enrollment["parents"] = [parent for parent in enrollment["parents"] if parent["n"] >= 12]
+            require(enrollment["parents"] == manifest["frozen"]["parents"]
+                    and enrollment["inputs"] == manifest["frozen"]["inputs"]
+                    and config["min_prefix_jobs"] == 2 and set(config["depths"]) == {10, 11, 12, 13},
+                    "Balanced frozen enrollment or depth policy does not match its evidence")
+        else:
+            require(enrollment == manifest["enrollment"], "Expanded frozen enrollment does not match its evidence")
         expected_parents = {parent["parent_id"]: parent for parent in enrollment["parents"]}
     offsets = pinned_object(path)
     hashes[path]["offsets"] = offsets
@@ -193,10 +204,26 @@ def read_run(directory, policy, hashes, complete, attempts, exclusions, names, *
     if not expanded:
         parent_file = directory / "parent_manifest.json"
         manifest = pinned_object(parent_file)
-    require(schema == data.SCHEMA and manifest["config"]["schema_sha256"] == schema["sha256"]
+    schema_key = "feature_schema_sha256" if balanced else "schema_sha256"
+    require(schema == data.SCHEMA and manifest["config"][schema_key] == schema["sha256"]
             and manifest["config"]["policy"] == data.POLICY, "Unrecognized PE schema or source policy")
     if expanded:
         census["worker_sha256"] = manifest["solver_build"]["sha256"]
+        if balanced or eligible_fingerprints is not None:
+            for name, sha in manifest["solver_build"]["source_sha256"].items():
+                native_source = ROOT / name
+                content = native_source.read_bytes()
+                current_sha = hashlib.sha256(content).hexdigest()
+                checkout = dict(sha256=current_sha, archived_source_sha256=sha)
+                if current_sha != sha:
+                    lf = content.replace(b"\r\n", b"\n")
+                    matches = [style for style, text in (("LF", lf), ("CRLF", lf.replace(b"\n", b"\r\n")))
+                               if hashlib.sha256(text).hexdigest() == sha]
+                    require(matches, f"Native source differs beyond line endings: {name}")
+                    checkout["archived_line_endings"] = matches[0]
+                require(native_source not in hashes or hashes[native_source] == checkout,
+                        f"Native source evidence differs across archives: {name}")
+                hashes[native_source] = checkout
         for name, sha in enrollment["inputs"].items():
             path = data.SOURCE / name
             hashes[path] = dict(sha256=sha)
@@ -221,7 +248,7 @@ def read_run(directory, policy, hashes, complete, attempts, exclusions, names, *
         try:
             if expanded:
                 require(parent == expected_parents[key], "Expanded parent differs from the frozen roster")
-            enrolled[key] = (parent, "train" if expanded else policy.check_parent(parent))
+            enrolled[key] = (parent, parent["split"] if expanded else policy.check_parent(parent))
         except ERRORS as exc:
             exclude(exclusions, source, "parent_manifest.json", {"file": path_id(parent_file)},
                     {"parent": parent}, "unsafe_original_identity", str(exc))
@@ -238,6 +265,8 @@ def read_run(directory, policy, hashes, complete, attempts, exclusions, names, *
         index[row["operation_id"]] = row
     begins, ends = operations["begin"], operations["end"]
     require(ends.keys() <= begins.keys(), "Operation ends without a matching begin")
+    if balanced or eligible_fingerprints is not None:
+        require(begins.keys() == ends.keys(), "Campaign has unfinished native operations")
     for key, end in ends.items():
         validate_operation_end(begins[key], end)
     invocation_caps = {}
@@ -307,6 +336,9 @@ def read_run(directory, policy, hashes, complete, attempts, exclusions, names, *
                         and row["snapshot_sha256"] == snapshot_hash(row["snapshot"])
                         and row["state_key"] == semantic_key(parent, row["snapshot"]),
                         "Invalid expanded snapshot identity")
+            if balanced:
+                require(row["r"] in config["depths"] and parent["n"] >= row["r"] + config["min_prefix_jobs"],
+                        "Snapshot falls outside the balanced depth and prefix policy")
             # Repeated capture of the same replay state can have different visit provenance.
             snap_key = row["state_id"], op
             require(snap_key not in snapshots, "Duplicate snapshot in a collection operation")
@@ -353,14 +385,20 @@ def read_run(directory, policy, hashes, complete, attempts, exclusions, names, *
                 attempt = attempt_metrics(row, first_or_reconstructed, source, row_cohort, trajectory_source, stream)
                 if stream == CENSORED:
                     exclude(exclusions, source, stream, pos, row, "censored", row["failure_reason"])
-                else:
+                attempted_snapshots.add(key)
+                if eligible_fingerprints is not None and (
+                        (row["parent"]["fingerprint"], row["parent"]["canonical_sha256"]) not in eligible_fingerprints):
+                    if stream == COMPLETE:
+                        exclude(exclusions, source, stream, pos, row, "training_policy_excluded",
+                                "Excluded by the balanced original and alias policy")
+                    continue
+                if stream == COMPLETE:
                     state = summarize_state(row, first, names, source, row_cohort, fold, trajectory_source, pos)
                     state["attempt_row"] = attempt
                     attempt["earliest_minimizer_rank"] = state["earliest_minimizer_rank"]
                     attempt["incumbent_minus_root_l4"] = state["incumbent_minus_root_l4"]
                     complete[key].append(state)
                 attempts.append(attempt)
-                attempted_snapshots.add(key)
             except ERRORS as exc:
                 exclude(exclusions, source, stream, pos, row, "invalid_vector", str(exc))
     census["archive_trailing_bytes"] = sum(size - included for parts in extents.values()
@@ -386,6 +424,47 @@ def read_run(directory, policy, hashes, complete, attempts, exclusions, names, *
     return census
 
 
+def balanced_sources(directory, hashes):
+    """Pin the balanced roster evidence and both sides of its campaign union."""
+    from pe_expanded_sources import roster
+
+    def pin(path):
+        content = path.read_bytes()
+        hashes[path] = dict(sha256=hashlib.sha256(content).hexdigest())
+        return decode_object(content)
+
+    manifest = pin(directory / "manifest.json")
+    config = manifest["config"]
+    require(config["schema"] == "pe_depth1_balanced_v1", "Unrecognized balanced PE campaign schema")
+    union = pin(directory / "training_union_manifest.json")
+    legacy = union["legacy"]
+    require(legacy is not None and legacy == manifest["frozen"]["legacy"],
+            "Balanced manifests disagree on the historical archive")
+    legacy_dir = (ROOT / legacy["path"]).resolve()
+    require(directory != legacy_dir, "Balanced and historical archives must be distinct")
+    enrollment = roster("train", [Path(item) for item in config["reserved_manifests"]], balanced=True)
+    require(enrollment["inputs"] == manifest["frozen"]["inputs"], "Balanced roster evidence differs")
+    identities = {(parent["fingerprint"], parent["canonical_sha256"]) for parent in enrollment["parents"]}
+    return union, legacy_dir, identities
+
+
+def reconcile_balanced_union(directory, legacy_dir, union, hashes, keys, census):
+    legacy, new = union["legacy"], union["new"]
+    require(hashes[legacy_dir / "manifest.json"]["sha256"] == legacy["archive_manifest_sha256"]
+            and hashes[legacy_dir / "commit_ledger.json"]["sha256"] == legacy["ledger_sha256"]
+            and all(hashes[legacy_dir / name]["sha256"] == sha for name, sha in legacy["stream_sha256"].items())
+            and hashes[directory / "commit_ledger.json"]["sha256"] == new["ledger_sha256"],
+            "Campaign union archive hashes differ")
+    old_keys, new_keys = keys[legacy_dir], keys[directory]
+    require(sorted(old_keys) == legacy["eligible_state_ids"]
+            and sorted(new_keys) == new["eligible_state_ids"] and not old_keys & new_keys
+            and len(old_keys) == legacy["eligible_count"]
+            and census[legacy_dir]["committed_complete_rows"] == legacy["original_count"]
+            and legacy["original_count"] - len(old_keys) == legacy["excluded_by_pi_restrictions"]
+            and len(old_keys) + len(new_keys) == union["total_unique"],
+            "Verified states do not match the balanced campaign union")
+
+
 def main():
     global OUTPUT
     parser = argparse.ArgumentParser(description=__doc__)
@@ -393,13 +472,20 @@ def main():
     parser.add_argument("--reserved-manifest", type=Path, default=data.DEFAULT_RESERVED)
     parser.add_argument("--expanded-train", type=Path, action="append", default=[],
                         help="Also audit an expanded standalone TRAIN archive")
+    parser.add_argument("--balanced-train", type=Path,
+                        help="Audit the balanced TRAIN union and its eligible historical states")
     parser.add_argument("--output-dir", type=Path, default=HERE)
     args = parser.parse_args()
     OUTPUT = args.output_dir.resolve()
     expanded = {path.resolve() for path in args.expanded_train}
+    balanced = args.balanced_train.resolve() if args.balanced_train else None
+    if balanced and (expanded or OUTPUT == HERE):
+        parser.error("--balanced-train requires a separate --output-dir and replaces pilot/expanded discovery")
     if expanded and OUTPUT == HERE:
         parser.error("--expanded-train requires a separate --output-dir")
-    if OUTPUT in expanded or (OUTPUT / "label_commit.json").exists() or (OUTPUT / "commit_ledger.json").exists():
+    if OUTPUT in expanded or OUTPUT == balanced or any(
+            (parent / ledger).exists() for parent in (OUTPUT, *OUTPUT.parents)
+            for ledger in ("label_commit.json", "commit_ledger.json")):
         parser.error("Audit output cannot be a campaign archive")
     OUTPUT.mkdir(parents=True, exist_ok=True)
     for path, default in ((args.train_extension, data.DEFAULT_EXTENSION), (args.reserved_manifest, data.DEFAULT_RESERVED)):
@@ -429,18 +515,36 @@ def main():
         directories.update(path.parent for path in ONLINE.rglob(f"{Path(stream).stem}*.jsonl")
                            if path.name == stream or path.name.startswith(f"{Path(stream).stem}.part-"))
     directories = {directory for directory in directories if not (directory / "commit_ledger.json").exists()} | expanded
+    legacy_dir, eligible_fingerprints, union = None, None, None
+    keys_by_dir, census_by_dir = {}, {}
+    if balanced:
+        directories = set()
+        try:
+            union, legacy_dir, eligible_fingerprints = balanced_sources(balanced, hashes)
+            directories = {balanced, legacy_dir}
+        except ERRORS as exc:
+            issues.append(dict(kind="unverified_balanced_union", detail=str(exc)))
     for directory in sorted(directories) if policy else ():
         run_complete, run_attempts = defaultdict(list), []
         try:
             census.append(read_run(directory, policy, hashes, run_complete, run_attempts, exclusions, names,
-                                   expanded=directory in expanded))
+                                   expanded=bool(balanced) or directory in expanded, balanced=directory == balanced,
+                                   eligible_fingerprints=eligible_fingerprints if directory == legacy_dir else None))
         except ERRORS as exc:
             issues.append(dict(kind="unverified_source", source=path_id(directory),
                                detail=str(exc)))
         else:
+            if balanced:
+                keys_by_dir[directory] = set(run_complete)
+                census_by_dir[directory] = census[-1]
             attempts.extend(run_attempts)
             for key, observations in run_complete.items():
                 complete[key].extend(observations)
+    if balanced and union is not None:
+        try:
+            reconcile_balanced_union(balanced, legacy_dir, union, hashes, keys_by_dir, census_by_dir)
+        except ERRORS as exc:
+            issues.append(dict(kind="unreconciled_balanced_union", detail=str(exc)))
 
     states = []
     identity_observations = []
@@ -521,6 +625,8 @@ def main():
     study = ("PENDING MORE REAL DATA" if not production_training or not all(any(
         row["production_states"] for row in coverage if row["split"] == split_name)
         for split_name in ("validation", "test")) else "PRODUCTION COVERAGE PRESENT / REVIEW SAMPLING")
+    if balanced and training:
+        study = "VERIFIED TRAINING DATA / NO FROZEN HOLDOUT LABELS"
     if issues:
         readiness = "FAIL_CLOSED"
     elif not training:
@@ -561,7 +667,8 @@ def main():
                     committed_censored=sum(s["committed_censored_rows"] for s in census),
                     excluded=dict(Counter(row["reason"] for row in exclusions)), training_rows=len(training)),
         plots=plotted, plot_blocker=plot_error))
-    render(OUTPUT, study, states, groups, correlations, census, coverage, exclusions, issues, training, plotted, plot_error)
+    render(OUTPUT, study, states, groups, correlations, census, coverage, exclusions, issues, training,
+           plotted, plot_error, balanced=path_id(balanced) if balanced else None)
     print(f"{study} | {len(states)} unique complete | {len(training)} training rows | {len(issues)} integrity issues")
     return 2 if issues else 0
 

@@ -4,7 +4,7 @@ from collections import Counter, defaultdict, deque
 import pe_depth1_data as data
 
 
-def partition(catalog, aliases, folds, exclusions, split, split_path):
+def partition(catalog, aliases, folds, exclusions, split, split_path, *, balanced=False):
     parents, census, assigned = [], [], set()
     for key in sorted(catalog):
         if key in assigned:
@@ -14,25 +14,33 @@ def partition(catalog, aliases, folds, exclusions, split, split_path):
         frozen = {alias: folds[alias] for alias in sorted(members) if alias in folds}
         flags = set(frozen.values())
         reasons = [source for source, ids in exclusions.items() if members & ids]
+        extension = False
+        if balanced and any(catalog[alias]["catalog_split"] != "train" for alias in members):
+            reasons.append("non_train_catalog_alias")
         if not flags:
-            reasons.append(f"no_frozen_assignment@{split_path}")
+            if balanced and split == "train" and all(catalog[alias]["n"] >= 15 for alias in members):
+                extension = True
+            else:
+                reasons.append(f"no_frozen_assignment@{split_path}")
         elif len(flags) > 1:
             reasons.append(f"cross_split_alias@{split_path}")
         elif flags != {split}:
             reasons.append(f"frozen_{next(iter(flags))}@{split_path}")
-        selected = min(frozen) if not reasons else None
+        selected = min(members if extension else frozen) if not reasons else None
+        selected_split = "train_extension" if extension else split
+        eligibility_reason = "train_extension" if extension else f"frozen_{split}"
         for alias in sorted(members):
             row = catalog[alias]
             detail = "; ".join(reasons) or (
-                f"frozen_{split}@{split_path}" if alias == selected else f"alias_of:{selected}@{split_path}")
+                f"{eligibility_reason}@{split_path}" if alias == selected else f"alias_of:{selected}@{split_path}")
             census.append(dict(original_instance_id=alias, parent_id=selected or key,
                 fingerprint=row["fingerprint"], family=row["family"], n=row["n"],
                 catalog_split=row["catalog_split"], frozen_split=folds.get(alias), enrolled=alias == selected,
                 reason=detail, frozen_assignments=frozen, aliases=sorted(members)))
         if selected:
             parent = {name: value for name, value in catalog[selected].items() if name != "hashes"}
-            parents.append(dict(parent, parent_id=selected, aliases=sorted(members), split=split,
-                eligibility=dict(source=split_path, reason=f"frozen_{split}", assignments=frozen)))
+            parents.append(dict(parent, parent_id=selected, aliases=sorted(members), split=selected_split,
+                eligibility=dict(source=split_path, reason=eligibility_reason, assignments=frozen)))
     return parents, sorted(census, key=lambda row: row["original_instance_id"])
 
 
@@ -51,7 +59,7 @@ def stratified(parents):
             ring.append(group)
 
 
-def roster(split, reserved=(), check=lambda: None):
+def roster(split, reserved=(), check=lambda: None, *, balanced=False):
     root = data.SOURCE
     results = root / "results"
     evidence = {}
@@ -67,7 +75,7 @@ def roster(split, reserved=(), check=lambda: None):
     folds = data.frozen_folds(data.DEFAULT_SPLIT,
         results / "pi_depth1_students_v1/solver_benchmark_manifest.json", freeze)
     catalog_file = root / "data/catalog.csv"
-    freeze(catalog_file)
+    catalog_sha = freeze(catalog_file)
     catalog, aliases = {}, defaultdict(set)
     for row in data.csv_rows(catalog_file):
         check()
@@ -104,6 +112,10 @@ def roster(split, reserved=(), check=lambda: None):
     cross = results / "pi_depth1_cross_size_2h_v1"
     benchmark = cross / "benchmark_manifest.json"
     freeze(benchmark)
+    if balanced and catalog_sha != data.a1.read(benchmark)["catalog_sha256"]:
+        raise ValueError("Catalog differs from the frozen cross-size manifest")
+    if balanced and Counter(folds.values()) != {"train": 472, "validation": 102, "test": 100}:
+        raise ValueError("Unexpected frozen E11 split counts")
     for name in ("cohort.csv", "cohort_extension.csv", "solver_results.csv"):
         path = cross / name
         sha = freeze(path)
@@ -129,6 +141,6 @@ def roster(split, reserved=(), check=lambda: None):
             raise ValueError(f"Invalid reserved parent manifest: {path}")
         block("reserved", path, ids, hashes)
 
-    parents, census = partition(catalog, aliases, folds, excluded, split, split_path)
+    parents, census = partition(catalog, aliases, folds, excluded, split, split_path, balanced=balanced)
     return dict(parents=list(stratified(parents)), source_census=census, inputs=evidence,
                 frozen_originals=dict(Counter(folds.values())))

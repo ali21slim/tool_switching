@@ -2,6 +2,8 @@
 from collections import Counter
 import math
 
+from pe_e11_inputs import path_id
+
 
 def number(value):
     if value is None:
@@ -22,7 +24,7 @@ def table(head, rows):
 
 
 def render(directory, study, states, groups, features, census, coverage, exclusions, issues, training,
-           plotted, plot_error):
+           plotted, plot_error, *, balanced=None):
     overall = next(row for row in groups if row["dimension"] == "overall")
     reasons = Counter(row["reason"] for row in exclusions)
     cohort_counts = Counter(row["cohort"] for row in states)
@@ -49,6 +51,9 @@ def render(directory, study, states, groups, features, census, coverage, exclusi
         "order. The archived native collector calls published PE with the original input order as its initial "
         "incumbent. No verified post-preprocessing C-B&B trajectories are represented by this schema and collector. "
         "A source with unsupported reference initialization is quarantined, and its baseline statistics are unavailable.",
+        *(["", "For the balanced union, native source provenance allows a match after LF/CRLF conversion. "
+           "Archive hashes and committed offsets use the original bytes. The audit checks the saved "
+           "node-count vectors and witnesses without recomputing native continuation counts."] if balanced else []),
         "",
         "Replay IDs cover normalized original content, ordered prefix, full incumbent objective and sequence, "
         "frozen reference order, rule configuration and counting convention. Duplicate semantic payloads collapse "
@@ -84,9 +89,12 @@ def render(directory, study, states, groups, features, census, coverage, exclusi
         f"The ledgers contain {sum(row['committed_complete_rows'] for row in census):,} complete rows and "
         f"{sum(row['committed_censored_rows'] for row in census):,} censored rows. "
         f"Exclusion totals are {dict(sorted(reasons.items()))}. Censored attempts and unfinished candidates "
-        "remain in the attempt accounting. Legacy and fixed-optimum archives are outside the native PE scope. "
-        "The forced-censor pilot deliberately used a microsecond vector cap. Its outcomes do not estimate the "
-        "censor rate of the ordinary pilots. [Source census](source_census.csv) · "
+        "remain in the attempt accounting. "
+        + ("The historical fixed-quota archive contributes only states verified under the balanced enrollment "
+           "policy. The separate pilot is outside this union. "
+           if balanced else "The forced-censor pilot deliberately used a microsecond vector cap. "
+           "Its outcomes do not estimate the censor rate of the ordinary pilots. ")
+        + "[Source census](source_census.csv) · "
         "[Record-level exclusions](invalid_or_excluded_records.csv)",
         "",
         "## Teacher gain and ambiguity", "",
@@ -113,22 +121,39 @@ def render(directory, study, states, groups, features, census, coverage, exclusi
                      ([f"{t}%", number(overall[f"near_{t}_count_mean"]), percent(overall[f"near_{t}_fraction_mean"]),
                        overall[f"near_{t}_count_defined"], overall[f"near_{t}_count_undefined"]]
                       for t in (0, 5, 10, 20)))
+    if balanced:
+        sections += ["### Teacher signal by collection source", ""]
+        sections += table(("Source", "States", "PE exact-minimum agreement", "All costs equal",
+                           "Mean gain", "Gain >10%"),
+                          ([row["group"], row["states"], percent(row["pe_agrees_mean"]),
+                            percent(row["all_equal_mean"]), percent(row["gain_mean"]),
+                            percent(row["gain_gt_10_mean"])]
+                           for row in groups if row["dimension"] == "source"))
+        sections += [
+            "The campaigns used different parent rosters, depth ranges and sampling policies. "
+            "The source comparison describes the sampled states under each policy.", "",
+        ]
     sections += [
         f"The sum of counterfactual parent continuations is {number(overall['q_pe_sum'])} nodes for "
         f"published PE and {number(overall['q_star_sum'])} for the best forced choice. The saved states can "
         "cover overlapping tree work, so these sums cannot estimate end-to-end runtime savings.", "",
         "## Coverage, selection and efficiency", "",
         "Recorded attempts reflect the configured quotas, visited branching states and the evaluation caps. "
-        "The collector prioritizes lower remaining-job counts in the pending queue. Missing depths and families "
+        + ("The balanced collector allocates worker time across 10–13 remaining jobs. "
+           if balanced else "The pilot collector prioritizes lower remaining-job counts in the pending queue. ")
+        + "Missing depths and families "
         "are unobserved. A zero censor count among attempted states cannot "
         "account for earlier states never reached or outside the configured sampling range. Charged run wall "
         "includes overhead and censored work. Group vector times use saved measurements and can overlap across "
         "workers. They cannot substitute for charged run wall.", "",
     ]
-    subsections = (("Remaining jobs", {"r", "r_bin", "cohort_r"}),
-                   ("Family, original size and cohort", {"family", "n", "cohort", "trajectory_source"}),
-                   ("Incumbent quality and reference order", {"incumbent_ub_minus_m_minus_c",
-                                                              "first_absolute_reference_rank"}))
+    subsections = [
+        ("Remaining jobs", {"r", "r_bin", "cohort_r"}),
+        ("Family, original size and cohort", {"family", "n", "cohort", "trajectory_source"}),
+        ("Incumbent quality and reference order", {"incumbent_ub_minus_m_minus_c", "first_absolute_reference_rank"}),
+    ]
+    if balanced:
+        subsections.insert(1, ("Remaining jobs by source", {"source_r"}))
     for label, dimensions in subsections:
         sections += [f"### {label}", ""]
         sections += table(("Dimension", "Group", "States", "Attempts", "Censored / rate", "PE agreement [n]",
@@ -176,13 +201,13 @@ def render(directory, study, states, groups, features, census, coverage, exclusi
         f"Across the saved runs, {overall['attempted_candidates_observed']:,} candidate probes were recorded, "
         f"including {overall['unproven_candidates_observed']:,} unfinished probes. The runs charged "
         f"{number(overall['charged_wall_s'])} wall seconds in total, or "
-        f"{number(overall['unique_per_charged_wall_hour'])} unique complete states per charged hour at pilot scale.",
+        f"{number(overall['unique_per_charged_wall_hour'])} retained complete states per charged hour.",
         "",
         "Probe counts are the emitted trial counts, including unfinished trials. A missing trial list provides "
         "no count. CPU per probe divides the saved total native CPU time by emitted trials. This can be coarse "
         f"for short probes. Recorded native CPU time was zero in {cpu_zero_group}/{no_signal_group} timed attempts. "
         "Vector/cap uses native whole-vector wall divided by its recorded limit. Use the "
-        "per-source/depth rows for timing comparisons that keep the forced-censor pilot separate. "
+        "per-source/depth rows to compare campaigns with different caps and enrollment policies. "
         "[Full group and timing summaries](group_summary.csv)", "",
         "## Inference-time feature informativeness", "",
         "Only fields in the verified pre-child schema enter the rank analysis. Within each state, Spearman "
@@ -202,7 +227,7 @@ def render(directory, study, states, groups, features, census, coverage, exclusi
         f"of {overall['pe_agrees_defined']} comparable states. Highest last-magazine overlap, with reference-first "
         f"tie-breaking, hits an exact minimum in {percent(overlap)} of "
         f"{overall['overlap_first_matches_min_defined']} states. The offline teacher hits every exact minimum "
-        "by construction. This pilot does not support ranking features by expected out-of-sample performance. "
+        "by construction. These descriptive correlations do not establish out-of-sample performance. "
         "[Full feature analysis](feature_correlations.csv)", "",
         "## Frozen split coverage and leakage", "",
     ]
@@ -219,8 +244,7 @@ def render(directory, study, states, groups, features, census, coverage, exclusi
         "",
         *([*(f"- {issue}" for issue in issues), ""] if issues else [
             "Cross-split overlaps across verified PE identities and verified frozen PI identities were zero.", ""]),
-        "Exact committed files and end-exclusive byte ranges appear in the union. Where only pilot TRAIN labels "
-        "exist, this is a provenance artifact for the saved sample and held-out performance remains unknown. "
+        "Exact committed files and end-exclusive byte ranges appear in the union. "
         "[Split coverage](split_coverage.csv) · [Training-only union](training_union_manifest.json)", "",
         "## Next collection and modeling experiment", "",
     ]
@@ -245,15 +269,28 @@ def render(directory, study, states, groups, features, census, coverage, exclusi
                 "before expanding to r=14+. Keep input-order and independently verified post-preprocessing "
                 "incumbent cohorts explicit.", "",
             ]
-    sections += [
-        "Collect genuine PE labels for distinct frozen VALIDATION and TEST originals using a prespecified depth "
-        "and family design. Preserve the same cross-size and reserved registry. Use VALIDATION for policy choices "
-        "and leave TEST for the final evaluation. If training proceeds after coverage grows, start with "
-        "tie-aware classification and a reference-order fallback. Compare 10%-near-best ranking if near ties "
-        "are frequent, and pairwise/cost-aware ranking or log1p(Q_PE) regression if held-out cost differences "
-        "justify modeling their size. XGBoost and a small MLP are candidate students at that point. "
-        "No student was trained and no new solver continuations were run.", "",
-    ]
+    if balanced and training:
+        sections += [
+            "Use the verified union to train initial PE students. For tuning, reserve whole original-instance "
+            "fingerprints from the eligible training pool. Benchmark learned PE and published PE on the same "
+            "frozen held-out originals, with the same initial incumbent and limits. Compare proof counts, "
+            "elapsed time including inference, and visited nodes. Offline teacher agreement and regret on "
+            "the frozen holdouts require PE labels for those originals.", "",
+            "Compare a tie-aware target with a cost-aware target such as log1p(Q_PE). Exact ties and material "
+            "gains can coexist, so measure regret and gain on improvable states alongside exact-minimum "
+            "agreement. XGBoost and a small MLP are candidate students. Neither training nor solver replay "
+            "was performed during this audit.", "",
+        ]
+    else:
+        sections += [
+            "Collect genuine PE labels for distinct frozen VALIDATION and TEST originals using a prespecified depth "
+            "and family design. Preserve the same cross-size and reserved registry. Use VALIDATION for policy choices "
+            "and leave TEST for the final evaluation. If training proceeds after coverage grows, start with "
+            "tie-aware classification and a reference-order fallback. Compare 10%-near-best ranking if near ties "
+            "are frequent, and pairwise/cost-aware ranking or log1p(Q_PE) regression if held-out cost differences "
+            "justify modeling their size. XGBoost and a small MLP are candidate students at that point. "
+            "No student was trained and no new solver continuations were run.", "",
+        ]
     if overall["multiple_minimizers_defined"]:
         sections += [
             f"In the audited sample, {percent(overall['multiple_minimizers_mean'])} of states had multiple exact "
@@ -263,10 +300,10 @@ def render(directory, study, states, groups, features, census, coverage, exclusi
             "all exact ties in an initial target and checking whether relaxed labels dilute the useful ordering "
             "signal on improvable states.", "",
         ]
-    sections += [
-        "Rerun from the repository root with "
-        "`python -B 'PE-B&B/results/pe_depth1_dataset_v1/e11_audit/run_pe_e11.py'`. Install Pillow for PNG output if needed.", "",
-    ]
+    command = "python -B 'PE-B&B/results/pe_depth1_dataset_v1/e11_audit/run_pe_e11.py'"
+    if balanced:
+        command += f" --balanced-train '{balanced}' --output-dir '{path_id(directory)}'"
+    sections += [f"Rerun from the repository root with `{command}`. Install Pillow for PNG output if needed.", ""]
     if plotted:
         sections += ["## Figures", "", *(f"![{name.removesuffix('.png').replace('_', ' ')}]({name})" for name in plotted), ""]
     if plot_error:

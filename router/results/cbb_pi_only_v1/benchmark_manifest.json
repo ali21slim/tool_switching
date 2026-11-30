@@ -1,0 +1,696 @@
+{
+  "cohort": [
+    {
+      "canonical_sha256": "264c2534f2cba72198a49dd1e07c095fb5b9c1d649d8ded2f91ff69813f29c0b",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Catanzaro__Tabela1__datA10",
+      "material_win": true,
+      "prior_pair": "router/results/cbb_students_v1/pairs/000.json",
+      "prior_pair_sha256": "bdfe447a8be27a949fbe5c00155915f054fdf5aca094eca2e457fd86e4c897ea",
+      "standalone_learned_seconds": 0.0574242000002414,
+      "standalone_pi_seconds": 0.23231649998342618
+    },
+    {
+      "canonical_sha256": "e2d0492bb038184408cda1d264c59abedfdc8e5be55fdd779a31ea53697d856c",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Catanzaro__Tabela1__datA7",
+      "material_win": false,
+      "prior_pair": "router/results/cbb_students_v1/pairs/001.json",
+      "prior_pair_sha256": "a6bb5fc0a7aa37842ee1c7b922e68241d9144c404ae1e7e595a731644744581e",
+      "standalone_learned_seconds": 0.0324549000361003,
+      "standalone_pi_seconds": 0.03890869999304414
+    },
+    {
+      "canonical_sha256": "61df81ddf7c3e7400c145445bc384bb833a31b49f270a4c05dd76fbd52515cfa",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Catanzaro__Tabela1__datA8",
+      "material_win": false,
+      "prior_pair": "router/results/cbb_students_v1/pairs/002.json",
+      "prior_pair_sha256": "b39901e9d9984daf24ab4c3037090b81f98db81e6ce7698f7ffa68dfb2245267",
+      "standalone_learned_seconds": 0.04193390003638342,
+      "standalone_pi_seconds": 0.05818740004906431
+    },
+    {
+      "canonical_sha256": "4f578f145eae28f8e6e37a037df72a0ac0e854cc46e9e3fb76b66bcae5ca1685",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Catanzaro__Tabela1__datB4",
+      "material_win": true,
+      "prior_pair": "router/results/cbb_students_v1/pairs/003.json",
+      "prior_pair_sha256": "81fe5e5ec828ac48cf187302dee51d8851b2523f2b3534e50bc20d82ffe8e77f",
+      "standalone_learned_seconds": 43.894936400000006,
+      "standalone_pi_seconds": 73.86539259995334
+    },
+    {
+      "canonical_sha256": "37555c1b36c29590cc6f47eadb8a6175d8c020dcd8965fe9fc83bd3f8d4c26c6",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Catanzaro__Tabela1__datB5",
+      "material_win": true,
+      "prior_pair": "router/results/cbb_students_v1/pairs/004.json",
+      "prior_pair_sha256": "3398b215a59a382de01a10f7467ad756cf280c45c3b6ad49c25e4ba0e389ed43",
+      "standalone_learned_seconds": 44.80474970000796,
+      "standalone_pi_seconds": 73.47873079997953
+    },
+    {
+      "canonical_sha256": "d8f1b602783dd52cee17c66ecb54dace23bd8f007e4aafeccecbe600ed3249ac",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Catanzaro__Tabela3__datA7",
+      "material_win": false,
+      "prior_pair": "router/results/cbb_students_v1/pairs/007.json",
+      "prior_pair_sha256": "34aa99a438ec9ec916a1c8d806dd90574b1e6b7ab9ea2228c8e9a8fb475e0c2e",
+      "standalone_learned_seconds": 0.018683600006625056,
+      "standalone_pi_seconds": 0.025580199959222227
+    },
+    {
+      "canonical_sha256": "7809c4e254c64503070a2cac1675003244a10d2de9d89b6b274f28cd5e080c72",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Catanzaro__Tabela4__datA6",
+      "material_win": true,
+      "prior_pair": "router/results/cbb_students_v1/pairs/008.json",
+      "prior_pair_sha256": "59a8bf1143f46d6516d831c42dc2ac67cd2a4b15bf5dc75091eea5cbe0e6d9ca",
+      "standalone_learned_seconds": 0.014305300021078438,
+      "standalone_pi_seconds": 0.13356499996734783
+    },
+    {
+      "canonical_sha256": "621b8a8a09e7712a78bab08b14e51ecc17191e630129de39fb1931038f6f07e7",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Crama__Tabela1__s1n005",
+      "material_win": false,
+      "prior_pair": "router/results/cbb_students_v1/pairs/009.json",
+      "prior_pair_sha256": "3ac3150954c858d0e63ad52aeade6303e533e62953f61ab6ee15665e8fce41f8",
+      "standalone_learned_seconds": 0.031578299996908754,
+      "standalone_pi_seconds": 0.057294300000648946
+    },
+    {
+      "canonical_sha256": "397e241daeb24363b296c474d7b996daf289faa5726961fa3279ff5debe35a1b",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Crama__Tabela1__s2n003",
+      "material_win": true,
+      "prior_pair": "router/results/cbb_students_v1/pairs/010.json",
+      "prior_pair_sha256": "70c6ca05efe7d400f4543685a0f40c03e245dc8cba0b6f84940f04c37f5d59e4",
+      "standalone_learned_seconds": 42.86033260001568,
+      "standalone_pi_seconds": 65.15224119997583
+    },
+    {
+      "canonical_sha256": "e8a0d665af53ff797f36284baaa62c23298e6a5f7d979a36ef9733c007b056da",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Crama__Tabela2__s1n005",
+      "material_win": false,
+      "prior_pair": "router/results/cbb_students_v1/pairs/011.json",
+      "prior_pair_sha256": "467bea088ef316c346dc30fbd07db2405d94afeb3190f8bb91eae04fb0ea1b00",
+      "standalone_learned_seconds": 0.02700809994712472,
+      "standalone_pi_seconds": 0.03778089996194467
+    },
+    {
+      "canonical_sha256": "e98125137571e9b74d90ad20beb856420aee9baa355662709b656f5ee30762cc",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Crama__Tabela2__s2n009",
+      "material_win": true,
+      "prior_pair": "router/results/cbb_students_v1/pairs/012.json",
+      "prior_pair_sha256": "b6096b341ab7bce50e8282c34d4d8f1b1aaf0654fdf8ed49b515f12e2c09c849",
+      "standalone_learned_seconds": 0.5688077000086196,
+      "standalone_pi_seconds": 118.04315929999575
+    },
+    {
+      "canonical_sha256": "a01d051170981be4c099b56f221de963fd9d25b47592fa6cd6ed6e2c00774cd5",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Crama__Tabela3__s1n002",
+      "material_win": true,
+      "prior_pair": "router/results/cbb_students_v1/pairs/013.json",
+      "prior_pair_sha256": "eafc810441d338b710ff5ed19d35f670811230e0dc75e9211c31cac92131f302",
+      "standalone_learned_seconds": 0.04800409998279065,
+      "standalone_pi_seconds": 0.12812749994918704
+    },
+    {
+      "canonical_sha256": "4d2d6a58faa7144659f0cf3f2054a32b213d665a7fde83d3627ff15f7b6c8237",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Crama__Tabela3__s1n003",
+      "material_win": false,
+      "prior_pair": "router/results/cbb_students_v1/pairs/014.json",
+      "prior_pair_sha256": "8b773836ef0eb6be0076b1b6821ad7652d73e980d019bbbc4a9a836f2521a495",
+      "standalone_learned_seconds": 0.03088679997017607,
+      "standalone_pi_seconds": 0.0782386000500992
+    },
+    {
+      "canonical_sha256": "97584223b10be7489e1088b9f9078f96679a6a364a2255f55a89ca8e4f53b831",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Crama__Tabela4__s1n004",
+      "material_win": false,
+      "prior_pair": "router/results/cbb_students_v1/pairs/016.json",
+      "prior_pair_sha256": "4f68f9685f92360de97125a77c256cce0ee3cafa97ca075ed645f2d5bf660355",
+      "standalone_learned_seconds": 0.02126430004136637,
+      "standalone_pi_seconds": 0.02478259999770671
+    },
+    {
+      "canonical_sha256": "3a923a9d8cd87f6001df98430e8808676263a0168e55cc64d0588edb6fabf7b7",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela1__L1-3",
+      "material_win": false,
+      "prior_pair": "router/results/cbb_students_v1/pairs/018.json",
+      "prior_pair_sha256": "dece53e1c6ab2189ce92c27d9e12f203729630acae83163b56a5511f8c183da0",
+      "standalone_learned_seconds": 0.0380138999898918,
+      "standalone_pi_seconds": 0.041530299989972264
+    },
+    {
+      "canonical_sha256": "20fca0c3541797be6039b8e2a0ff194abc3d627001d4e4b9d3d78d9e1d9e34ab",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela1__L10-9",
+      "material_win": false,
+      "prior_pair": "router/results/cbb_students_v1/pairs/020.json",
+      "prior_pair_sha256": "800c12050659d43f281170dc74c79e8c042a91b69b3eeb3af0b0eb4a199fc08a",
+      "standalone_learned_seconds": 0.07045759999891743,
+      "standalone_pi_seconds": 0.10021840000990778
+    },
+    {
+      "canonical_sha256": "749132de3202e3254489ee5acd039026c898a70d90e22e4fbaeec00ff810f4f0",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela1__L13-8",
+      "material_win": false,
+      "prior_pair": "router/results/cbb_students_v1/pairs/025.json",
+      "prior_pair_sha256": "0cc30adffb362c524b8102db6c07e3e1c283cb4a38483d6325e28d527792e555",
+      "standalone_learned_seconds": 0.15493820002302527,
+      "standalone_pi_seconds": 0.16934500000206754
+    },
+    {
+      "canonical_sha256": "07a18ea47a49b53d054ba3c38a51d5aad2a29c60c5826884316a993550319f00",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela1__L15-7",
+      "material_win": false,
+      "prior_pair": "router/results/cbb_students_v1/pairs/027.json",
+      "prior_pair_sha256": "f56c099ec49f9d967435bf6d132f46e5e83d8fa112cde897f25b90485d59cc3d",
+      "standalone_learned_seconds": 0.16649849998066202,
+      "standalone_pi_seconds": 0.1675365999690257
+    },
+    {
+      "canonical_sha256": "0ee4fadf53552e8ccc02edbc0d765babda63b3394262b91b5181602a78cdbc65",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela1__L21-7",
+      "material_win": true,
+      "prior_pair": "router/results/cbb_students_v1/pairs/032.json",
+      "prior_pair_sha256": "34e892277bb328281b9b97115c6760c71729d0e8bd625f24a2f406b9ffb3b7fd",
+      "standalone_learned_seconds": 0.04290840000612661,
+      "standalone_pi_seconds": 0.11171919998014346
+    },
+    {
+      "canonical_sha256": "ca6b120a392b46f95fb648f8d37f9092f770aa281b5336ade21fc0f6005421ce",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela1__L23-1",
+      "material_win": false,
+      "prior_pair": "router/results/cbb_students_v1/pairs/033.json",
+      "prior_pair_sha256": "242b7feb890f28b4605028738ab83863db72ee9ddd7c3c85118e2ea102dbf4fa",
+      "standalone_learned_seconds": 0.06446149997645989,
+      "standalone_pi_seconds": 0.08300959999905899
+    },
+    {
+      "canonical_sha256": "1094290b2660318c5600efc15d7cb59ad4a8ed4e9ab2669c42491f80a2f5cdfd",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela1__L23-6",
+      "material_win": true,
+      "prior_pair": "router/results/cbb_students_v1/pairs/034.json",
+      "prior_pair_sha256": "6685108ac308039a9c3485771f221de30e3c56d5b620fea55ae65bdb7ed737c1",
+      "standalone_learned_seconds": 0.031304300006013364,
+      "standalone_pi_seconds": 0.08407069998793304
+    },
+    {
+      "canonical_sha256": "8a8476009ea8e86b2cff6660f21a15f7c3611ed9ce8a9c2b3af67305b1bf4a97",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela1__L23-7",
+      "material_win": false,
+      "prior_pair": "router/results/cbb_students_v1/pairs/035.json",
+      "prior_pair_sha256": "90b4e60ced67d90be150a5cfa7162d5b0e5e0ef2cc7fc72abde83d7d904e6f69",
+      "standalone_learned_seconds": 0.02599170000758022,
+      "standalone_pi_seconds": 0.03496720001567155
+    },
+    {
+      "canonical_sha256": "dc5e05fc824f21573881f9f33d18da937a817da94ba1d31e555bebecd21b253d",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela1__L24-9",
+      "material_win": false,
+      "prior_pair": "router/results/cbb_students_v1/pairs/036.json",
+      "prior_pair_sha256": "e029f85270c4b530738d836cfd32415d922c9aa31dab88438152f80ddc027cdb",
+      "standalone_learned_seconds": 0.0703382000210695,
+      "standalone_pi_seconds": 0.08830460003810003
+    },
+    {
+      "canonical_sha256": "bf63b9e54a0064d6128e009295a669ffb8ccf63a1e16154660c6b025607cf718",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela1__L27-1",
+      "material_win": true,
+      "prior_pair": "router/results/cbb_students_v1/pairs/038.json",
+      "prior_pair_sha256": "f1da77e3900c1db0c0755d62809a73199219005a0a6da14555bf346b6e2ca35f",
+      "standalone_learned_seconds": 0.2560496999649331,
+      "standalone_pi_seconds": 0.3548096000449732
+    },
+    {
+      "canonical_sha256": "fc47b28f54c27731b71b5a81c425683883ceccc3999c57b462efd4ec82f65f71",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela1__L27-5",
+      "material_win": false,
+      "prior_pair": "router/results/cbb_students_v1/pairs/040.json",
+      "prior_pair_sha256": "74f5052decc852c00883594624dccd33d2c1a0a095e6916acfd9cf512379d9ae",
+      "standalone_learned_seconds": 0.07265129999723285,
+      "standalone_pi_seconds": 0.07760499999858439
+    },
+    {
+      "canonical_sha256": "9c72a613a37a255069e149a04400c790309a13ce3a82e3aec9a6cb04047539ca",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela1__L27-9",
+      "material_win": true,
+      "prior_pair": "router/results/cbb_students_v1/pairs/042.json",
+      "prior_pair_sha256": "022446a048eb3318840d22ebe7a71d1482b478daf7be94a8b2382d2b79ec46e8",
+      "standalone_learned_seconds": 0.17822309996699914,
+      "standalone_pi_seconds": 0.3508212000015192
+    },
+    {
+      "canonical_sha256": "45565de13a0e011d20e08df0f1df8919cbeada03b6a029ebf6e2246a2322fa8f",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela1__L6-5",
+      "material_win": false,
+      "prior_pair": "router/results/cbb_students_v1/pairs/047.json",
+      "prior_pair_sha256": "de64997b44f5265fd051412cbfb764ad167ccc404e1f64e33b980d00f1de2fed",
+      "standalone_learned_seconds": 0.05400579998968169,
+      "standalone_pi_seconds": 0.08344439999200404
+    },
+    {
+      "canonical_sha256": "0e34da05ae9ef28f63ef5d7fc01b694e8f8248f59adc9143f52c138802de846c",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela1__L8-9",
+      "material_win": false,
+      "prior_pair": "router/results/cbb_students_v1/pairs/048.json",
+      "prior_pair_sha256": "8751c6141718d5ca1fe1de59fdd8dc43987c7971335742c535c202e6f42cb416",
+      "standalone_learned_seconds": 0.030127500009257346,
+      "standalone_pi_seconds": 0.05626380001194775
+    },
+    {
+      "canonical_sha256": "f2aeebef742a81ab540cb3c7e723894c450447db7cc1314641394d866fe92aa7",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela2__L1-10",
+      "material_win": false,
+      "prior_pair": "router/results/cbb_students_v1/pairs/050.json",
+      "prior_pair_sha256": "116a6c76bb621aa5408e8cc2c2744ed7f8f7152271a2b4bad78ee3be736d19b1",
+      "standalone_learned_seconds": 0.040977599972393364,
+      "standalone_pi_seconds": 0.04673850000835955
+    },
+    {
+      "canonical_sha256": "d4665a5d0ef79db48dec32847f032a4bf70b939d3731ae4edb845e40f782afe0",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela2__L1-6",
+      "material_win": false,
+      "prior_pair": "router/results/cbb_students_v1/pairs/051.json",
+      "prior_pair_sha256": "868ef31afccb07dfd8d9dd237a707b50ab0496ca5df173a0da774014ececf7ef",
+      "standalone_learned_seconds": 0.12025040003936738,
+      "standalone_pi_seconds": 0.1353211000096053
+    },
+    {
+      "canonical_sha256": "9f5bfcc653991e244cafb5221d34313c857c5a8e92bbdcf0683c4941ce91f81b",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela2__L11-10",
+      "material_win": true,
+      "prior_pair": "router/results/cbb_students_v1/pairs/054.json",
+      "prior_pair_sha256": "5e97a6d624cf16f5373d7060b3da28281cf592ddf93f19daa052d6d1b75ab0f1",
+      "standalone_learned_seconds": 0.45828820002498105,
+      "standalone_pi_seconds": 0.6150884000235237
+    },
+    {
+      "canonical_sha256": "ad8d29619a8806e4c40c6f1335848b31ca1b17dfc043fc76b569c397671b5795",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela2__L12-1",
+      "material_win": false,
+      "prior_pair": "router/results/cbb_students_v1/pairs/056.json",
+      "prior_pair_sha256": "b6e67458c264f6083df509df64b8f727127f371287de140295859933283013f1",
+      "standalone_learned_seconds": 0.20520959998248145,
+      "standalone_pi_seconds": 0.20609829999739304
+    },
+    {
+      "canonical_sha256": "75dd6c2c3472a857803bb139bbcbbe955b47ad409ce07af5bd7a118b1a2a6149",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela2__L13-9",
+      "material_win": true,
+      "prior_pair": "router/results/cbb_students_v1/pairs/058.json",
+      "prior_pair_sha256": "0872bc6e3c78c5408187214ff1fe6ed83b2d757b1e867f3e1e0a6e559cd09b95",
+      "standalone_learned_seconds": 0.42048949998570606,
+      "standalone_pi_seconds": 0.49734190001618117
+    },
+    {
+      "canonical_sha256": "f47bbaf289947b4bc5b5ca91baf8d7531cdb049e99b6c67f7061ca8e702156ec",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela2__L17-10",
+      "material_win": false,
+      "prior_pair": "router/results/cbb_students_v1/pairs/061.json",
+      "prior_pair_sha256": "b6b82b2bdf1fced502465a8390a360fbfec415c97e7e410af1e5e72a768f9b22",
+      "standalone_learned_seconds": 0.3078211999963969,
+      "standalone_pi_seconds": 0.3217385999741964
+    },
+    {
+      "canonical_sha256": "57d5387bab4d3758dddf7093d2b95a282ddc5a62d0daa1175f91584217a84b99",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela2__L17-7",
+      "material_win": true,
+      "prior_pair": "router/results/cbb_students_v1/pairs/062.json",
+      "prior_pair_sha256": "8c679f7f2a64d55661b00594ad41935065d8161c34d0c0200fe9a74fe59259b4",
+      "standalone_learned_seconds": 0.35974019998684525,
+      "standalone_pi_seconds": 0.5352617999888025
+    },
+    {
+      "canonical_sha256": "1c7c93b66809f66f813252b52d9e48171d9964a7ab1a855de95183fb293a7665",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela2__L19-9",
+      "material_win": true,
+      "prior_pair": "router/results/cbb_students_v1/pairs/063.json",
+      "prior_pair_sha256": "050e2485d7ac29e925b1b7d181936c912e8b0d13dd8cbefbc7bf4e46714c4fac",
+      "standalone_learned_seconds": 0.0348797999904491,
+      "standalone_pi_seconds": 0.12402849999489263
+    },
+    {
+      "canonical_sha256": "1553382a3cb7b84963c0a50d14645d0a479fd907125e934d72930428ad523518",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela2__L24-3",
+      "material_win": true,
+      "prior_pair": "router/results/cbb_students_v1/pairs/066.json",
+      "prior_pair_sha256": "170d0658a77777410fd2f1c28073f0304580c13bd7b0910b6586c0a8fad907f8",
+      "standalone_learned_seconds": 0.47055020002881065,
+      "standalone_pi_seconds": 0.5859100000234321
+    },
+    {
+      "canonical_sha256": "6dc26138af26c1e8c0694aecccd9c85de5afa3cbc58ac9e53f58d811a29032f6",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela2__L25-1",
+      "material_win": true,
+      "prior_pair": "router/results/cbb_students_v1/pairs/067.json",
+      "prior_pair_sha256": "98172a22007003d580400fc2adb423b050786c76514f7e61b48fe68111d18812",
+      "standalone_learned_seconds": 0.2555625999812037,
+      "standalone_pi_seconds": 0.338149200018961
+    },
+    {
+      "canonical_sha256": "6adb84ccb3e0ee5cc28f7c5030e3bd3c68b0c9d9b0b73300c1a6f901beac2a02",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela2__L26-9",
+      "material_win": true,
+      "prior_pair": "router/results/cbb_students_v1/pairs/071.json",
+      "prior_pair_sha256": "7c4fe038be3315d5032e7d0dccfc155635efe4b55a82f6e3586ffd48e45a9745",
+      "standalone_learned_seconds": 0.5035721000167541,
+      "standalone_pi_seconds": 1.2825417999993078
+    },
+    {
+      "canonical_sha256": "8a6cb657d85470bf85385c9dcb8031c596bb46693e8af3ec2439e7cecb544f37",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela2__L27-4",
+      "material_win": false,
+      "prior_pair": "router/results/cbb_students_v1/pairs/072.json",
+      "prior_pair_sha256": "2771e1cc92f30782abd47965b9d8beb9b0632337758be8ec337932a14a3c86bf",
+      "standalone_learned_seconds": 0.12372370000230148,
+      "standalone_pi_seconds": 0.13576140004443005
+    },
+    {
+      "canonical_sha256": "a7773399c3443827d2f88f4aadca564309aece8571e2f676602a27ea49e42af6",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela2__L27-8",
+      "material_win": true,
+      "prior_pair": "router/results/cbb_students_v1/pairs/073.json",
+      "prior_pair_sha256": "45ddd9674a8dcefe80056c73f4eac7bb847982766b09c95329f9d559f282b5bb",
+      "standalone_learned_seconds": 0.05810289998771623,
+      "standalone_pi_seconds": 0.11961310001788661
+    },
+    {
+      "canonical_sha256": "4a8a483abd61ef3a109da8fa468e3fcb61c45a4723a6140685f90f872a53e92c",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela2__L3-9",
+      "material_win": false,
+      "prior_pair": "router/results/cbb_students_v1/pairs/075.json",
+      "prior_pair_sha256": "9bcc4eb07ff2d74a032197357fc2e057df67f30305ac9c0372e7312dbe44d9c9",
+      "standalone_learned_seconds": 0.019360999984201044,
+      "standalone_pi_seconds": 0.022630799969192594
+    },
+    {
+      "canonical_sha256": "ccdaa3169313688d06e8cb710975494f2ce1a4ba3ee36148431b897347bf727a",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela2__L30-5",
+      "material_win": false,
+      "prior_pair": "router/results/cbb_students_v1/pairs/076.json",
+      "prior_pair_sha256": "f4dff1b3ac1402e50e7c112e3ae6dc1090460dd96c9745ad4305f38af6d2ab86",
+      "standalone_learned_seconds": 0.022845699975732714,
+      "standalone_pi_seconds": 0.0357734999852255
+    },
+    {
+      "canonical_sha256": "1dcef6d1824e330c365e0436a6057f7bc88ed4a61f3bd48698bbae93eb4f12b4",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela2__L4-1",
+      "material_win": false,
+      "prior_pair": "router/results/cbb_students_v1/pairs/077.json",
+      "prior_pair_sha256": "766255ff71034a3adcf0abff61383ed36c5b4bcbd22097e6a8ceab928c153e1c",
+      "standalone_learned_seconds": 0.025970300019253045,
+      "standalone_pi_seconds": 0.038100400008261204
+    },
+    {
+      "canonical_sha256": "a2fc92a0b90bcff7ffe5bec1c6891ef1f6b22860939cd8ba5fbc27e4e514eef3",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela2__L5-9",
+      "material_win": true,
+      "prior_pair": "router/results/cbb_students_v1/pairs/080.json",
+      "prior_pair_sha256": "79ec111dbac78f41a075def0350e8ea352842401d047b6ba9dbc197ce88d9712",
+      "standalone_learned_seconds": 0.19493050000164658,
+      "standalone_pi_seconds": 0.34433970000827685
+    },
+    {
+      "canonical_sha256": "c7037178872ff0675b1cb2613126208a06364bae23a16509aff65fe629c34f08",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela2__L8-2",
+      "material_win": false,
+      "prior_pair": "router/results/cbb_students_v1/pairs/083.json",
+      "prior_pair_sha256": "47db967e5d7a49b40367375d3011c6526b6b94984750a1669f598cd82b3c8d06",
+      "standalone_learned_seconds": 0.14797639998141676,
+      "standalone_pi_seconds": 0.19556379999266937
+    },
+    {
+      "canonical_sha256": "2d848a025edee0d44c2eb650682bcf076511736555d47df73f67758835debe6d",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela3__L1-1",
+      "material_win": true,
+      "prior_pair": "router/results/cbb_students_v1/pairs/085.json",
+      "prior_pair_sha256": "73e165b618722cc5166f7107e84caaad0ea0dd830f09d6a2b77ff7d78c003c48",
+      "standalone_learned_seconds": 18.353873100015335,
+      "standalone_pi_seconds": 54.27081299998099
+    },
+    {
+      "canonical_sha256": "5e2c90c5fb66c36a6486fe25f84038276a8de7a6a9849b8819339aa3deaa5d5f",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela3__L1-4",
+      "material_win": true,
+      "prior_pair": "router/results/cbb_students_v1/pairs/086.json",
+      "prior_pair_sha256": "853b44a4ceb91f15c48589ebb21e6f1823df9d43ce1898a8e391a06c292f4615",
+      "standalone_learned_seconds": 24.890427600010298,
+      "standalone_pi_seconds": 94.94330830004765
+    },
+    {
+      "canonical_sha256": "028479c0f0898a6ef3d473f958855658414fc03a1e48acac849fededaa4ada8f",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela3__L1-8",
+      "material_win": true,
+      "prior_pair": "router/results/cbb_students_v1/pairs/088.json",
+      "prior_pair_sha256": "2124ede8c0d058d8d1bf8c0808c5841a46a99be4543bdc35851d2dde35182f16",
+      "standalone_learned_seconds": 11.302765100030228,
+      "standalone_pi_seconds": 27.837826600007247
+    },
+    {
+      "canonical_sha256": "7f618d0d22167e99089009ac053b32a1b73f2985c2bcaa4437976ca6f1b65df6",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela3__L2-1",
+      "material_win": true,
+      "prior_pair": "router/results/cbb_students_v1/pairs/089.json",
+      "prior_pair_sha256": "698fcb5d5b1a7325be94ec59ea8b728f3e6f88f322d9f3c3f7446f2fdfbf8651",
+      "standalone_learned_seconds": 0.07260889996541664,
+      "standalone_pi_seconds": 0.15905439999187365
+    },
+    {
+      "canonical_sha256": "29fc9e291baf6dd3cc11becaafec44837432096cc13e8a0ad51d1cb6038c86b3",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela3__L2-2",
+      "material_win": true,
+      "prior_pair": "router/results/cbb_students_v1/pairs/090.json",
+      "prior_pair_sha256": "5df112c1a15e75dd3f92824f543634c0764945cbde9b28ad6f8d834a0cb4d0ec",
+      "standalone_learned_seconds": 8.051615300006233,
+      "standalone_pi_seconds": 45.11676440003794
+    },
+    {
+      "canonical_sha256": "fd5ce25f819b0043c33cad2a4f7b912c6cbe8ee11b3d52839cc3d27993fc69e3",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela3__L3-1",
+      "material_win": true,
+      "prior_pair": "router/results/cbb_students_v1/pairs/091.json",
+      "prior_pair_sha256": "1f3fd8274d16579a2b0c181430a51591535f4811f99b7a8543f092fb30064a2f",
+      "standalone_learned_seconds": 7.520518400007859,
+      "standalone_pi_seconds": 19.164379000023473
+    },
+    {
+      "canonical_sha256": "0fc7cdd018bd8687f8db409c03f9f2ceef6d7443f4067b5033f85ef4b214290e",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela5__L1-10",
+      "material_win": false,
+      "prior_pair": "router/results/cbb_students_v1/pairs/092.json",
+      "prior_pair_sha256": "63fef72d82a5eb6ecc8eef515e92576f498323f2bb025c4f1b2faad3b029d3ce",
+      "standalone_learned_seconds": 0.06588629999896511,
+      "standalone_pi_seconds": 0.09765419998439029
+    },
+    {
+      "canonical_sha256": "eeedef0fca2baf5c6e0139ba5ce6a19c8d2b7698b9cfeff958d38f353afa5306",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela5__L1-2",
+      "material_win": false,
+      "prior_pair": "router/results/cbb_students_v1/pairs/093.json",
+      "prior_pair_sha256": "59340c33bc6edb5bd0441db5151d4f24d025e00e1fe1bf71fe0b9009863baf13",
+      "standalone_learned_seconds": 0.04769179999129847,
+      "standalone_pi_seconds": 0.06226550001883879
+    },
+    {
+      "canonical_sha256": "3bf9da3eaa24985b4cca6c8dc2c73686494ea9f31a2c4b70f26c68e775d5879a",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela5__L1-3",
+      "material_win": true,
+      "prior_pair": "router/results/cbb_students_v1/pairs/094.json",
+      "prior_pair_sha256": "99a15fcb336859180abf6f9505ca76e1cc90f93a61a63002c6540b2f5b1513d8",
+      "standalone_learned_seconds": 0.036745999997947365,
+      "standalone_pi_seconds": 0.11809160001575947
+    },
+    {
+      "canonical_sha256": "6db3f5363e0e37117b50eef4ef9a14d16eebc9b0c0b4bd73bcb01776ac6228aa",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela5__L4-10",
+      "material_win": false,
+      "prior_pair": "router/results/cbb_students_v1/pairs/098.json",
+      "prior_pair_sha256": "390cb66625578781694e3c6a48aaa57a223f9b9348903ce4221b2584b5f50c8d",
+      "standalone_learned_seconds": 0.013355400005821139,
+      "standalone_pi_seconds": 0.017776699969545007
+    },
+    {
+      "canonical_sha256": "d073d970838a4e88e30150d9e0144f6e9522d645443267ffab5f25cfd6c70ef5",
+      "cohort": "standalone_pi_winners",
+      "instance_id": "Yanasse__Tabela5__L4-5",
+      "material_win": false,
+      "prior_pair": "router/results/cbb_students_v1/pairs/099.json",
+      "prior_pair_sha256": "6a8a4236b3b78153ff306de0acd5bb14c7a4ede8084590622526c581063667ed",
+      "standalone_learned_seconds": 0.056300299998838454,
+      "standalone_pi_seconds": 0.07941379997646436
+    },
+    {
+      "canonical_sha256": "b3424051775dca7f24800aa4e703e24a705d0777e0fd1e2da199fee9da9bc1f6",
+      "cohort": "fresh_holdout",
+      "instance_id": "Catanzaro__Tabela4__datA2"
+    },
+    {
+      "canonical_sha256": "6db64b4d85709ebeab505bd40db413f2c2e9a656b7785b1fa6fb1b634e7d4775",
+      "cohort": "fresh_holdout",
+      "instance_id": "Crama__Tabela4__s1n010"
+    },
+    {
+      "canonical_sha256": "a92786c4c88b7156ce82aa2d403058420d32116f1bb628220335b0678635fd44",
+      "cohort": "fresh_holdout",
+      "instance_id": "Yanasse__Tabela5__L4-6"
+    },
+    {
+      "canonical_sha256": "7b5385d00535e1a527d13c71a66149857618ff7d6258a3ec15e98077a96061dd",
+      "cohort": "fresh_holdout",
+      "instance_id": "Crama__Tabela4__s1n006"
+    },
+    {
+      "canonical_sha256": "36cada477bbebc665ff5a440cd59ce096e24deff158fcca83337bb42df8e7b15",
+      "cohort": "fresh_holdout",
+      "instance_id": "Catanzaro__Tabela4__datB1"
+    },
+    {
+      "canonical_sha256": "eaea9e2a8edb746ce4936930c68466de3a62c30a77513b3376e5f64fcf655cb6",
+      "cohort": "fresh_holdout",
+      "instance_id": "Crama__Tabela4__s2n007"
+    },
+    {
+      "canonical_sha256": "c519f52398c32add2c1d25baeaf06daf8daa04ff93823f6006d61ff353372579",
+      "cohort": "fresh_holdout",
+      "instance_id": "Yanasse__Tabela3__L17-6"
+    },
+    {
+      "canonical_sha256": "1836ceaa602e85996064d6c80b15d8a1f52579f4f711bf358df3e0187835d3e8",
+      "cohort": "fresh_holdout",
+      "instance_id": "Catanzaro__Tabela3__datB4"
+    },
+    {
+      "canonical_sha256": "81ea8bab21c1c75aa1c0084ebc54615d5b7b2594f3c071c1f112c0c123fbcf7b",
+      "cohort": "fresh_holdout",
+      "instance_id": "Yanasse__Tabela4__L2-5"
+    },
+    {
+      "canonical_sha256": "429477a774c1d52230daee68f88528747359a95b4af533baec9d65e5f3dfa401",
+      "cohort": "fresh_holdout",
+      "instance_id": "Yanasse__Tabela4__L15-6"
+    },
+    {
+      "canonical_sha256": "303a22aac274f6336369a852d50bd4e5a0b6d8ae3e21cab0a33888d23f94cde3",
+      "cohort": "fresh_holdout",
+      "instance_id": "Yanasse__Tabela4__L16-5"
+    },
+    {
+      "canonical_sha256": "4023f3affa938bf988ac120feff646b9e96cc35d5e540a86e23373499a7045eb",
+      "cohort": "fresh_holdout",
+      "instance_id": "Yanasse__Tabela4__L13-6"
+    },
+    {
+      "canonical_sha256": "d404f848db671927168482a096738bf68698d7225be3c83d5f100685dc11cafa",
+      "cohort": "fresh_holdout",
+      "instance_id": "Yanasse__Tabela4__L22-9"
+    },
+    {
+      "canonical_sha256": "b5142181c18ca9ef9089bc7a4076ab801c868764e7bca3d78823313a0af68dc5",
+      "cohort": "fresh_holdout",
+      "instance_id": "Yanasse__Tabela4__L26-5"
+    },
+    {
+      "canonical_sha256": "4e8635db501f15c354f746e3af38bc54af179faeae3607fbdae632340f8fe4ce",
+      "cohort": "fresh_holdout",
+      "instance_id": "Yanasse__Tabela4__L24-1"
+    },
+    {
+      "canonical_sha256": "7a0124a7da6a9bedd67421975127c5f0628e252aa3351cb0f097452890c07852",
+      "cohort": "fresh_holdout",
+      "instance_id": "Yanasse__Tabela4__L24-8"
+    }
+  ],
+  "fresh_final_cap": 30.0,
+  "fresh_preprocess_cap": 30.0,
+  "historical_final_cap": 60.0,
+  "holdout_seed": 42,
+  "holdouts_per_size": 4,
+  "memory_limit_bytes": 8589934592,
+  "model": {
+    "method": "mlp",
+    "path": "PI-B&B/results/pi_depth1_students_expanded_v1/models/mlp.sspmodel",
+    "sha256": "3a46ccc64c7f3682ddf191cfd05eb4fa839dcfc3c3e0b14977f13ba1134b8b0c",
+    "validation_exact_minimum": 0.8110961796889998,
+    "validation_gain": -0.05975241709265362
+  },
+  "preprocessing": {
+    "HGS": "independent HGS, IGA scalar and partial trace",
+    "PE": "paper_ssp Engine",
+    "PE_first_candidate": "PE_INPUT_ORDER",
+    "PIH": "paper_ssp PI-H DFS",
+    "hgs": {
+      "closest": 3,
+      "elite": 10,
+      "no_improvement": 0,
+      "offspring_batch": 40,
+      "population": 20,
+      "seed": 42
+    },
+    "memo_limit": 10000000,
+    "source_sha256": {
+      "PI-B&B/src/diagnostic_json.hpp": "95cdd1c0051cf3a2d757d38967d96cce97a5cd9a68236aec3bc989d9458c0e4a",
+      "PI-B&B/src/instance.cpp": "1f42f28646314edbbf2184ad574015976ff4bbe1d2c73d56ad329a6af6a2bfec",
+      "PI-B&B/src/instance.hpp": "06d8007ae3c529c14efcc5c870f5d1c18ba051ce640244cf041aa865088e7341",
+      "PI-B&B/src/paper_ssp/core.hpp": "9b9dd64f6a713723bfa381f05e966b612802e0995f7c3d8e3d8f378bd828a05f",
+      "router/native/cbb.hpp": "8946139f2b010af7ddc55d5326a98e3062de4b7a324ab48be462986763d58ba6",
+      "router/native/enriched_hgs.hpp": "72d0de2b7e42fa2a30db18b7b75a9cc05182189ec24cd17b4a3bacd2aa60440c",
+      "router/native/main.cpp": "343ba1dfd8dd34cb40258e3eff1bf74e5ef92ee44c6842de9779c055bad444e1",
+      "router/run_cbb.py": "c5f0b398a0dcd122d0b08c6869a3ed33afdb5c589ad279ad1acb5f08551f1550"
+    },
+    "t_max": 0.001
+  },
+  "previous_cbb_manifest_sha256": "ba3a8ce5422bae2cec68c276270783d853dd7271ce0e95611d43a2a4e0df60f9",
+  "standalone_benchmark_sha256": "552b7af0ae6f37174d4deee54216605482af4e261f7ef8acc238df1a4e06a822",
+  "worker_sha256": "351b3f050959f3167bc434b8094a757964bdb700819f00f9f57d248601a83554"
+}

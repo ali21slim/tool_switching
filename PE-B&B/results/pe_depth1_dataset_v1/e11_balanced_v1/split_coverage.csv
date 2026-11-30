@@ -1,0 +1,5 @@
+split,frozen_originals,pe_originals,pe_fingerprints,pe_states,production_states
+test,100,0,0,0,0
+train,472,305,305,8219,8219
+train_extension,0,566,566,52375,52375
+validation,102,0,0,0,0

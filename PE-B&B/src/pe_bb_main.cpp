@@ -1,4 +1,5 @@
 #include "pe_bb.hpp"
+#include "pe_students.hpp"
 #include "diagnostic_json.hpp"
 
 #include <atomic>
@@ -58,6 +59,8 @@ int main() {
     std::signal(SIGINT, interrupt);
     pe::Result result;
     pe::Options options;
+    pe::students::Accounting student_stats;
+    std::string branching = "pe";
     try {
         std::string line;
         std::getline(std::cin, line);
@@ -82,11 +85,53 @@ int main() {
             const auto& input = request.at("incumbent");
             initial = pe::Incumbent{diagnostic_json::ints(input.at("sequence")), objective(input.at("objective"))};
         }
-        result = pe::Solver(load_instance(request.at("instance").s())).solve(options, initial);
+        const pe::Solver solver(load_instance(request.at("instance").s()));
+        if (request.o.count("branching_policy")) branching = request.at("branching_policy").s();
+        std::unique_ptr<pe::students::Predictor> model;
+        if (branching != "pe") {
+            const auto start = paper_ssp::depth1::Clock::now();
+            model = std::make_unique<pe::students::Predictor>(branching, request.at("model_path").s(),
+                                                             pe::students::names);
+            student_stats.setup_seconds = paper_ssp::depth1::seconds(start);
+            options.child_order = [&](const pe::Snapshot& state) {
+                return pe::students::order(*model, student_stats, solver, state);
+            };
+        }
+        if (request.o.count("validation_states")) {
+            using namespace paper_ssp;
+            J output = J::array();
+            for (const auto& row : request.at("validation_states").a) {
+                pe::CandidateFeatures features;
+                const auto state = solver.restore(diagnostic_json::ints(row.at("prefix")),
+                    {diagnostic_json::ints(row.at("incumbent_witness")), objective(row.at("incumbent_objective"))},
+                    diagnostic_json::ints(row.at("reference_order")), options.dominance, &features);
+                const auto matrix = pe::students::matrix(features);
+                const int baseline = state.remaining().front();
+                J item = J::object({{"remaining", diagnostic_json::ints(state.remaining())},
+                                    {"features", mlp::matrix_json(matrix)}, {"chosen", baseline}});
+                if (model) {
+                    const auto scores = model->scores(matrix);
+                    item["scores"] = mlp::vector_json(scores);
+                    item["chosen"] = students::select(state.remaining(), scores, baseline, model->higher());
+                }
+                output.a.push_back(std::move(item));
+            }
+            std::cout << J::object({{"states", std::move(output)}, {"status", "COMPLETE"}}).dump() << '\n';
+            return 0;
+        }
+        result = solver.solve(options, initial);
     } catch (const std::exception& error) {
         result.error = error.what();
     }
-    std::cout << encode(result, options.profile).dump() << '\n';
+    auto output = encode(result, options.profile);
+    output["branching_policy"] = branching;
+    if (branching != "pe") {
+        output["feature_seconds"] = real(student_stats.feature_seconds);
+        output["inference_seconds"] = real(student_stats.inference_seconds);
+        output["model_load_setup_seconds"] = real(student_stats.setup_seconds);
+        output["scored_decisions"] = student_stats.scored_nodes;
+    }
+    std::cout << output.dump() << '\n';
     if (result.status == pe::Status::Proven) return 0;
     return result.status == pe::Status::Error ? 4 : 2;
 }

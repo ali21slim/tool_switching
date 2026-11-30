@@ -15,7 +15,7 @@ import unittest
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
-SPEC = importlib.util.spec_from_file_location("pe_expanded_cli", ROOT / "scripts/run_pe_depth1_expanded.py")
+SPEC = importlib.util.spec_from_file_location("pe_expanded_cli", ROOT / "PE-B&B/scripts/run_pe_depth1_expanded.py")
 cli = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(cli)
 
@@ -107,6 +107,24 @@ class EnrollmentAndScheduling(unittest.TestCase):
             with self.assertRaises(data.shared.BudgetExpired):
                 budget.check()
 
+    def test_pi_tool_discovery_precedes_path_lookup(self):
+        called = []
+        def prepare():
+            called.append("prepare")
+        def which(name, **kwargs):
+            self.assertEqual(called, ["prepare"])
+            return f"found/{name}"
+        with patch.object(cli.a1, "tools_env", side_effect=prepare), patch.object(cli.shutil, "which", side_effect=which):
+            self.assertEqual(cli.discover_tools(), ("found/cmake", "found/g++"))
+
+    def test_invocation_budget_reopens_exhausted_campaign(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "budget.json"
+            data.shared.durable_save(path, dict(limit_s=100., charged_s=100., active=False))
+            budget = Budget(path, 200., began=1000., reserve=20., per_invocation=True)
+            self.assertEqual((budget.base, budget.limit, budget.deadline, budget.work_deadline),
+                             (100., 300., 1200., 1180.))
+
     def test_roster_and_copy_paste_dry_run(self):
         names = lambda split: {row["fingerprint"] for row in roster(split)["parents"]}
         train, validation, test = map(names, ("train", "validation", "test"))
@@ -116,7 +134,7 @@ class EnrollmentAndScheduling(unittest.TestCase):
         self.assertTrue(any(row["catalog_split"] != "train" for row in selected["parents"]))
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "empty"
-            process = subprocess.run([sys.executable, str(ROOT / "scripts/run_pe_depth1_expanded.py"),
+            process = subprocess.run([sys.executable, str(ROOT / "PE-B&B/scripts/run_pe_depth1_expanded.py"),
                 "--split", "train", "--trajectory-source", "original_order", "--max-wall-hours", "15",
                 "--workers", "0", "--vector-cap-r4-9", "5", "--vector-cap-r10-13", "60",
                 "--output-dir", str(out), "--dry-run"], check=True, capture_output=True, text=True, timeout=20)
@@ -207,7 +225,7 @@ class SyntheticNativeCampaign(unittest.TestCase):
         if os.name == "nt":
             self.assertGreater(row["native_search_cpu_cycles"], 0)
             self.assertNotEqual(row["native_search_cpu_s"], 0)
-        resumed = self.run_fixture(["--resume", "--vector-cap-r4-9", "1"])
+        resumed = self.run_fixture(["--vector-cap-r4-9", "1"])
         self.assertEqual(resumed.valid[key], row)
         self.assertEqual(len(resumed.records[campaign.CENSORED]), 1)
         complete, attempts, exclusions = defaultdict(list), [], []

@@ -1,0 +1,21 @@
+{
+  "cpu": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+  "cuda_available": false,
+  "executable": "C:\\Users\\aliab\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+  "libraries": {
+    "joblib": "1.4.2",
+    "numpy": "2.1.3",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.15.1",
+    "torch": "2.6.0",
+    "xgboost": "3.2.0"
+  },
+  "logical_cpus": 12,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+  "seed": 42,
+  "solver_threads": 1,
+  "torch_device": "cpu",
+  "torch_interop_threads": 1,
+  "torch_threads": 1
+}

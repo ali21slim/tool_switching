@@ -1,0 +1,323 @@
+[
+  {
+    "MST_evals": 2,
+    "PI_first_job": 2,
+    "bound_evals": 1,
+    "branching_decisions": 0,
+    "branching_policy": "pi",
+    "cache_hits": 0,
+    "dominance5": 0,
+    "dominance6": 0,
+    "elapsed_seconds": 0.000298,
+    "exact": true,
+    "feature_seconds": 0,
+    "heuristic_fathoms": 0,
+    "hgs_seed": 42,
+    "inference_seconds": 0,
+    "initial_objective": 0,
+    "instance": "zero_switch.ssp",
+    "label_states": 0,
+    "method": "pi",
+    "mode": "paper_pi",
+    "model_load_setup_seconds": 0,
+    "objective": 0,
+    "optimal_order": [
+      0,
+      1,
+      2
+    ],
+    "original_n": 3,
+    "original_seed": [
+      0,
+      1
+    ],
+    "prefix": [
+      0,
+      1
+    ],
+    "proven_optimal": true,
+    "prunes": 0,
+    "remaining_n": 1,
+    "scored_decisions": 0,
+    "seconds": 0.027158299984876066,
+    "seed": [
+      0,
+      1
+    ],
+    "solver_wall_seconds": 0.017022,
+    "status": "COMPLETE",
+    "termination_reason": "PROVEN_OPTIMAL",
+    "tree_nodes": 0,
+    "unique_DP_states": 0
+  },
+  {
+    "MST_evals": 2,
+    "PI_first_job": 2,
+    "bound_evals": 1,
+    "branching_decisions": 0,
+    "branching_policy": "xgboost",
+    "cache_hits": 0,
+    "dominance5": 0,
+    "dominance6": 0,
+    "elapsed_seconds": 0.000804,
+    "exact": true,
+    "feature_seconds": 0,
+    "heuristic_fathoms": 0,
+    "hgs_seed": 42,
+    "inference_seconds": 0,
+    "initial_objective": 0,
+    "instance": "zero_switch.ssp",
+    "label_states": 0,
+    "method": "xgboost",
+    "mode": "paper_pi",
+    "model_load_setup_seconds": 0.0005352,
+    "objective": 0,
+    "optimal_order": [
+      0,
+      1,
+      2
+    ],
+    "original_n": 3,
+    "original_seed": [
+      0,
+      1
+    ],
+    "prefix": [
+      0,
+      1
+    ],
+    "proven_optimal": true,
+    "prunes": 0,
+    "remaining_n": 1,
+    "scored_decisions": 0,
+    "seconds": 0.017461799958255142,
+    "seed": [
+      0,
+      1
+    ],
+    "solver_wall_seconds": 0.0012104,
+    "status": "COMPLETE",
+    "termination_reason": "PROVEN_OPTIMAL",
+    "tree_nodes": 0,
+    "unique_DP_states": 0
+  },
+  {
+    "MST_evals": 2,
+    "PI_first_job": 2,
+    "bound_evals": 1,
+    "branching_decisions": 0,
+    "branching_policy": "mlp",
+    "cache_hits": 0,
+    "dominance5": 0,
+    "dominance6": 0,
+    "elapsed_seconds": 0.000535,
+    "exact": true,
+    "feature_seconds": 0,
+    "heuristic_fathoms": 0,
+    "hgs_seed": 42,
+    "inference_seconds": 0,
+    "initial_objective": 0,
+    "instance": "zero_switch.ssp",
+    "label_states": 0,
+    "method": "mlp",
+    "mode": "paper_pi",
+    "model_load_setup_seconds": 0.0002461,
+    "objective": 0,
+    "optimal_order": [
+      0,
+      1,
+      2
+    ],
+    "original_n": 3,
+    "original_seed": [
+      0,
+      1
+    ],
+    "prefix": [
+      0,
+      1
+    ],
+    "proven_optimal": true,
+    "prunes": 0,
+    "remaining_n": 1,
+    "scored_decisions": 0,
+    "seconds": 0.018529199995100498,
+    "seed": [
+      0,
+      1
+    ],
+    "solver_wall_seconds": 0.0010128,
+    "status": "COMPLETE",
+    "termination_reason": "PROVEN_OPTIMAL",
+    "tree_nodes": 0,
+    "unique_DP_states": 0
+  },
+  {
+    "MST_evals": 605,
+    "PI_first_job": 3,
+    "bound_evals": 188,
+    "branching_decisions": 38,
+    "branching_policy": "pi",
+    "cache_hits": 1,
+    "dominance5": 0,
+    "dominance6": 0,
+    "elapsed_seconds": 0.021362,
+    "exact": true,
+    "feature_seconds": 0,
+    "heuristic_fathoms": 0,
+    "hgs_seed": 42,
+    "inference_seconds": 0,
+    "initial_objective": 16,
+    "instance": "L1-5.ssp",
+    "label_states": 0,
+    "method": "pi",
+    "mode": "paper_pi",
+    "model_load_setup_seconds": 0,
+    "objective": 11,
+    "optimal_order": [
+      6,
+      7,
+      2,
+      5,
+      3,
+      0,
+      4,
+      1
+    ],
+    "original_n": 8,
+    "original_seed": [
+      0,
+      1
+    ],
+    "prefix": [
+      0,
+      1
+    ],
+    "proven_optimal": true,
+    "prunes": 150,
+    "remaining_n": 6,
+    "scored_decisions": 0,
+    "seconds": 0.03716860001441091,
+    "seed": [
+      0,
+      1
+    ],
+    "solver_wall_seconds": 0.0217469,
+    "status": "COMPLETE",
+    "termination_reason": "PROVEN_OPTIMAL",
+    "tree_nodes": 228,
+    "unique_DP_states": 0
+  },
+  {
+    "MST_evals": 281,
+    "PI_first_job": 3,
+    "bound_evals": 82,
+    "branching_decisions": 17,
+    "branching_policy": "xgboost",
+    "cache_hits": 1,
+    "dominance5": 0,
+    "dominance6": 0,
+    "elapsed_seconds": 0.014744,
+    "exact": true,
+    "feature_seconds": 0.0009678,
+    "heuristic_fathoms": 0,
+    "hgs_seed": 42,
+    "inference_seconds": 0.0002369,
+    "initial_objective": 16,
+    "instance": "L1-5.ssp",
+    "label_states": 0,
+    "method": "xgboost",
+    "mode": "paper_pi",
+    "model_load_setup_seconds": 0.0003794,
+    "objective": 11,
+    "optimal_order": [
+      6,
+      5,
+      2,
+      7,
+      3,
+      0,
+      4,
+      1
+    ],
+    "original_n": 8,
+    "original_seed": [
+      0,
+      1
+    ],
+    "prefix": [
+      0,
+      1
+    ],
+    "proven_optimal": true,
+    "prunes": 65,
+    "remaining_n": 6,
+    "scored_decisions": 15,
+    "seconds": 0.02768100000685081,
+    "seed": [
+      0,
+      1
+    ],
+    "solver_wall_seconds": 0.0150528,
+    "status": "COMPLETE",
+    "termination_reason": "PROVEN_OPTIMAL",
+    "tree_nodes": 98,
+    "unique_DP_states": 0
+  },
+  {
+    "MST_evals": 261,
+    "PI_first_job": 3,
+    "bound_evals": 77,
+    "branching_decisions": 16,
+    "branching_policy": "mlp",
+    "cache_hits": 1,
+    "dominance5": 0,
+    "dominance6": 0,
+    "elapsed_seconds": 0.015813,
+    "exact": true,
+    "feature_seconds": 0.0012186,
+    "heuristic_fathoms": 0,
+    "hgs_seed": 42,
+    "inference_seconds": 0.0001485,
+    "initial_objective": 16,
+    "instance": "L1-5.ssp",
+    "label_states": 0,
+    "method": "mlp",
+    "mode": "paper_pi",
+    "model_load_setup_seconds": 0.0002714,
+    "objective": 11,
+    "optimal_order": [
+      6,
+      5,
+      2,
+      3,
+      7,
+      0,
+      4,
+      1
+    ],
+    "original_n": 8,
+    "original_seed": [
+      0,
+      1
+    ],
+    "prefix": [
+      0,
+      1
+    ],
+    "proven_optimal": true,
+    "prunes": 61,
+    "remaining_n": 6,
+    "scored_decisions": 14,
+    "seconds": 0.03476740000769496,
+    "seed": [
+      0,
+      1
+    ],
+    "solver_wall_seconds": 0.0163658,
+    "status": "COMPLETE",
+    "termination_reason": "PROVEN_OPTIMAL",
+    "tree_nodes": 93,
+    "unique_DP_states": 0
+  }
+]

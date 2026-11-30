@@ -1,6 +1,7 @@
 """Durable balanced dispatch for the existing PE collector and evaluator."""
 from collections import Counter, defaultdict
 import time
+import sys
 import uuid
 
 import pe_depth1_data as data
@@ -189,11 +190,13 @@ def finalize(store, begin, events, reason, wall, invocation):
     rows = defaultdict(list)
     error = next((event["error"] for event in events if event["event"] == "error"), None)
     end = dict(event="end", mode=mode, operation_id=op, r=r, invocation_id=invocation,
-               original_instance_id=parent["parent_id"], worker_s=wall, reason=reason, terminal=False)
+               original_instance_id=parent["parent_id"], worker_s=wall, reason=reason, terminal=False,
+               reserved_cap_s=begin["cap_s"])
     if error:
         end["error"] = error
     if mode == "collect":
         end["search_seconds"] = begin["request"]["search_seconds"]
+        end["after_visit"] = begin["request"].get("after_visit", 0)
         end["depths"] = begin["request"]["remaining_sizes"]
         collection = next((event for event in events if event["event"] == "collection"), None)
         if collection:
@@ -217,7 +220,9 @@ def finalize(store, begin, events, reason, wall, invocation):
                 rows[QUARANTINE].append(dict(state_id=row["state_id"], reason="INVALID_SNAPSHOT",
                                              observation=row, error=str(exc)))
             else:
-                if row["state_id"] in store.snapshots:
+                if row["state_id"] in getattr(store, "external_keys", set()):
+                    rows[QUARANTINE].append(dict(state_id=row["state_id"], reason="DUPLICATE_LEGACY_CAPTURE"))
+                elif row["state_id"] in store.snapshots:
                     rows[QUARANTINE].append(dict(state_id=row["state_id"], reason="DUPLICATE_CAPTURE"))
                 else:
                     rows[SNAPSHOTS].append(row)
@@ -280,19 +285,34 @@ def run(store, scheduler, budget, args, invocation, build):
     for begin in list(store.active.values()):
         finalize(store, begin, shared.read_events(worker_directory(store, begin["operation_id"]) / "stdout.jsonl"),
                  "CONTROLLER_INTERRUPTED", None, invocation)
-    scheduler = Scheduler(scheduler.parents, store, scheduler.quotas, scheduler.caps, scheduler.retry_censored)
+    balanced = hasattr(scheduler, "rebuild")
+    scheduler = scheduler.rebuild() if balanced else Scheduler(scheduler.parents, store, scheduler.quotas, scheduler.caps, scheduler.retry_censored)
     active = {}
     queue_times = {key: budget.clock() for key in store.snapshots if key not in store.complete_keys}
     stop = "INTERRUPTED"
+    next_progress = budget.clock()
     try:
         while True:
             budget.tick()
+            now = budget.clock()
+            if now >= next_progress:
+                depths = scheduler.counts() if balanced else Counter(row["r"] for row in store.valid.values())
+                buckets = " ".join(f"r{r}={depths[r]}" for r in sorted(scheduler.quotas))
+                print(f"[PE] elapsed={now-budget.start:.0f}s remaining={max(0.,budget.deadline-now):.0f}s "
+                      f"active={len(active)}/{args.workers + int(balanced)} valid={len(store.valid)} "
+                      f"censored={len(store.records[CENSORED])} snapshots={len(store.snapshots)} {buckets}"
+                      + (f" waterline={next(iter(scheduler.quotas.values()))}" if balanced else ""),
+                      file=sys.stderr, flush=True)
+                next_progress = now + getattr(args, "progress_seconds", 30.)
             for key, (begin, worker) in list(active.items()):
                 result = worker.poll()
                 if result is None:
                     continue
                 end = finalize(store, begin, result.events, result.reason, result.wall, invocation)
                 del active[key]
+                if balanced and (end.get("error") or end.get("collection", {}).get("status") == "ERROR"
+                                 or result.reason in {"PROCESS_ERROR", "MEMORY_LIMIT"}):
+                    raise RuntimeError(f"Native worker {begin['operation_id']} failed; inspect worker logs")
                 if begin["mode"] == "collect":
                     for depth in end["depths"]:
                         bucket = key, depth
@@ -304,7 +324,8 @@ def run(store, scheduler, budget, args, invocation, build):
             if budget.clock() >= budget.work_deadline:
                 stop = "TIME_BUDGET_REACHED"
                 break
-            pick = scheduler.pick(active) if len(active) < args.workers else None
+            pick = (scheduler.pick(active, args.workers) if balanced else
+                    scheduler.pick(active) if len(active) < args.workers else None)
             if pick is None:
                 if not active:
                     stop = "QUOTAS_MET" if scheduler.all_quotas_met() else "SOURCE_EXHAUSTED"
@@ -320,14 +341,18 @@ def run(store, scheduler, budget, args, invocation, build):
             keys, caps, queue_wait = [], {}, 0.
             if mode == "collect":
                 previous = store.collections.get((key, r), {})
-                seconds = previous.get("search_seconds", 1.)
+                seconds = previous.get("search_seconds", 5. if balanced else 1.)
                 if previous.get("collection", {}).get("status") in {"TIME_LIMIT", "NODE_LIMIT"}:
                     seconds *= 2
                 seconds = min(seconds, max(.001, budget.work_deadline - begun))
+                if balanced:
+                    seconds = min(seconds, max(.001, scheduler.parent_left(key) - .5))
                 cursor = max((row["snapshot"]["visit_index"] for row in store.by_bucket.get((key, r), {}).values()),
                              default=0)
+                if balanced:
+                    cursor = scheduler.cursor((key, r))
                 depths = [r]
-                if not previous and not cursor:
+                if not balanced and not previous and not cursor:
                     # Prime untouched depths in the same quota band during one published trajectory search.
                     low, high = (4, 9) if r < 10 else (10, 13) if r < 14 else (14, parent["n"])
                     depths += [other for other in range(low, min(high, parent["n"]) + 1)
@@ -343,6 +368,17 @@ def run(store, scheduler, budget, args, invocation, build):
                 request.update(candidate_seconds=seconds, expanded_timing=True, states=[
                     dict(state_id=row["state_id"], snapshot=row["snapshot"], seconds=seconds) for row in work])
                 cap = seconds * len(keys) + .5
+            if balanced:
+                cap = min(cap, scheduler.parent_left(key), budget.work_deadline - begun)
+                if cap <= .05:
+                    stop = "TIME_BUDGET_REACHED"
+                    break
+                if mode == "evaluate":
+                    seconds = min(seconds, max(.001, cap - min(.5, cap / 4)))
+                    request["candidate_seconds"] = seconds
+                    for state in request["states"]:
+                        state["seconds"] = seconds
+                    caps = dict.fromkeys(keys, seconds)
             op = uuid.uuid4().hex
             begin = dict(event="begin", mode=mode, operation_id=op, invocation_id=invocation, r=r,
                          parent=parent, original_instance_id=key, trajectory_id=trajectory_id(parent, 0), seed=0,
@@ -369,11 +405,13 @@ def run(store, scheduler, budget, args, invocation, build):
     finally:
         # Stop the whole worker set before committing any last output.
         budget.prepare_shutdown()
-        for _, worker in active.values():
+        stopped = {}
+        for key, (_, worker) in active.items():
             worker.stop()
+            stopped[key] = budget.clock()
         if not store.poisoned:
-            for begin, worker in active.values():
+            for key, (begin, worker) in active.items():
                 finalize(store, begin, shared.read_events(worker.output),
                          "GLOBAL_DEADLINE" if stop == "TIME_BUDGET_REACHED" else "CONTROLLER_INTERRUPTED",
-                         budget.clock() - worker.begun, invocation)
+                         stopped[key] - worker.begun, invocation)
     return stop

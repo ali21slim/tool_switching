@@ -295,7 +295,8 @@ def prepare(worker, instance, budget, config, cap=None, memory_bytes=None):
     return validate_snapshot(snapshot, instance, config), diagnostics
 
 
-def run_exact_from_snapshot(worker, snapshot, algorithm, cap, budget, instance, config, memory_bytes=None):
+def run_exact_from_snapshot(worker, snapshot, algorithm, cap, budget, instance, config, memory_bytes=None, *,
+                            student=None):
     validate_snapshot(snapshot, instance, config)
     if snapshot["status"] != "ROUTE_ELIGIBLE":
         raise ValueError("A preprocessing proof cannot be routed")
@@ -303,9 +304,10 @@ def run_exact_from_snapshot(worker, snapshot, algorithm, cap, budget, instance, 
         raise ValueError("Unknown exact algorithm")
     diagnostic = None
     try:
-        result, diagnostic = native_call(worker, budget, dict(mode="solve", instance=instance, snapshot=snapshot,
-                                                              algorithm=algorithm, final_cap=cap), cap=cap,
-                                          memory_bytes=memory_bytes)
+        request = dict(mode="solve", instance=instance, snapshot=snapshot, algorithm=algorithm, final_cap=cap)
+        if student is not None:
+            request.update(branching_policy=student["method"], model_path=str(student["path"]))
+        result, diagnostic = native_call(worker, budget, request, cap=cap, memory_bytes=memory_bytes)
     except targeted.BudgetExpired:
         result = dict(status="TIME_LIMIT", termination_reason="GLOBAL_DEADLINE" if not budget.left()
                       else "FINAL_STAGE_TIME_LIMIT")

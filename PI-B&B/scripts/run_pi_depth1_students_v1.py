@@ -180,14 +180,19 @@ def pairwise(rows, scaled):
     return np.concatenate((positive, -positive)), np.repeat([1, -1], len(positive)), np.tile(w, 2), len(matrices)
 
 
-def train_mlp(rows, scaler, torch):
+def make_mlp(torch, dimension):
     nn = torch.nn
-    model = nn.Sequential(nn.Linear(31, 64), nn.ReLU(), nn.Linear(64, 32), nn.ReLU(), nn.Linear(32, 1)).double()
+    return nn.Sequential(nn.Linear(dimension, 64), nn.ReLU(), nn.Linear(64, 32), nn.ReLU(), nn.Linear(32, 1)).double()
+
+
+def train_mlp(rows, scaler, torch):
+    dimension = scaler.n_features_in_
+    model = make_mlp(torch, dimension)
     optimizer = torch.optim.AdamW(model.parameters(), lr=.001, weight_decay=.0001)
     size = max(len(s.q) for subset in ("train", "validation") for s in rows[subset])
 
     def tensors(subset):
-        x = np.zeros((len(subset), size, 31), dtype=np.float64)
+        x = np.zeros((len(subset), size, dimension), dtype=np.float64)
         valid = np.zeros((len(subset), size), dtype=bool)
         best = valid.copy()
         offset = 0
@@ -250,11 +255,11 @@ def environment():
                 cuda_available=torch.cuda.is_available(), libraries=versions, seed=SEED)
 
 
-def portable_model(method, model, scaler, destination):
+def portable_model(method, model, scaler, destination, features=FEATURE_NAMES):
     """Write the compact little-endian v1 format consumed by students.hpp."""
     data = bytearray(b"SSPSTU1\0")
-    data += struct.pack("<II", METHODS.index(method) + 1, len(FEATURE_NAMES))
-    for name in FEATURE_NAMES:
+    data += struct.pack("<II", METHODS.index(method) + 1, len(features))
+    for name in features:
         encoded = name.encode("ascii")
         data += struct.pack("<I", len(encoded)) + encoded
 
@@ -341,12 +346,13 @@ def metrics(rows, choices):
                 pct_worse_than_pi=float(100 * np.mean(chosen > pi_costs)))
 
 
-def offline(splits, methods):
+def offline(splits, methods, *, destination=None, baseline="pi"):
+    destination = OUT if destination is None else destination
     output = []
     timings = {}
     for name in ("validation", "test"):
         states = splits[name]
-        choices = {"pi": [s.pi for s in states],
+        choices = {baseline: [s.pi for s in states],
                    "depth1_reference": [pick(s.remaining, s.pi, s.q, False) for s in states]}
         for method, (model, scaler) in methods.items():
             choices[method], seconds = actions(method, states, model, scaler)
@@ -359,11 +365,11 @@ def offline(splits, methods):
                          if lo <= len(s.q) <= hi and (family == "all" or family == s.family)]
                     output.append(dict(method=method, split=name, remaining_bin=band, family=family,
                                        **metrics([states[k] for k in i], [predictions[k] for k in i])))
-    csv_save(OUT / "offline_metrics.csv", output)
-    save(OUT / "offline_prediction_seconds.json", timings)
+    csv_save(destination / "offline_metrics.csv", output)
+    save(destination / "offline_prediction_seconds.json", timings)
 
 
-def train(splits, data_meta):
+def train(splits, data_meta, *, destination=None, methods=METHODS, baseline="pi"):
     import joblib
     import torch
     from sklearn.ensemble import ExtraTreesRegressor
@@ -376,10 +382,12 @@ def train(splits, data_meta):
     torch.set_num_threads(1)
     torch.set_num_interop_threads(1)
     torch.use_deterministic_algorithms(True)
-    models = OUT / "models"
+    destination = OUT if destination is None else destination
+    features = data_meta["feature_names"]
+    models = destination / "models"
     models.mkdir(parents=True, exist_ok=True)
-    save(OUT / "data_manifest.json", data_meta)
-    save(OUT / "environment.json", environment())
+    save(destination / "data_manifest.json", data_meta)
+    save(destination / "environment.json", environment())
     print("Frozen E11 input verified:", data_meta["split_counts"], flush=True)
     flat_started = time.perf_counter()
     xtr, qtr = flat(splits["train"])
@@ -387,10 +395,10 @@ def train(splits, data_meta):
     scaler = StandardScaler().fit(xtr)
     ytr, yva = np.log1p(qtr), np.log1p(qva)
     data_meta["shared_training_preparation_seconds"] = time.perf_counter() - flat_started
-    save(OUT / "data_manifest.json", data_meta)
+    save(destination / "data_manifest.json", data_meta)
     fitted = {}
     failures = {}
-    for method in METHODS:
+    for method in methods:
         start = time.perf_counter()
         print(f"Training {method}", flush=True)
         params = {}
@@ -426,13 +434,13 @@ def train(splits, data_meta):
                     # Use deterministic estimator order to reproduce native prediction sums.
                     model.n_jobs = 1
                 else:
-                    params = dict(layers=[31, 64, 32, 1], activation="ReLU", optimizer="AdamW",
+                    params = dict(layers=[len(features), 64, 32, 1], activation="ReLU", optimizer="AdamW",
                                   learning_rate=.001, weight_decay=.0001, batch_states=128,
                                   max_epochs=100, patience=10, dtype="float64", seed=SEED)
                     model, history, best_epoch = train_mlp(splits, scaler, torch)
                     params["best_epoch"] = best_epoch
             train_seconds = time.perf_counter() - start
-            portable_model(method, model, own_scaler, models / f"{method}.sspmodel")
+            portable_model(method, model, own_scaler, models / f"{method}.sspmodel", features)
             if method == "mlp":
                 torch.save(model.state_dict(), models / "mlp.pt")
                 joblib.dump(own_scaler, models / "mlp_scaler.joblib")
@@ -441,7 +449,7 @@ def train(splits, data_meta):
             summary = dict(seed=SEED, parameters=params, training_wall_seconds=train_seconds,
                            warnings=[str(w.message) for w in warned],
                            direction="higher" if method in ("svmrank", "mlp") else "lower",
-                           feature_names=FEATURE_NAMES, portable_sha256=a1.sha(models / f"{method}.sspmodel"),
+                           feature_names=features, portable_sha256=a1.sha(models / f"{method}.sspmodel"),
                            history=history, train_only_standard_scaling=own_scaler is not None)
             if method == "svmrank":
                 summary["intercept"] = False
@@ -449,31 +457,33 @@ def train(splits, data_meta):
                 selected, seconds = actions(method, splits[name], model, own_scaler)
                 summary[name] = metrics(splits[name], selected)
                 summary[name]["prediction_seconds"] = seconds
-            save(OUT / f"training_{method}.json", summary)
+            save(destination / f"training_{method}.json", summary)
             fitted[method] = model, own_scaler
             print(f"{method} trained in {train_seconds:.3f}s", flush=True)
         except (ImportError, OSError) as error:
             failures[method] = f"{type(error).__name__}: {error}"
             print(f"{method} unavailable: {failures[method]}", flush=True)
-    save(OUT / "training_failures.json", failures)
-    offline(splits, fitted)
+    save(destination / "training_failures.json", failures)
+    offline(splits, fitted, destination=destination, baseline=baseline)
+    return failures
 
 
-def load_models():
+def load_models(*, destination=None, methods=METHODS):
     import joblib
     import torch
     torch.set_num_threads(1)
-    locations = OUT / "models"
+    destination = OUT if destination is None else destination
+    locations = destination / "models"
     result = {}
-    for method in METHODS:
+    for method in methods:
         artifact = locations / f"{method}.sspmodel"
-        if not (OUT / f"training_{method}.json").exists():
+        if not (destination / f"training_{method}.json").exists():
             continue
-        if a1.read(OUT / f"training_{method}.json")["portable_sha256"] != a1.sha(artifact):
+        info = a1.read(destination / f"training_{method}.json")
+        if info["portable_sha256"] != a1.sha(artifact):
             raise ValueError(f"Frozen portable model hash mismatch for {method}")
         if method == "mlp":
-            nn = torch.nn
-            model = nn.Sequential(nn.Linear(31, 64), nn.ReLU(), nn.Linear(64, 32), nn.ReLU(), nn.Linear(32, 1)).double()
+            model = make_mlp(torch, len(info["feature_names"]))
             model.load_state_dict(torch.load(locations / "mlp.pt", weights_only=True))
             result[method] = model.eval(), joblib.load(locations / "mlp_scaler.joblib")
         elif method == "xgboost":
@@ -505,10 +515,11 @@ def build_solver():
     raise RuntimeError("Release ssp_paper binary is missing")
 
 
-def native(binary, mode, instance, method, **extra):
+def native(binary, mode, instance, method, *, destination=None, **extra):
     request = dict(mode=mode, instance=str(instance), branching_policy=method, **extra)
     if method != "pi":
-        request["model_path"] = str(OUT / "models" / f"{method}.sspmodel")
+        destination = OUT if destination is None else destination
+        request["model_path"] = str(destination / "models" / f"{method}.sspmodel")
     payload = json.dumps(request) + "\n"
     start = time.perf_counter()
     execution = subprocess.run([str(binary)], input=payload, encoding="utf-8", capture_output=True, cwd=ROOT)
@@ -527,7 +538,8 @@ def catalog_instances():
         return {item["instance_id"]: item for item in csv.DictReader(stream)}
 
 
-def compare_native(binary, splits, catalog, models):
+def compare_native(binary, splits, catalog, models, *, destination=None):
+    destination = OUT if destination is None else destination
     sample = []
     for r in range(2, 14):
         rows = [s for name in ("validation", "train") for s in splits[name] if len(s.q) == r]
@@ -547,7 +559,7 @@ def compare_native(binary, splits, catalog, models):
         confirmed_states = 0
         for parent, rows in by_parent.items():
             response, _ = native(binary, "student_validate", ROOT / catalog[parent]["normalized_path"],
-                                 method, states=[s.prefix for s in rows])
+                                 method, destination=destination, states=[s.prefix for s in rows])
             if (response.get("status") != "COMPLETE" or len(response.get("states", [])) != len(rows)
                     or response.get("synthetic_ties") != [5, 5, 5, 5, 5]):
                 raise RuntimeError(f"Native parity failed for {method}/{parent}: {response.get('error')}")
@@ -586,11 +598,12 @@ def compare_native(binary, splits, catalog, models):
                                exact_best_score_tie_states=score_tie_states if method in models else None,
                                synthetic_tie_checks=5)
         print(f"{method} native parity passed on {confirmed_states} saved states", flush=True)
-    save(OUT / "native_parity.json", dict(methods=records, remaining_counts=dict(Counter(len(s.q) for s in sample)),
+    save(destination / "native_parity.json", dict(methods=records, remaining_counts=dict(Counter(len(s.q) for s in sample)),
                                         state_ids=[s.key for s in sample]))
 
 
-def small_solver_checks(binary, catalog, splits, models):
+def small_solver_checks(binary, catalog, splits, models, *, destination=None):
+    destination = OUT if destination is None else destination
     methods = ("pi", *models)
     fixture = ROOT / "tests/fixtures/zero_switch.ssp"
     # A nontrivial small archived original is certified here by the existing exhaustive solver mode.
@@ -602,7 +615,7 @@ def small_solver_checks(binary, catalog, splits, models):
     checks = []
     for path, optimum in [(fixture, 0), (branching, certificate["objective"])]:
         for method in methods:
-            result, elapsed = native(binary, "paper_pi", path, method)
+            result, elapsed = native(binary, "paper_pi", path, method, destination=destination)
             if not result.get("proven_optimal") or result.get("objective") != optimum:
                 raise ValueError(f"Small known optimum failure for {method}/{path.name}: {result}")
             if method == "pi" and (result["feature_seconds"] or result["inference_seconds"] or result["scored_decisions"]):
@@ -610,7 +623,7 @@ def small_solver_checks(binary, catalog, splits, models):
             if method != "pi" and path == branching and not result["scored_decisions"]:
                 raise ValueError(f"Small instance did not exercise {method} inference")
             checks.append(dict(instance=path.name, method=method, seconds=elapsed, **result))
-    save(OUT / "small_solver_checks.json", checks)
+    save(destination / "small_solver_checks.json", checks)
 
 
 SOLVER_LIMIT_SECONDS = 900.0  # Engine::seconds for ordinary paper_pi.
@@ -657,8 +670,8 @@ def read_csv(path):
         return list(csv.DictReader(stream))
 
 
-def run_round(binary, parents, methods, round_number, existing):
-    path = OUT / "solver_results.csv"
+def run_round(binary, parents, methods, round_number, existing, *, destination=None, run_one=solver_row):
+    path = (OUT if destination is None else destination) / "solver_results.csv"
     keys = {(int(row["round"]), row["original_instance_id"], row["method"]) for row in existing}
     with path.open("a", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, BENCHMARK_FIELDS)
@@ -670,7 +683,7 @@ def run_round(binary, parents, methods, round_number, existing):
                 key = (round_number, parent["instance_id"], method)
                 if key in keys:
                     continue
-                row = solver_row(binary, parent, method, round_number)
+                row = run_one(binary, parent, method, round_number)
                 writer.writerow(row)
                 stream.flush()
                 existing.append({k: str(v) if v is not None else "" for k, v in row.items()})
@@ -718,10 +731,10 @@ def benchmark():
     report()
 
 
-def paired_summary(rows):
-    base = {(r["round"], r["original_instance_id"]): r for r in rows if r["method"] == "pi"}
+def paired_summary(rows, *, baseline="pi", methods=METHODS):
+    base = {(r["round"], r["original_instance_id"]): r for r in rows if r["method"] == baseline}
     output = []
-    for method in ("pi", *METHODS):
+    for method in (baseline, *methods):
         chosen = [r for r in rows if r["method"] == method]
         if not chosen:
             continue

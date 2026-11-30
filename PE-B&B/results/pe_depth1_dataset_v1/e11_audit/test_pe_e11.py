@@ -92,6 +92,30 @@ class ArchiveTests(unittest.TestCase):
         self.assertIs(coalesce([a, dict(a, source="second")]), a)
         self.assertIsNone(coalesce([a, dict(a, payload="b")]))
 
+    def test_balanced_union_rejects_unlisted_states_and_archive_changes(self):
+        legacy, balanced = Path("legacy"), Path("balanced")
+        ledger = "commit_ledger.json"
+        hashes = {
+            legacy / "manifest.json": {"sha256": "historical-manifest"},
+            legacy / ledger: {"sha256": "historical-ledger"},
+            legacy / audit.COMPLETE: {"sha256": "historical-stream"},
+            balanced / ledger: {"sha256": "balanced-ledger"},
+        }
+        union = dict(total_unique=2, legacy=dict(
+            archive_manifest_sha256="historical-manifest", ledger_sha256="historical-ledger",
+            stream_sha256={audit.COMPLETE: "historical-stream"}, eligible_state_ids=["older"],
+            eligible_count=1, original_count=2, excluded_by_pi_restrictions=1),
+            new=dict(ledger_sha256="balanced-ledger", eligible_state_ids=["newer"]))
+        keys = {legacy: {"older"}, balanced: {"newer"}}
+        census = {legacy: {"committed_complete_rows": 2}}
+        audit.reconcile_balanced_union(balanced, legacy, union, hashes, keys, census)
+        with self.assertRaisesRegex(ValueError, "Verified states"):
+            audit.reconcile_balanced_union(balanced, legacy, union, hashes,
+                                           keys | {legacy: {"older", "excluded"}}, census)
+        hashes[legacy / audit.COMPLETE]["sha256"] = "changed"
+        with self.assertRaisesRegex(ValueError, "archive hashes"):
+            audit.reconcile_balanced_union(balanced, legacy, union, hashes, keys, census)
+
 
 class VectorTests(unittest.TestCase):
     @classmethod
