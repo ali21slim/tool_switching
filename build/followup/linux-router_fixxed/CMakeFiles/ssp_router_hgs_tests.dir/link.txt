@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/ssp_router_hgs_tests.dir/link.d CMakeFiles/ssp_router_hgs_tests.dir/native/test_hgs.cpp.o "CMakeFiles/ssp_router_hgs_tests.dir/mnt/c/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/src/instance.cpp.o" -o ssp_router_hgs_tests

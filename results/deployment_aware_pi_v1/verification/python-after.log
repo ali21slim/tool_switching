@@ -1,0 +1,8 @@
+............s...... [ 26%]
+....................s.........................ss....       [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] PI-B&B\tests\test_campaign_resources.py:78: requires Linux FIFO support and a fresh paper worker
+SKIPPED [1] router\tests\test_router_e11.py:180: Local saved Router pilot is not present
+SKIPPED [1] router\tests\test_router_readiness.py:171: Local saved expanded campaign is not present
+SKIPPED [1] router\tests\test_router_readiness.py:168: Local saved expanded campaign is not present
+67 passed, 4 skipped, 67 subtests passed in 4.79s

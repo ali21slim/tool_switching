@@ -1,0 +1,35 @@
+[1/22] Building CXX object CMakeFiles/ssp_depth1_tests.dir/tests/test_pi_depth1_native.cpp.obj
+[2/22] Building CXX object CMakeFiles/ssp_pi_depth1.dir/src/paper_ssp/depth1_main.cpp.obj
+[3/22] Building CXX object pe/CMakeFiles/ssp_pe_core.dir/src/pe_bb.cpp.obj
+[4/22] Building CXX object CMakeFiles/ssp_pi_mlp.dir/src/paper_ssp/mlp_main.cpp.obj
+[5/22] Building CXX object CMakeFiles/ssp_pi_depth1_online.dir/src/paper_ssp/online_depth1_main.cpp.obj
+[6/22] Linking CXX static library pe\libssp_pe_core.a
+[7/22] Building CXX object CMakeFiles/ssp_paper.dir/src/paper_ssp/main.cpp.obj
+[8/22] Building CXX object CMakeFiles/ssp_pi_depth1_targeted.dir/src/paper_ssp/targeted_depth1_main.cpp.obj
+[9/22] Building CXX object pe/CMakeFiles/ssp_pe_depth1.dir/src/pe_depth1_main.cpp.obj
+[10/22] Linking CXX executable ssp_paper.exe
+[11/22] Building CXX object pe/CMakeFiles/ssp_pe.dir/src/pe_bb_main.cpp.obj
+[12/22] Linking CXX executable ssp_pi_depth1.exe
+[13/22] Linking CXX executable ssp_depth1_tests.exe
+[14/22] Linking CXX executable ssp_pi_mlp.exe
+[15/22] Linking CXX executable ssp_pi_depth1_online.exe
+[16/22] Linking CXX executable ssp_pi_depth1_targeted.exe
+[17/22] Linking CXX executable ssp_pe.exe
+[18/22] Linking CXX executable ssp_pe_depth1.exe
+[19/22] Building CXX object CMakeFiles/ssp_pi_depth1_online_tests.dir/tests/test_pi_depth1_online.cpp.obj
+[20/22] Linking CXX executable ssp_pi_depth1_online_tests.exe
+[21/22] Building CXX object pe/CMakeFiles/ssp_pe_tests.dir/tests/test_pe_bb.cpp.obj
+[22/22] Linking CXX executable ssp_pe_tests.exe
+Test project C:/Users/jawad/Desktop/Projects/tool_switching/build/remediation/native-pi
+    Start 1: ssp_tests
+1/4 Test #1: ssp_tests ........................   Passed    1.62 sec
+    Start 2: ssp_depth1_tests
+2/4 Test #2: ssp_depth1_tests .................   Passed    0.11 sec
+    Start 3: ssp_pi_depth1_online_tests
+3/4 Test #3: ssp_pi_depth1_online_tests .......   Passed    0.96 sec
+    Start 4: ssp_pe_tests
+4/4 Test #4: ssp_pe_tests .....................   Passed    1.74 sec
+
+100% tests passed out of 4
+
+Total Test time (real) =   4.47 sec

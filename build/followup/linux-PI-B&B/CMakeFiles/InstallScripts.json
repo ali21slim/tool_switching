@@ -1,0 +1,8 @@
+{
+	"InstallScripts" : 
+	[
+		"/mnt/c/Users/jawad/Desktop/Projects/tool_switching/build/followup/linux-PI-B&B/cmake_install.cmake",
+		"/mnt/c/Users/jawad/Desktop/Projects/tool_switching/build/followup/linux-PI-B&B/pe/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

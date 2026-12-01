@@ -1,0 +1,103 @@
+{
+  "candidates": [
+    {
+      "Q1": 9006,
+      "job": 1,
+      "probe_seconds": 15.0227098,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 1990,
+      "job": 2,
+      "probe_seconds": 18.8431702,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 2439,
+      "job": 4,
+      "probe_seconds": 23.0752614,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 4714,
+      "job": 6,
+      "probe_seconds": 30.3839902,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 1627,
+      "job": 7,
+      "probe_seconds": 33.3543249,
+      "status": "CANDIDATE_COMPLETE"
+    }
+  ],
+  "diagnostics": {
+    "exit_code": 137,
+    "memory_bytes": 8589934592,
+    "peak_campaign_rss_bytes": 98705408,
+    "peak_tree_rss_bytes": 15736832,
+    "process_cap": 42.07577350002248,
+    "raw_dir": "verification\\recovery-teacher\\Yanasse__Tabela3__L8-2\\raw\\teacher\\9dc8c57333e847d3b4e157c5f6c9903b",
+    "requested_cap": 45.0,
+    "wall_seconds": 42.08490109996637,
+    "watchdog": "PARENT_TIME_LIMIT"
+  },
+  "instance_id": "Yanasse__Tabela3__L8-2",
+  "label": {
+    "failure_reason": "PARENT_TIME_LIMIT",
+    "status": "CENSORED"
+  },
+  "snapshot_id": "a3050673e2e7784925ae0ec3f44dd095f8ae7bff81bfd7062491bb1e2b932261",
+  "state": {
+    "PI_job": 7,
+    "U": 28,
+    "bounds": [
+      18,
+      20,
+      22,
+      22
+    ],
+    "depth": 2,
+    "event": "branching_state",
+    "incumbent_solution": [
+      11,
+      12,
+      14,
+      8,
+      4,
+      3,
+      1,
+      7,
+      0,
+      2,
+      5,
+      13,
+      6,
+      10,
+      9
+    ],
+    "prefix": [
+      11,
+      0,
+      3,
+      5
+    ],
+    "remaining": [
+      1,
+      2,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14
+    ],
+    "remaining_n": 11,
+    "state_visit_id": 1270,
+    "trajectory_policy": "published_PI"
+  },
+  "state_key": "8147c9be97dc09a3f417daf88c3fe054aca4976e0ea3adcab469c39337bebf9e"
+}

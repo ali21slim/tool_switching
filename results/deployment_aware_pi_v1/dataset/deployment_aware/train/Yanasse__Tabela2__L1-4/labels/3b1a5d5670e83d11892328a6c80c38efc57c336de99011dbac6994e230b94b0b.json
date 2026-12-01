@@ -1,0 +1,196 @@
+{
+  "candidates": [
+    {
+      "Q1": 9,
+      "job": 3,
+      "probe_seconds": 0.001331,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 9,
+      "job": 8,
+      "probe_seconds": 0.002957,
+      "status": "CANDIDATE_COMPLETE"
+    }
+  ],
+  "diagnostics": {
+    "exit_code": 0,
+    "memory_bytes": 8589934592,
+    "peak_campaign_rss_bytes": 220057600,
+    "peak_tree_rss_bytes": 94208,
+    "process_cap": 30.0,
+    "raw_dir": "dataset\\deployment_aware\\train\\Yanasse__Tabela2__L1-4\\raw\\teacher\\8dac93ff9e2240acbb1ab5fea3bd2c74",
+    "requested_cap": 30.0,
+    "wall_seconds": 0.07280549994902685,
+    "watchdog": null
+  },
+  "instance_id": "Yanasse__Tabela2__L1-4",
+  "label": {
+    "B_PI": 9,
+    "PI_job": 8,
+    "Q1": [
+      {
+        "Q1": 9,
+        "job": 3
+      },
+      {
+        "Q1": 9,
+        "job": 8
+      }
+    ],
+    "Q1_min": 9,
+    "event": "result",
+    "feature_names": [
+      "n",
+      "r",
+      "prefix_length",
+      "m",
+      "capacity",
+      "capacity_over_m",
+      "r_over_n",
+      "prefix_tools_over_m",
+      "remaining_tools_over_m",
+      "remaining_count_mean_over_m",
+      "remaining_count_min_over_m",
+      "remaining_count_max_over_m",
+      "candidate_count_over_m",
+      "candidate_count_over_capacity",
+      "prefix_overlap_over_m",
+      "prefix_union_over_m",
+      "prefix_jaccard",
+      "first_overlap_over_m",
+      "first_jaccard",
+      "last_overlap_over_m",
+      "last_jaccard",
+      "other_overlap_min_over_m",
+      "other_overlap_mean_over_m",
+      "other_overlap_max_over_m",
+      "other_union_mean_over_m",
+      "candidate_tool_frequency",
+      "absent_count_over_m",
+      "absent_fraction",
+      "PI_score_over_m",
+      "PI_rank_fraction",
+      "PI_margin_over_m"
+    ],
+    "features": [
+      [
+        9,
+        2,
+        7,
+        15,
+        5,
+        0.3333333333333333,
+        0.2222222222222222,
+        0.9333333333333333,
+        0.3333333333333333,
+        0.16666666666666666,
+        0.13333333333333333,
+        0.2,
+        0.13333333333333333,
+        0.4,
+        0.13333333333333333,
+        0.9333333333333333,
+        0.14285714285714285,
+        0,
+        0,
+        0.06666666666666667,
+        0.16666666666666666,
+        0,
+        0,
+        0,
+        0.3333333333333333,
+        0.5,
+        0,
+        0,
+        0.3333333333333333,
+        1,
+        0.06666666666666667
+      ],
+      [
+        9,
+        2,
+        7,
+        15,
+        5,
+        0.3333333333333333,
+        0.2222222222222222,
+        0.9333333333333333,
+        0.3333333333333333,
+        0.16666666666666666,
+        0.13333333333333333,
+        0.2,
+        0.2,
+        0.6,
+        0.13333333333333333,
+        1,
+        0.13333333333333333,
+        0,
+        0,
+        0.13333333333333333,
+        0.3333333333333333,
+        0,
+        0,
+        0,
+        0.3333333333333333,
+        0.5,
+        0.06666666666666667,
+        0.3333333333333333,
+        0.4,
+        0,
+        0
+      ]
+    ],
+    "instance_loading_seconds": 3.36e-05,
+    "minimizing_jobs": [
+      3,
+      8
+    ],
+    "probe_seconds": 0.0033711,
+    "selected_job": 8,
+    "status": "COMPLETE",
+    "tie_count": 2,
+    "total_wall_seconds": 0.0044889
+  },
+  "snapshot_id": "73d5048e80aeffb7b972ed8ded7282dc77ed4e4da2101b4620ec320e79545e44",
+  "state": {
+    "PI_job": 8,
+    "U": 13,
+    "bounds": [
+      12,
+      12,
+      11,
+      12
+    ],
+    "depth": 5,
+    "event": "branching_state",
+    "incumbent_solution": [
+      0,
+      1,
+      2,
+      4,
+      6,
+      7,
+      3,
+      5,
+      8
+    ],
+    "prefix": [
+      2,
+      1,
+      0,
+      4,
+      6,
+      7,
+      5
+    ],
+    "remaining": [
+      3,
+      8
+    ],
+    "remaining_n": 2,
+    "state_visit_id": 85,
+    "trajectory_policy": "published_PI"
+  },
+  "state_key": "3b1a5d5670e83d11892328a6c80c38efc57c336de99011dbac6994e230b94b0b"
+}

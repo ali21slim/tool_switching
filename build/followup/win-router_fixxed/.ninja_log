@@ -1,0 +1,10 @@
+# ninja log v7
+44	776	8177568658367649	CMakeFiles/ssp_router_stage_tests.dir/C_/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/src/instance.cpp.obj	70470ca1f50d4f37
+31	783	8177568658213435	CMakeFiles/ssp_router.dir/C_/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/src/instance.cpp.obj	17875481665317b8
+784	1543	8177568665768597	CMakeFiles/ssp_router_hgs_tests.dir/C_/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/src/instance.cpp.obj	8e3de35caac70cba
+39	5096	8177568658314574	CMakeFiles/ssp_router_stage_tests.dir/native/test_cbb.cpp.obj	e85d87bc21465c05
+5098	5295	8177568708907826	ssp_router_stage_tests.exe	966066b3b79df02b
+778	6064	8177568665718183	CMakeFiles/ssp_router_hgs_tests.dir/native/test_hgs.cpp.obj	c2fa1d780760bb1b
+6065	6267	8177568718583785	ssp_router_hgs_tests.exe	fa809a1ab33d002f
+26	7099	8177568658131931	CMakeFiles/ssp_router.dir/native/main.cpp.obj	14aa42895f4b6c69
+7099	7266	8177568728929746	ssp_router.exe	4288d252eb667888

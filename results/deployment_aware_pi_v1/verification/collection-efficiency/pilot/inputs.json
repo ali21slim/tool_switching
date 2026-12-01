@@ -1,0 +1,54 @@
+{
+  "concurrent_with_full_collection": true,
+  "selection": [
+    {
+      "original_seconds": 0.29210999998031184,
+      "path": "dataset/deployment_aware/train/Yanasse__Tabela3__L1-9/labels/a5f68c646a5b2e8297f1fd5c47262fd5e33e62a2773028cea12a55b66f885ff2.json",
+      "remaining": 10,
+      "sha256": "71a46886142b3ae8b3cbb44853371e0ce97a87fbc4b3743abd9fab362d7782fd"
+    },
+    {
+      "original_seconds": 13.373345100029837,
+      "path": "dataset/deployment_aware/train/Catanzaro__Tabela1__datB2/labels/c25e217490c694fdfd93e2aa66964db1318407396bcaa97d904c8c31f0517de5.json",
+      "remaining": 10,
+      "sha256": "703182af0623a0b6c35fe03f5c127f1f3345c594ef5dfa5f851476633b04e3cd"
+    },
+    {
+      "original_seconds": 1.5717686000280082,
+      "path": "dataset/deployment_aware/train/Crama__Tabela2__s2n003/labels/0ead32c74d5e52ef92c4b695bbb0bad87d70e879e5925a8b72a6720a5ea88421.json",
+      "remaining": 11,
+      "sha256": "1dfb283a704df2e18bc4b237615f580720cbace1ab711dab39ad701f0bd25249"
+    },
+    {
+      "original_seconds": 14.515503900009207,
+      "path": "dataset/deployment_aware/train/Yanasse__Tabela3__L1-9/labels/79b9f696df25d248fdf929798c90a72b35a9302507a584806eeeb01fef344300.json",
+      "remaining": 11,
+      "sha256": "3e948a763bb75cf355bf197f4ea90d0a13f5c97783293458e10b32fc70e092b6"
+    },
+    {
+      "original_seconds": 1.841095999989193,
+      "path": "dataset/deployment_aware/train/Yanasse__Tabela4__L10-2/labels/5d3e5c9764a0157df703102b45bdbb391d708cb73431adf6716a552e359cb62e.json",
+      "remaining": 12,
+      "sha256": "0a84241e02f2f8ea4c4e97df6fafd2451e82cab079c6aed9378167db690d49a8"
+    },
+    {
+      "original_seconds": 14.756558599998243,
+      "path": "dataset/deployment_aware/train/Crama__Tabela2__s2n005/labels/9eb5cff12f81d9c77d81f12957b1cb5a844149884b308e7c2c0f1a7afa1ff861.json",
+      "remaining": 12,
+      "sha256": "54dcb3baae2f89b60fed7351cb7f2daf41085e2d2ea04c4496c0221ff3cd8711"
+    },
+    {
+      "original_seconds": 1.1549588999478146,
+      "path": "dataset/deployment_aware/train/Yanasse__Tabela4__L1-5/labels/a1462096b5004295aef62d20c0a65fd1c1337d14484dd9125125ac35e1ae656d.json",
+      "remaining": 13,
+      "sha256": "abee8a7869c3e848ed7cd20cbe3e6c7f30246b62666d2db9b6d2e0a84281f265"
+    },
+    {
+      "original_seconds": 8.549407500016969,
+      "path": "dataset/deployment_aware/train/Yanasse__Tabela4__L10-2/labels/364bc3b915204d19364f79d00a45862a64d64030eb2767190a07361e365b0a8b.json",
+      "remaining": 13,
+      "sha256": "52058789a97a9a78ae500466b1f2f8c937953648224e5b9de56fa878179e4306"
+    }
+  ],
+  "worker_sha256": "6bf5a0b6458647edb4fafb4ad6cacb2d2c3976a328dc8e46c99a24bd83933876"
+}

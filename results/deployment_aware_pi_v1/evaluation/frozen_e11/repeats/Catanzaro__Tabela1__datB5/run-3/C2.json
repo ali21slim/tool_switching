@@ -1,0 +1,21 @@
+{
+  "arm": "C2",
+  "cap": 60.0,
+  "diagnostics": {
+    "exit_code": 137,
+    "memory_bytes": 8589934592,
+    "peak_campaign_rss_bytes": 69341184,
+    "peak_tree_rss_bytes": 16629760,
+    "process_cap": 60.0,
+    "raw_dir": "evaluation\\frozen_e11\\repeats\\Catanzaro__Tabela1__datB5\\run-3\\raw\\C2\\dc8b43a913a0440d9a4127481520e7df",
+    "requested_cap": 60.0,
+    "wall_seconds": 60.00812250003219,
+    "watchdog": "STAGE_TIME_LIMIT"
+  },
+  "native": {
+    "failure_reason": "STAGE_TIME_LIMIT",
+    "status": "TIME_LIMIT",
+    "termination_reason": "STAGE_TIME_LIMIT"
+  },
+  "snapshot_id": "d89a1a7df5d20d5532fc79cb62e7c4e42a21fc7b3c3aac7324b560bfca8ced36"
+}

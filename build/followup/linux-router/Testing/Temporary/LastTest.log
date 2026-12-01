@@ -1,0 +1,33 @@
+Start testing: Nov 30 17:48 EET
+----------------------------------------------------------
+1/2 Testing: ssp_router_stage_tests
+1/2 Test: ssp_router_stage_tests
+Command: "/mnt/c/Users/jawad/Desktop/Projects/tool_switching/build/followup/linux-router/ssp_router_stage_tests"
+Directory: /mnt/c/Users/jawad/Desktop/Projects/tool_switching/build/followup/linux-router
+"ssp_router_stage_tests" start time: Nov 30 17:48 EET
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"ssp_router_stage_tests" end time: Nov 30 17:48 EET
+"ssp_router_stage_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/2 Testing: ssp_router_hgs_tests
+2/2 Test: ssp_router_hgs_tests
+Command: "/mnt/c/Users/jawad/Desktop/Projects/tool_switching/build/followup/linux-router/ssp_router_hgs_tests"
+Directory: /mnt/c/Users/jawad/Desktop/Projects/tool_switching/build/followup/linux-router
+"ssp_router_hgs_tests" start time: Nov 30 17:48 EET
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"ssp_router_hgs_tests" end time: Nov 30 17:48 EET
+"ssp_router_hgs_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 30 17:48 EET

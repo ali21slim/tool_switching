@@ -1,0 +1,58 @@
+Start testing: Nov 30 18:41 Middle East Standard Time
+----------------------------------------------------------
+1/4 Testing: ssp_tests
+1/4 Test: ssp_tests
+Command: "C:/Users/jawad/Desktop/Projects/tool_switching/results/deployment_aware_pi_v1/verification/build-pi/ssp_tests.exe"
+Directory: C:/Users/jawad/Desktop/Projects/tool_switching/results/deployment_aware_pi_v1/verification/build-pi
+"ssp_tests" start time: Nov 30 18:41 Middle East Standard Time
+Output:
+----------------------------------------------------------
+KTNS: 300 seeded cases plus subsequences, fixtures, validation passed
+Initializer: priorities, transitions, seeds, rollout schedule, source ties, determinism and extraction passed
+Experiment A: ablations, FNV, prefix enumeration, exhaustion, counts, fake-clock budgets and telemetry passed
+Research V2: queue quotas, cutoffs, completion caps, deadlines, deterministic modes and warm-start counters passed
+Gap MLSB T1-T5: 12 historical states, exact shortlist/probe lock, key algebra/overflow, tiny optimal solves passed; changed fixture decisions linear/quadratic/balanced=0/0/0
+W5: independent 3/5 shortlist comparisons, archived rank-5 winners, exact probes and overflow passed
+Experts: 100 independent integer-score and unique-probe comparisons passed
+Solver: 100 exhaustive DP comparisons, 500 bound checks, n<=6 insertion completeness, limits passed (3 policies)
+<end of output>
+Test time =   1.65 sec
+----------------------------------------------------------
+Test Passed.
+"ssp_tests" end time: Nov 30 18:41 Middle East Standard Time
+"ssp_tests" time elapsed: 00:00:01
+----------------------------------------------------------
+
+2/4 Testing: ssp_depth1_tests
+2/4 Test: ssp_depth1_tests
+Command: "C:/Users/jawad/Desktop/Projects/tool_switching/results/deployment_aware_pi_v1/verification/build-pi/ssp_depth1_tests.exe"
+Directory: C:/Users/jawad/Desktop/Projects/tool_switching/results/deployment_aware_pi_v1/verification/build-pi
+"ssp_depth1_tests" start time: Nov 30 18:41 Middle East Standard Time
+Output:
+----------------------------------------------------------
+Depth-1 native: PI-preserving ties, non-PI ties, unique minimum, checked overflow and immutable context passed
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"ssp_depth1_tests" end time: Nov 30 18:41 Middle East Standard Time
+"ssp_depth1_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/4 Testing: ssp_pi_depth1_online_tests
+3/4 Test: ssp_pi_depth1_online_tests
+Command: "C:/Users/jawad/Desktop/Projects/tool_switching/results/deployment_aware_pi_v1/verification/build-pi/ssp_pi_depth1_online_tests.exe"
+Directory: C:/Users/jawad/Desktop/Projects/tool_switching/results/deployment_aware_pi_v1/verification/build-pi
+"ssp_pi_depth1_online_tests" start time: Nov 30 18:41 Middle East Standard Time
+Output:
+----------------------------------------------------------
+{"forced_censored":136,"incumbent_improvements":65,"passed":true,"remaining_sizes":[2,3,4],"verified_vectors":107}
+<end of output>
+Test time =   0.87 sec
+----------------------------------------------------------
+Test Passed.
+"ssp_pi_depth1_online_tests" end time: Nov 30 18:41 Middle East Standard Time
+"ssp_pi_depth1_online_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 30 18:41 Middle East Standard Time

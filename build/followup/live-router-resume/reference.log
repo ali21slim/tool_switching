@@ -1,0 +1,37 @@
+[router] preprocessed=0/5 pairs=0 identifiable=0 pending=0 remaining_originals=5 invocation_work_seconds_left=29.5
+preprocess Catanzaro__Tabela1__datA9 READY (1)
+preprocess Catanzaro__Tabela1__datA3 READY (2)
+preprocess Catanzaro__Tabela1__datA4 READY (3)
+preprocess Catanzaro__Tabela2__datA8 READY (4)
+exact Catanzaro__Tabela1__datA3 PI cap=1 attempt=1: PROVEN
+exact Catanzaro__Tabela1__datA3 PE cap=1 attempt=1: PROVEN
+preprocess Catanzaro__Tabela3__datA10 READY (5)
+exact Catanzaro__Tabela1__datA4 PI cap=1 attempt=1: PROVEN
+exact Catanzaro__Tabela1__datA4 PE cap=1 attempt=1: PROVEN
+exact Catanzaro__Tabela1__datA9 PE cap=1 attempt=1: PROVEN
+exact Catanzaro__Tabela1__datA9 PI cap=1 attempt=1: PROVEN
+exact Catanzaro__Tabela2__datA8 PI cap=1 attempt=1: PROVEN
+exact Catanzaro__Tabela2__datA8 PE cap=1 attempt=1: PROVEN
+exact Catanzaro__Tabela3__datA10 PE cap=1 attempt=1: PROVEN
+exact Catanzaro__Tabela3__datA10 PI cap=1 attempt=1: PROVEN
+{
+  "budget_limited_complete_pairs": 0,
+  "budget_seconds": 45.0,
+  "eligible": 5,
+  "exact_attempts": 10,
+  "exact_stage_status": {
+    "0/PROVEN": 10
+  },
+  "finalized_pairs": 5,
+  "identifiable": 5,
+  "pipeline_variant": "CBB_without_HGS",
+  "pre_status": {
+    "READY": 5
+  },
+  "preprocessed": 5,
+  "solver_commit": "9b0d589432cb02e12d0d9f0d652c57b66c42feae",
+  "spent_seconds": 13.967287726999984,
+  "stop_reason": "SOURCE_EXHAUSTED",
+  "unusable_pairs": 0,
+  "valid_pairs": 5
+}

@@ -1,0 +1,18 @@
+{
+  "diagnostics": {
+    "exit_code": 137,
+    "memory_bytes": 8589934592,
+    "peak_campaign_rss_bytes": 114233344,
+    "peak_tree_rss_bytes": 24854528,
+    "process_cap": 60.0,
+    "raw_dir": "dataset\\deployment_aware\\train\\Catanzaro__Tabela2__datD10\\raw\\preprocess\\d9499806fd3344718772a32eb4d0b838",
+    "requested_cap": 60.0,
+    "wall_seconds": 190.0116204000078,
+    "watchdog": "STAGE_TIME_LIMIT"
+  },
+  "native": {
+    "failure_reason": "STAGE_TIME_LIMIT",
+    "status": "CENSORED"
+  },
+  "snapshot": null
+}

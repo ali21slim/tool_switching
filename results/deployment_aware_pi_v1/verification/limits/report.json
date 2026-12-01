@@ -1,0 +1,136 @@
+{
+  "expired_parent_no_launch": true,
+  "forced_worker_failure": "PROCESS_ERROR",
+  "killed_worker_pid": 70532,
+  "malformed_requests": {
+    "bad_lower": {
+      "diagnostics": {
+        "exit_code": 2,
+        "memory_bytes": 8536702976,
+        "peak_campaign_rss_bytes": 55005184,
+        "peak_tree_rss_bytes": 1773568,
+        "process_cap": 4.0,
+        "raw_dir": "verification\\limits\\raw\\bad_lower\\5fe758a18a104b2e98621df29b008974",
+        "requested_cap": 4.0,
+        "wall_seconds": 0.03827560000354424,
+        "watchdog": null
+      },
+      "result": {
+        "event": "result",
+        "failure_reason": "Inconsistent certified preprocessing bounds",
+        "status": "ERROR"
+      }
+    },
+    "bad_upper": {
+      "diagnostics": {
+        "exit_code": 2,
+        "memory_bytes": 8536702976,
+        "peak_campaign_rss_bytes": 54321152,
+        "peak_tree_rss_bytes": 1089536,
+        "process_cap": 4.0,
+        "raw_dir": "verification\\limits\\raw\\bad_upper\\f807cb6f2cde438e9f47c36175e66e95",
+        "requested_cap": 4.0,
+        "wall_seconds": 0.03170529997441918,
+        "watchdog": null
+      },
+      "result": {
+        "event": "result",
+        "failure_reason": "Incumbent objective does not match IGA and KTNS",
+        "status": "ERROR"
+      }
+    },
+    "bad_witness": {
+      "diagnostics": {
+        "exit_code": 2,
+        "memory_bytes": 8536702976,
+        "peak_campaign_rss_bytes": 54321152,
+        "peak_tree_rss_bytes": 1089536,
+        "process_cap": 4.0,
+        "raw_dir": "verification\\limits\\raw\\bad_witness\\76577bcd384f4992861997b1d8d0733f",
+        "requested_cap": 4.0,
+        "wall_seconds": 0.02865739999106154,
+        "watchdog": null
+      },
+      "result": {
+        "event": "result",
+        "failure_reason": "Job index out of range or duplicated",
+        "status": "ERROR"
+      }
+    },
+    "boolean_duration": {
+      "diagnostics": {
+        "exit_code": 2,
+        "memory_bytes": 8536702976,
+        "peak_campaign_rss_bytes": 54325248,
+        "peak_tree_rss_bytes": 1093632,
+        "process_cap": 4.0,
+        "raw_dir": "verification\\limits\\raw\\boolean_duration\\e303c40fed1c42798009da2a7a809075",
+        "requested_cap": 4.0,
+        "wall_seconds": 0.028527099988423288,
+        "watchdog": null
+      },
+      "result": {
+        "event": "result",
+        "failure_reason": "Numeric time limit expected",
+        "status": "ERROR"
+      }
+    },
+    "fractional_capture_limit": {
+      "diagnostics": {
+        "exit_code": 2,
+        "memory_bytes": 8536702976,
+        "peak_campaign_rss_bytes": 55005184,
+        "peak_tree_rss_bytes": 1773568,
+        "process_cap": 4.0,
+        "raw_dir": "verification\\limits\\raw\\fractional_capture_limit\\47205ccec5564380b0b393b450cc92a2",
+        "requested_cap": 4.0,
+        "wall_seconds": 0.030554700002539903,
+        "watchdog": null
+      },
+      "result": {
+        "event": "result",
+        "failure_reason": "JSON unsigned integer expected",
+        "status": "ERROR"
+      }
+    },
+    "inconsistent_dims": {
+      "diagnostics": {
+        "exit_code": 2,
+        "memory_bytes": 8536702976,
+        "peak_campaign_rss_bytes": 56053760,
+        "peak_tree_rss_bytes": 2822144,
+        "process_cap": 4.0,
+        "raw_dir": "verification\\limits\\raw\\inconsistent_dims\\9f28b70edb95455091aaec41691b7eeb",
+        "requested_cap": 4.0,
+        "wall_seconds": 0.04749540000921115,
+        "watchdog": null
+      },
+      "result": {
+        "event": "result",
+        "failure_reason": "invalid dimensions or capacity",
+        "status": "ERROR"
+      }
+    },
+    "nonbinary": {
+      "diagnostics": {
+        "exit_code": 2,
+        "memory_bytes": 8537329664,
+        "peak_campaign_rss_bytes": 54185984,
+        "peak_tree_rss_bytes": 991232,
+        "process_cap": 4.0,
+        "raw_dir": "verification\\limits\\raw\\nonbinary\\4a0b4dee86224ecdaac85ea90279a2ea",
+        "requested_cap": 4.0,
+        "wall_seconds": 0.0712568000308238,
+        "watchdog": null
+      },
+      "result": {
+        "event": "result",
+        "failure_reason": "JSON unsigned integer expected",
+        "status": "ERROR"
+      }
+    }
+  },
+  "native_worker": "5bd6a719826c4a8cbdba9c0a2f9c7ca5faa4149641d5cd8f821b9724d1b8c4ff",
+  "platform": "nt",
+  "roster": "0f7894a964e2030251964e14d8eca8beb9cb861f78987ac2745e1464bf396d34"
+}

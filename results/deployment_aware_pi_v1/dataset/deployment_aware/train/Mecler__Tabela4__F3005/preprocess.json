@@ -1,0 +1,61 @@
+{
+  "diagnostics": {
+    "exit_code": 0,
+    "memory_bytes": 8589934592,
+    "peak_campaign_rss_bytes": 114372608,
+    "peak_tree_rss_bytes": 15413248,
+    "process_cap": 60.0,
+    "raw_dir": "dataset\\deployment_aware\\train\\Mecler__Tabela4__F3005\\raw\\preprocess\\ce73b19ab54146edbf2f8ecdb6aa1f00",
+    "requested_cap": 60.0,
+    "wall_seconds": 0.2857648999779485,
+    "watchdog": null
+  },
+  "native": {
+    "LB": 3,
+    "PIH_NONEXACT_RULE_USED": false,
+    "PIH_TIMED_OUT": true,
+    "UB": null,
+    "event": "result",
+    "instance_loading_seconds": 0.0007917,
+    "native_preprocess_seconds": 0.2508469,
+    "proving_stage": null,
+    "root_L3_empty": 3,
+    "stages": {
+      "PE_short": {
+        "UB": null,
+        "certified_LB": null,
+        "cpu_seconds": 0,
+        "first_candidate": null,
+        "nodes": 0,
+        "nonexact_prunes": 0,
+        "proves_optimality": false,
+        "root_LB": null,
+        "status": "TIME_LIMIT",
+        "termination_reason": "TIME_LIMIT",
+        "valid_LB_promoted": false,
+        "wall_seconds": 0.0018028,
+        "witness": []
+      },
+      "PIH_short": {
+        "UB": null,
+        "certified_LB": null,
+        "cpu_seconds": 0.015625,
+        "first_candidate": null,
+        "nodes": 0,
+        "nonexact_prunes": 0,
+        "proves_optimality": false,
+        "root_LB": null,
+        "status": "TIME_LIMIT",
+        "termination_reason": "TIME_LIMIT",
+        "valid_LB_promoted": false,
+        "wall_seconds": 0.0100756,
+        "witness": []
+      }
+    },
+    "status": "ERROR",
+    "termination_reason": "NO_VERIFIED_PREPROCESS_INCUMBENT",
+    "total_wall_seconds": 0.2510119,
+    "witness": []
+  },
+  "snapshot": null
+}

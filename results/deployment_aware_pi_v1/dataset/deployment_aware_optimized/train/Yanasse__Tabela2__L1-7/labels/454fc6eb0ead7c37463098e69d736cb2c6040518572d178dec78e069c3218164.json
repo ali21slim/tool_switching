@@ -1,0 +1,198 @@
+{
+  "candidates": [
+    {
+      "Q1": 9,
+      "job": 1,
+      "probe_seconds": 9.13e-05,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 9,
+      "job": 6,
+      "probe_seconds": 0.0004301,
+      "status": "CANDIDATE_COMPLETE"
+    }
+  ],
+  "diagnostics": {
+    "exit_code": 0,
+    "memory_bytes": 2147483648,
+    "peak_campaign_rss_bytes": 293249024,
+    "peak_tree_rss_bytes": 0,
+    "process_cap": 30.0,
+    "raw_dir": "dataset\\deployment_aware_optimized\\train\\Yanasse__Tabela2__L1-7\\raw\\teacher\\84ce736d4984424ca2d6a3253f298df6",
+    "requested_cap": 30.0,
+    "wall_seconds": 0.08905160002177581,
+    "watchdog": null
+  },
+  "instance_id": "Yanasse__Tabela2__L1-7",
+  "label": {
+    "B_PI": 9,
+    "PI_job": 1,
+    "Q1": [
+      {
+        "Q1": 9,
+        "job": 1
+      },
+      {
+        "Q1": 9,
+        "job": 6
+      }
+    ],
+    "Q1_min": 9,
+    "evaluator": "optimized",
+    "event": "result",
+    "feature_names": [
+      "n",
+      "r",
+      "prefix_length",
+      "m",
+      "capacity",
+      "capacity_over_m",
+      "r_over_n",
+      "prefix_tools_over_m",
+      "remaining_tools_over_m",
+      "remaining_count_mean_over_m",
+      "remaining_count_min_over_m",
+      "remaining_count_max_over_m",
+      "candidate_count_over_m",
+      "candidate_count_over_capacity",
+      "prefix_overlap_over_m",
+      "prefix_union_over_m",
+      "prefix_jaccard",
+      "first_overlap_over_m",
+      "first_jaccard",
+      "last_overlap_over_m",
+      "last_jaccard",
+      "other_overlap_min_over_m",
+      "other_overlap_mean_over_m",
+      "other_overlap_max_over_m",
+      "other_union_mean_over_m",
+      "candidate_tool_frequency",
+      "absent_count_over_m",
+      "absent_fraction",
+      "PI_score_over_m",
+      "PI_rank_fraction",
+      "PI_margin_over_m"
+    ],
+    "features": [
+      [
+        9,
+        2,
+        7,
+        15,
+        5,
+        0.3333333333333333,
+        0.2222222222222222,
+        0.9333333333333333,
+        0.26666666666666666,
+        0.16666666666666666,
+        0.13333333333333333,
+        0.2,
+        0.13333333333333333,
+        0.4,
+        0.06666666666666667,
+        1,
+        0.06666666666666667,
+        0,
+        0,
+        0,
+        0,
+        0.06666666666666667,
+        0.06666666666666667,
+        0.06666666666666667,
+        0.26666666666666666,
+        0.75,
+        0.06666666666666667,
+        0.5,
+        0.26666666666666666,
+        0,
+        0
+      ],
+      [
+        9,
+        2,
+        7,
+        15,
+        5,
+        0.3333333333333333,
+        0.2222222222222222,
+        0.9333333333333333,
+        0.26666666666666666,
+        0.16666666666666666,
+        0.13333333333333333,
+        0.2,
+        0.2,
+        0.6,
+        0.13333333333333333,
+        1,
+        0.13333333333333333,
+        0.06666666666666667,
+        0.25,
+        0,
+        0,
+        0.06666666666666667,
+        0.06666666666666667,
+        0.06666666666666667,
+        0.26666666666666666,
+        0.6666666666666666,
+        0.06666666666666667,
+        0.3333333333333333,
+        0.26666666666666666,
+        0,
+        0
+      ]
+    ],
+    "instance_loading_seconds": 2.05e-05,
+    "minimizing_jobs": [
+      1,
+      6
+    ],
+    "probe_seconds": 0.0006477,
+    "selected_job": 1,
+    "status": "COMPLETE",
+    "tie_count": 2,
+    "total_wall_seconds": 0.0013157
+  },
+  "snapshot_id": "84adf87f7fe82c45745cddc02d73378262bdcac6c9d11e3508fdb2b3ba44571b",
+  "state": {
+    "PI_job": 1,
+    "U": 12,
+    "bounds": [
+      11,
+      11,
+      7,
+      11
+    ],
+    "depth": 5,
+    "event": "branching_state",
+    "incumbent_solution": [
+      1,
+      6,
+      3,
+      4,
+      8,
+      0,
+      5,
+      7,
+      2
+    ],
+    "prefix": [
+      4,
+      7,
+      0,
+      8,
+      3,
+      5,
+      2
+    ],
+    "remaining": [
+      1,
+      6
+    ],
+    "remaining_n": 2,
+    "state_visit_id": 378,
+    "trajectory_policy": "published_PI"
+  },
+  "state_key": "454fc6eb0ead7c37463098e69d736cb2c6040518572d178dec78e069c3218164",
+  "worker_sha256": "178846be3c393f3aa2bbddba05e18464568b72b61a8f24f2a0c4c2ddc995df1e"
+}

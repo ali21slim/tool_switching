@@ -1,0 +1,8 @@
+{
+	"InstallScripts" : 
+	[
+		"C:/Users/jawad/Desktop/Projects/tool_switching/build/remediation/release-PI-B&B/cmake_install.cmake",
+		"C:/Users/jawad/Desktop/Projects/tool_switching/build/remediation/release-PI-B&B/pe/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

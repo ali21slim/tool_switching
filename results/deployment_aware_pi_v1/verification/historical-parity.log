@@ -1,0 +1,11 @@
+C:\Users\jawad\Desktop\Projects\tool_switching\.tools\students-venv\Lib\site-packages\sklearn\base.py:525: InconsistentVersionWarning: Trying to unpickle estimator StandardScaler from version 1.6.1 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+pi native parity passed on 240 saved states
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys; from pathlib import Path; sys.path[:0]=['scripts']; from run_ssp_students import load_pi,students,OUTPUTS; splits,meta=load_pi(); out=Path('results/deployment_aware_pi_v1/verification/historical-parity').resolve(); out.mkdir(exist_ok=True); models=students.load_models(destination=OUTPUTS['pi'], methods=('mlp','xgboost')); assert set(models)=={'mlp','xgboost'}; students.compare_native(Path('results/deployment_aware_pi_v1/verification/build-pi/ssp_paper.exe').resolve(),splits,students.catalog_instances(),models,destination=out)
+                                                                                                                                                                                                                                                                                                                                                                                           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jawad\Desktop\Projects\tool_switching\PI-B&B\scripts\run_pi_depth1_students_v1.py", line 572, in compare_native
+    raise RuntimeError(f"Native parity failed for {method}/{parent}: {response.get('error')}")
+RuntimeError: Native parity failed for mlp/Crama__Tabela1__s1n003: cannot open student artifact

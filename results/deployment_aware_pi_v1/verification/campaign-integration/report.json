@@ -1,0 +1,135 @@
+{
+  "coverage": [
+    {
+      "route": "PE",
+      "states": 9,
+      "status": "PROVEN"
+    },
+    {
+      "route": "PE",
+      "states": 13,
+      "status": "PROVEN"
+    },
+    {
+      "route": "PI",
+      "states": 11,
+      "status": "PROVEN"
+    },
+    {
+      "states": 0,
+      "status": "PREPROCESS_PROVEN"
+    }
+  ],
+  "selection": {
+    "counts": {
+      "10": 0,
+      "11": 0,
+      "12": 0,
+      "13": 0,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2,
+      "6": 2,
+      "7": 2,
+      "8": 2,
+      "9": 0
+    },
+    "raw_status_counts": {
+      "2:COMPLETE": 2,
+      "3:COMPLETE": 2,
+      "4:COMPLETE": 2,
+      "5:COMPLETE": 2,
+      "6:COMPLETE": 2,
+      "7:COMPLETE": 2,
+      "8:COMPLETE": 2
+    },
+    "requested": {
+      "10": 0,
+      "11": 0,
+      "12": 0,
+      "13": 0,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2,
+      "6": 2,
+      "7": 2,
+      "8": 2,
+      "9": 2
+    },
+    "selected": [
+      {
+        "instance_id": "Crama__Tabela4__s1n008",
+        "path": "verification/campaign-integration/Crama__Tabela4__s1n008/labels/2101d5131af9aac99854aec1143ada851b1827cd47a7fae4587b7a3a4249381d.json",
+        "sha256": "37c5cb894041f236119c1d4dcbf75c5fa6f38808358bd60779f097777200d44f"
+      },
+      {
+        "instance_id": "Yanasse__Tabela2__L13-1",
+        "path": "verification/campaign-integration/Yanasse__Tabela2__L13-1/labels/362821c5d31f36c4396039b0183d9624c54cb8df756f11f99f7727a49894e78d.json",
+        "sha256": "078fb9e1f02d31a5f2356560fa1830af819b1caa87ae7b411f89ac4e1b1f8a07"
+      },
+      {
+        "instance_id": "Crama__Tabela4__s1n008",
+        "path": "verification/campaign-integration/Crama__Tabela4__s1n008/labels/dabec54c1d7e42b3ca3371f8924627d053606f9454e229bd8e884b83f4be9116.json",
+        "sha256": "2a82247a299042ca5ecfa4e5ca0e7de4282688dc5f0de76aa53ce58f5874450d"
+      },
+      {
+        "instance_id": "Yanasse__Tabela2__L13-1",
+        "path": "verification/campaign-integration/Yanasse__Tabela2__L13-1/labels/1e8efe13e3a942c97cb5bda60f91cc72a3cba94b062e1b91150bfad426566023.json",
+        "sha256": "81bc6f0e044d9b96abe47fa70f643d8146cea2b68953084f64e897e845b1486f"
+      },
+      {
+        "instance_id": "Catanzaro__Tabela2__datA1",
+        "path": "verification/campaign-integration/Catanzaro__Tabela2__datA1/labels/789bea73397b13bc60867400ab08c3464bb7a8b948942249d0670450989af63c.json",
+        "sha256": "9f8bd3885ac4394155a313d67f8971d6295c83a440d6a4f1f6c2620b63ebd72e"
+      },
+      {
+        "instance_id": "Crama__Tabela4__s1n008",
+        "path": "verification/campaign-integration/Crama__Tabela4__s1n008/labels/cf87a09c3c0a9a5a487d104115118939361b052c0da3c0c0a36148aca7019b94.json",
+        "sha256": "5a9bb3e27add482a5e131d3128001f25b2e4d2a99b1d8b6d7dc07df7d949ab4c"
+      },
+      {
+        "instance_id": "Catanzaro__Tabela2__datA1",
+        "path": "verification/campaign-integration/Catanzaro__Tabela2__datA1/labels/5068b5591520f8cd811c924b8acae967cb583c12eeb89d1fbba5e11eabc8a02f.json",
+        "sha256": "e1f76a1b5f46866d093f66592fb35d74cdefc812724364e1f7f9253c84a9a2d1"
+      },
+      {
+        "instance_id": "Crama__Tabela4__s1n008",
+        "path": "verification/campaign-integration/Crama__Tabela4__s1n008/labels/2b2abecdcbbed8c2deb0a3cff7df0d976f11d1ae10f1cd59ecab1004bf79dfe1.json",
+        "sha256": "2539b6182352587dfc51813868322521c2b0a2017d99342b43091e27e695800d"
+      },
+      {
+        "instance_id": "Catanzaro__Tabela2__datA1",
+        "path": "verification/campaign-integration/Catanzaro__Tabela2__datA1/labels/07ddc2ac061328b99776ff566aa7198b7e07ad22fc2c248590dd595b87b4c85e.json",
+        "sha256": "b910636f9a8e4d341405c4cec9810c7a32ff6ecbbe68731ad8ef4515b6b06631"
+      },
+      {
+        "instance_id": "Crama__Tabela4__s1n008",
+        "path": "verification/campaign-integration/Crama__Tabela4__s1n008/labels/4d74cc135d3e43c17a006db1a2d12ed71cb27158b39e59060f0f44eba55bc1ee.json",
+        "sha256": "4e59274f7256d21ad39561bae592ac6ca4108dac0d0351e2c83e02aace6a6330"
+      },
+      {
+        "instance_id": "Catanzaro__Tabela2__datA1",
+        "path": "verification/campaign-integration/Catanzaro__Tabela2__datA1/labels/48fc67d92c92e2851c86545c516fc39756ad2100ef033a32c6c02b691cbdbb79.json",
+        "sha256": "cd6a08af206aee5aadab5bf1e2f64d5bf493a3d66693c09f88b8881c942c2005"
+      },
+      {
+        "instance_id": "Crama__Tabela4__s1n008",
+        "path": "verification/campaign-integration/Crama__Tabela4__s1n008/labels/bd1359878a6e4079327df5b3e2371ebc7ed225796099fb7f4ee72c9a35c7894e.json",
+        "sha256": "a7c9d5ef354fea9743f27fa42dcb382c72488a4813301939105ae5c1d895e64c"
+      },
+      {
+        "instance_id": "Catanzaro__Tabela2__datA1",
+        "path": "verification/campaign-integration/Catanzaro__Tabela2__datA1/labels/7ca9134441c7938321e76c02378bbabfd595de1e51bd836faf34b5900a377f26.json",
+        "sha256": "b8338de4f1acc47b481cbcb4d555e36cc8b651db2ba75a1439d0ef93add7844f"
+      },
+      {
+        "instance_id": "Crama__Tabela4__s1n008",
+        "path": "verification/campaign-integration/Crama__Tabela4__s1n008/labels/2d74bd9d358fb7b37e34567bb1247e98b79cca18dd09c5f7550455d4266c94c0.json",
+        "sha256": "32792d79108e15645a261edd505883296515008e8555201225fa09e56a808216"
+      }
+    ],
+    "surplus": []
+  }
+}

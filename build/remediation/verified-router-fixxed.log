@@ -1,0 +1,10 @@
+ninja: no work to do.
+Test project C:/Users/jawad/Desktop/Projects/tool_switching/build/remediation/native-router-fixxed
+    Start 1: ssp_router_stage_tests
+1/2 Test #1: ssp_router_stage_tests ...........   Passed    0.05 sec
+    Start 2: ssp_router_hgs_tests
+2/2 Test #2: ssp_router_hgs_tests .............   Passed    0.05 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   0.13 sec

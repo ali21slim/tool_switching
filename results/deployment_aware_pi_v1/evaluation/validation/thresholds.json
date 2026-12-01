@@ -1,0 +1,308 @@
+{
+  "identity": {
+    "arm_order_seed": 42,
+    "config": {
+      "HGS": "independent HGS, IGA scalar and partial trace",
+      "PE": "paper_ssp Engine",
+      "PE_first_candidate": "PE_INPUT_ORDER",
+      "PIH": "paper_ssp PI-H DFS",
+      "hgs": {
+        "closest": 3,
+        "elite": 10,
+        "no_improvement": 0,
+        "offspring_batch": 40,
+        "population": 20,
+        "seed": 42
+      },
+      "memo_limit": 10000000,
+      "source_sha256": {
+        "PI-B&B/src/diagnostic_json.hpp": "34a86f58377361644df760afc3ad7207bd71e78ff5c23e0d92ac7d0f3a81c6cd",
+        "PI-B&B/src/instance.cpp": "74147d7c84c0801b1e1f6c43fa4532d2e244ee3bf8d6b94fb07672d23d9d7481",
+        "PI-B&B/src/instance.hpp": "06d8007ae3c529c14efcc5c870f5d1c18ba051ce640244cf041aa865088e7341",
+        "PI-B&B/src/paper_ssp/core.hpp": "5d40958a645bd27a911d584054a36e90f901c3514f08516674fbe4d25bf9c229",
+        "router/native/cbb.hpp": "04c43e67c05d7b4be4bd818aac5b72e5d8ab481fa5f9b1b67b056ea0ea5fcbcc",
+        "router/native/enriched_hgs.hpp": "72d0de2b7e42fa2a30db18b7b75a9cc05182189ec24cd17b4a3bacd2aa60440c",
+        "router/native/main.cpp": "b5c2228966b801fa8d7b8be18abb4915664511ab17f0244af1664e1f446cfbe8",
+        "router/run_cbb.py": "c164925f9628071258068ea93380767809148a490f02ab7cf2d53d37c03a0f86"
+      },
+      "t_max": 0.001
+    },
+    "data_sha256": "3d04d7c53d4eac3b4f6ce7016543d4105761cdc9f1b536b3e5aa16bf1ce87e5d",
+    "final_cap_by_size": [
+      60,
+      180,
+      300,
+      600
+    ],
+    "model_sha256": {
+      "C1": "3a46ccc64c7f3682ddf191cfd05eb4fa839dcfc3c3e0b14977f13ba1134b8b0c",
+      "C2": "2ecb8f179466f7f2f009954c27861c834ceb646bf6178bbfa8f669d81f4739d4",
+      "C3": "ca6d1b8c64a323b662585276634c4c144d76854d4d934a59682273df703c549d",
+      "C4": "a458ea73ea049caf847a8cd05ca91553280beae3eba3f5d74a1f9aef61cfc025"
+    },
+    "rosters_sha256": "0f7894a964e2030251964e14d8eca8beb9cb861f78987ac2745e1464bf396d34",
+    "router_sha256": "9f5e09d0ea0dd483644d5c7612f4c046616c5bf0ea77661b47fd12ba946ecad0",
+    "threshold_order": [
+      4,
+      0,
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      "always_pi",
+      "always_pe"
+    ],
+    "timing_worker_sha256": "91d777a699e61310cd3ceeb3a14a731286750e42b6255283c8949e7638afb6f7"
+  },
+  "rows_sha256": "32d88f90ae2bdc804d40cae1fb66418f39783e937a7c5371e9bd95f717d81d90",
+  "selections": {
+    "C0": {
+      "chosen": 1,
+      "totals": {
+        "0": {
+          "charged_seconds": 193.51310659974115,
+          "proofs": 101
+        },
+        "1": {
+          "charged_seconds": 192.9094228997128,
+          "proofs": 101
+        },
+        "2": {
+          "charged_seconds": 229.75753279967466,
+          "proofs": 100
+        },
+        "3": {
+          "charged_seconds": 228.99432339973282,
+          "proofs": 100
+        },
+        "4": {
+          "charged_seconds": 252.4638482996961,
+          "proofs": 100
+        },
+        "5": {
+          "charged_seconds": 251.84548529965105,
+          "proofs": 100
+        },
+        "6": {
+          "charged_seconds": 252.5114034996368,
+          "proofs": 100
+        },
+        "7": {
+          "charged_seconds": 252.58952739968663,
+          "proofs": 100
+        },
+        "8": {
+          "charged_seconds": 253.39382599969395,
+          "proofs": 100
+        },
+        "always_pe": {
+          "charged_seconds": 260.1716683997656,
+          "proofs": 100
+        },
+        "always_pi": {
+          "charged_seconds": 199.56834979978157,
+          "proofs": 101
+        }
+      }
+    },
+    "C1": {
+      "chosen": "always_pi",
+      "totals": {
+        "0": {
+          "charged_seconds": 116.13187469978584,
+          "proofs": 102
+        },
+        "1": {
+          "charged_seconds": 115.68865519977408,
+          "proofs": 102
+        },
+        "2": {
+          "charged_seconds": 168.82152319978923,
+          "proofs": 101
+        },
+        "3": {
+          "charged_seconds": 168.41589019971434,
+          "proofs": 101
+        },
+        "4": {
+          "charged_seconds": 205.74410399969202,
+          "proofs": 101
+        },
+        "5": {
+          "charged_seconds": 205.58899409964215,
+          "proofs": 101
+        },
+        "6": {
+          "charged_seconds": 205.92126319964882,
+          "proofs": 101
+        },
+        "7": {
+          "charged_seconds": 206.02129219978815,
+          "proofs": 101
+        },
+        "8": {
+          "charged_seconds": 206.87551949970657,
+          "proofs": 101
+        },
+        "always_pe": {
+          "charged_seconds": 260.1716683997656,
+          "proofs": 100
+        },
+        "always_pi": {
+          "charged_seconds": 114.51888789981604,
+          "proofs": 102
+        }
+      }
+    },
+    "C2": {
+      "chosen": 1,
+      "totals": {
+        "0": {
+          "charged_seconds": 181.16646119998768,
+          "proofs": 102
+        },
+        "1": {
+          "charged_seconds": 180.69961009995313,
+          "proofs": 102
+        },
+        "2": {
+          "charged_seconds": 233.38695169979474,
+          "proofs": 101
+        },
+        "3": {
+          "charged_seconds": 232.18568509991746,
+          "proofs": 101
+        },
+        "4": {
+          "charged_seconds": 236.3364315998042,
+          "proofs": 101
+        },
+        "5": {
+          "charged_seconds": 235.5428519998677,
+          "proofs": 101
+        },
+        "6": {
+          "charged_seconds": 235.71588849986438,
+          "proofs": 101
+        },
+        "7": {
+          "charged_seconds": 235.64479239983484,
+          "proofs": 101
+        },
+        "8": {
+          "charged_seconds": 236.05048409983283,
+          "proofs": 101
+        },
+        "always_pe": {
+          "charged_seconds": 260.1716683997656,
+          "proofs": 100
+        },
+        "always_pi": {
+          "charged_seconds": 185.9083813999896,
+          "proofs": 102
+        }
+      }
+    },
+    "C3": {
+      "chosen": 1,
+      "totals": {
+        "0": {
+          "charged_seconds": 155.3125153000001,
+          "proofs": 102
+        },
+        "1": {
+          "charged_seconds": 154.79926239990164,
+          "proofs": 102
+        },
+        "2": {
+          "charged_seconds": 201.13931719982065,
+          "proofs": 101
+        },
+        "3": {
+          "charged_seconds": 200.55956639995566,
+          "proofs": 101
+        },
+        "4": {
+          "charged_seconds": 234.5143310999265,
+          "proofs": 101
+        },
+        "5": {
+          "charged_seconds": 234.24458519986365,
+          "proofs": 101
+        },
+        "6": {
+          "charged_seconds": 234.79227109981002,
+          "proofs": 101
+        },
+        "7": {
+          "charged_seconds": 235.0830634998274,
+          "proofs": 101
+        },
+        "8": {
+          "charged_seconds": 233.77748839970445,
+          "proofs": 101
+        },
+        "always_pe": {
+          "charged_seconds": 260.1716683997656,
+          "proofs": 100
+        },
+        "always_pi": {
+          "charged_seconds": 187.36094759998377,
+          "proofs": 102
+        }
+      }
+    },
+    "C4": {
+      "chosen": 1,
+      "totals": {
+        "0": {
+          "charged_seconds": 155.74100239982363,
+          "proofs": 102
+        },
+        "1": {
+          "charged_seconds": 155.29391729983035,
+          "proofs": 102
+        },
+        "2": {
+          "charged_seconds": 197.88814829965122,
+          "proofs": 101
+        },
+        "3": {
+          "charged_seconds": 197.3921244997182,
+          "proofs": 101
+        },
+        "4": {
+          "charged_seconds": 231.41656819969648,
+          "proofs": 101
+        },
+        "5": {
+          "charged_seconds": 231.00201669964008,
+          "proofs": 101
+        },
+        "6": {
+          "charged_seconds": 231.48551119974582,
+          "proofs": 101
+        },
+        "7": {
+          "charged_seconds": 231.56348379974952,
+          "proofs": 101
+        },
+        "8": {
+          "charged_seconds": 231.75440689973766,
+          "proofs": 101
+        },
+        "always_pe": {
+          "charged_seconds": 260.1716683997656,
+          "proofs": 100
+        },
+        "always_pi": {
+          "charged_seconds": 159.41911789984442,
+          "proofs": 102
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "discovery_and_solver_parity": [
+    {
+      "instance_id": "Catanzaro__Tabela1__datA3",
+      "nodes": 968,
+      "raw_dir": "verification\\pilot-v1-interim-checks\\raw\\solver\\8df737e9210c42c48abc6b0582dfd7a9",
+      "route": "PE",
+      "states": 13
+    },
+    {
+      "instance_id": "Catanzaro__Tabela1__datB9",
+      "nodes": 5063,
+      "raw_dir": "verification\\pilot-v1-interim-checks\\raw\\solver\\624843ac466d4892b2cd36d16137786c",
+      "route": "PI",
+      "states": 23
+    },
+    {
+      "instance_id": "Catanzaro__Tabela2__datA1",
+      "nodes": 81,
+      "raw_dir": "verification\\pilot-v1-interim-checks\\raw\\solver\\c963665f68104b2b811af927bf81ff37",
+      "route": "PE",
+      "states": 9
+    },
+    {
+      "instance_id": "Crama__Tabela4__s1n008",
+      "nodes": 4734,
+      "raw_dir": "verification\\pilot-v1-interim-checks\\raw\\solver\\911df9940beb40a49c7cb6b2f554151e",
+      "route": "PE",
+      "states": 13
+    },
+    {
+      "instance_id": "Yanasse__Tabela2__L13-1",
+      "nodes": 372,
+      "raw_dir": "verification\\pilot-v1-interim-checks\\raw\\solver\\c692c8823b004ec8a44d31865fe0364b",
+      "route": "PI",
+      "states": 11
+    }
+  ],
+  "historical_teacher_and_feature_parity": {
+    "10": {
+      "instance_id": "Catanzaro__Tabela1__datB9",
+      "raw_dir": "verification\\pilot-v1-interim-checks\\raw\\teacher\\69def1589e9a4b2a8f0a6bca6fd1cccd",
+      "state_key": "1092306b0b93be1cb33b27124a9045b40a791b6b6ab343e99035c9a71352825b"
+    },
+    "11": {
+      "instance_id": "Catanzaro__Tabela1__datB9",
+      "raw_dir": "verification\\pilot-v1-interim-checks\\raw\\teacher\\dcd94750c21747048220ea1ea077730b",
+      "state_key": "73204406165c43f041db3bb76af89347ecbad22a5391906ad3bbab46be1c3419"
+    },
+    "12": {
+      "instance_id": "Catanzaro__Tabela1__datB9",
+      "raw_dir": "verification\\pilot-v1-interim-checks\\raw\\teacher\\14f629cc9dc749da9417c622d49d21b6",
+      "state_key": "a753ec70c1e860827a196c9741ced22fd76d146f3ec22c0bbdd1a4005b228e60"
+    }
+  },
+  "pilot": "pilot-v1",
+  "rejected_label_mutations": [
+    "bad_job",
+    "boolean_cost",
+    "censored",
+    "duplicate_job",
+    "fractional_cost",
+    "incomplete",
+    "infinite_cost",
+    "invalid_tie_count",
+    "negative_cost",
+    "nonfinite_feature",
+    "overflow_cost",
+    "string_cost",
+    "wrong_minimum",
+    "zero_cost"
+  ],
+  "validation_nonpruned_ceilings": {
+    "10": 300,
+    "11": 60,
+    "12": 15,
+    "13": 5
+  },
+  "verified_label_counts": {
+    "10:COMPLETE": 10,
+    "11:CENSORED": 2,
+    "11:COMPLETE": 8,
+    "12:CENSORED": 1,
+    "12:COMPLETE": 6,
+    "13:CENSORED": 1,
+    "13:COMPLETE": 1,
+    "2:COMPLETE": 8,
+    "3:COMPLETE": 8,
+    "4:COMPLETE": 10,
+    "5:COMPLETE": 16,
+    "6:COMPLETE": 16,
+    "7:COMPLETE": 15,
+    "8:COMPLETE": 11,
+    "9:COMPLETE": 10
+  }
+}

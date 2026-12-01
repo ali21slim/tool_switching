@@ -1,0 +1,16 @@
+{
+  "attempt": "attempt-1796069250384437300",
+  "duration_seconds": 23.76999000000069,
+  "outputs": {
+    "attempt-1796069250384437300/data_manifest.json": "4b2f1833d9c85a5b9563d41840e79beb542a310bfd28e16a83f06dd3f4d4b034",
+    "attempt-1796069250384437300/environment.json": "e04fd4bc03bfbad629abeb84cf30ca2dc2dae66080f1c28405c575580f47e3cf",
+    "attempt-1796069250384437300/extrapolation_parity.json": "33ecbf0d1d1bbb7f794d85784a61195fe49b458a1b4b0aa6daabf474574514b4",
+    "attempt-1796069250384437300/models/xgboost.sspmodel": "99f709255b6c48f58ea03059abb454f752f9139cc71c803bdf79d2bb870bbc37",
+    "attempt-1796069250384437300/models/xgboost.xgb.json": "d090f6981c8f79519b451cfb6e7d791f9d2f917a0fd20989983a8af72decf9cd",
+    "attempt-1796069250384437300/native_parity.json": "8684551542e71e99f19b6ab53070f9fe78c0ca25195e93b966cdb76730cbe383",
+    "attempt-1796069250384437300/offline_metrics.csv": "a067b4193cb946a9f44e6e1a3f04fc644bf828b3d59d546b6b22f9540abd783b",
+    "attempt-1796069250384437300/offline_prediction_seconds.json": "6bcacd5e0c881a33bf76927a4068f1777b5d78aa6529fb790d097cf474f29cde",
+    "attempt-1796069250384437300/training_failures.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "attempt-1796069250384437300/training_xgboost.json": "4f9258312c832221a80e96d25f5e4aaefede3bf2c65349b16be3cb154f73bf92"
+  }
+}

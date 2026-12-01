@@ -1,0 +1,241 @@
+{
+  "canonical_sha256": "9f5e09d0ea0dd483644d5c7612f4c046616c5bf0ea77661b47fd12ba946ecad0",
+  "instrumented_sha256": "91d777a699e61310cd3ceeb3a14a731286750e42b6255283c8949e7638afb6f7",
+  "parity": [
+    {
+      "arm": "PI",
+      "instrumented": {
+        "exit_code": 0,
+        "memory_bytes": 8589934592,
+        "peak_campaign_rss_bytes": 54087680,
+        "peak_tree_rss_bytes": 1376256,
+        "process_cap": 12.0,
+        "raw_dir": "verification\\timing-parity\\raw\\instrumented\\17c57ed65a5446a29a9fd8f5e9c41717",
+        "requested_cap": 12.0,
+        "wall_seconds": 0.09787280001910403,
+        "watchdog": null
+      },
+      "nodes": 81,
+      "original": "Catanzaro__Tabela2__datA1",
+      "reference": {
+        "exit_code": 0,
+        "memory_bytes": 8589934592,
+        "peak_campaign_rss_bytes": 54398976,
+        "peak_tree_rss_bytes": 1740800,
+        "process_cap": 12.0,
+        "raw_dir": "verification\\timing-parity\\raw\\canonical\\2936532b1bcf4eba80377d174800ad9e",
+        "requested_cap": 12.0,
+        "wall_seconds": 0.11570049996953458,
+        "watchdog": null
+      },
+      "route": "PE"
+    },
+    {
+      "arm": "PE",
+      "instrumented": {
+        "exit_code": 0,
+        "memory_bytes": 8589934592,
+        "peak_campaign_rss_bytes": 54214656,
+        "peak_tree_rss_bytes": 1507328,
+        "process_cap": 12.0,
+        "raw_dir": "verification\\timing-parity\\raw\\instrumented\\3a70bad4751e4f3e91359c1c1fc9f3a9",
+        "requested_cap": 12.0,
+        "wall_seconds": 0.036194799991790205,
+        "watchdog": null
+      },
+      "nodes": 540,
+      "original": "Catanzaro__Tabela2__datA1",
+      "reference": {
+        "exit_code": 0,
+        "memory_bytes": 8589934592,
+        "peak_campaign_rss_bytes": 53919744,
+        "peak_tree_rss_bytes": 1212416,
+        "process_cap": 12.0,
+        "raw_dir": "verification\\timing-parity\\raw\\canonical\\06d88aa1120c49e4b563bf7a10796987",
+        "requested_cap": 12.0,
+        "wall_seconds": 0.043312399997375906,
+        "watchdog": null
+      },
+      "route": "PE"
+    },
+    {
+      "arm": "mlp",
+      "instrumented": {
+        "exit_code": 0,
+        "memory_bytes": 8589934592,
+        "peak_campaign_rss_bytes": 66912256,
+        "peak_tree_rss_bytes": 14204928,
+        "process_cap": 12.0,
+        "raw_dir": "verification\\timing-parity\\raw\\instrumented\\60fcd19da25840428341b267ca9d87e3",
+        "requested_cap": 12.0,
+        "wall_seconds": 0.20397650002269074,
+        "watchdog": null
+      },
+      "nodes": 793,
+      "original": "Catanzaro__Tabela2__datA1",
+      "reference": {
+        "exit_code": 0,
+        "memory_bytes": 8589934592,
+        "peak_campaign_rss_bytes": 66920448,
+        "peak_tree_rss_bytes": 14213120,
+        "process_cap": 12.0,
+        "raw_dir": "verification\\timing-parity\\raw\\canonical\\a016ee6152ef496d980762e1758d260d",
+        "requested_cap": 12.0,
+        "wall_seconds": 0.15134620002936572,
+        "watchdog": null
+      },
+      "route": "PE"
+    },
+    {
+      "arm": "xgboost",
+      "instrumented": {
+        "exit_code": 0,
+        "memory_bytes": 8589934592,
+        "peak_campaign_rss_bytes": 60747776,
+        "peak_tree_rss_bytes": 14389248,
+        "process_cap": 12.0,
+        "raw_dir": "verification\\timing-parity\\raw\\instrumented\\c271045d62a849a1b7bfe1ebfd8df2ff",
+        "requested_cap": 12.0,
+        "wall_seconds": 0.1549154000240378,
+        "watchdog": null
+      },
+      "nodes": 659,
+      "original": "Catanzaro__Tabela2__datA1",
+      "reference": {
+        "exit_code": 0,
+        "memory_bytes": 8589934592,
+        "peak_campaign_rss_bytes": 60575744,
+        "peak_tree_rss_bytes": 14409728,
+        "process_cap": 12.0,
+        "raw_dir": "verification\\timing-parity\\raw\\canonical\\b685d948a03743128b2b984fc5e88e94",
+        "requested_cap": 12.0,
+        "wall_seconds": 0.18277569999918342,
+        "watchdog": null
+      },
+      "route": "PE"
+    },
+    {
+      "arm": "PI",
+      "instrumented": {
+        "exit_code": 0,
+        "memory_bytes": 8589934592,
+        "peak_campaign_rss_bytes": 60608512,
+        "peak_tree_rss_bytes": 14000128,
+        "process_cap": 12.0,
+        "raw_dir": "verification\\timing-parity\\raw\\instrumented\\a0fc06e31b5d4227af8563c7fab817b8",
+        "requested_cap": 12.0,
+        "wall_seconds": 0.213413700053934,
+        "watchdog": null
+      },
+      "nodes": 372,
+      "original": "Yanasse__Tabela2__L13-1",
+      "reference": {
+        "exit_code": 0,
+        "memory_bytes": 8589934592,
+        "peak_campaign_rss_bytes": 60469248,
+        "peak_tree_rss_bytes": 13877248,
+        "process_cap": 12.0,
+        "raw_dir": "verification\\timing-parity\\raw\\canonical\\9213ecf290ca4cbca8d1419a8a9aebc4",
+        "requested_cap": 12.0,
+        "wall_seconds": 0.2732211000402458,
+        "watchdog": null
+      },
+      "route": "PI"
+    },
+    {
+      "arm": "PE",
+      "instrumented": {
+        "exit_code": 0,
+        "memory_bytes": 8589934592,
+        "peak_campaign_rss_bytes": 59813888,
+        "peak_tree_rss_bytes": 13934592,
+        "process_cap": 12.0,
+        "raw_dir": "verification\\timing-parity\\raw\\instrumented\\88ead8a7b58b425fa6e18d37adfc9911",
+        "requested_cap": 12.0,
+        "wall_seconds": 0.28502820001449436,
+        "watchdog": null
+      },
+      "nodes": 5520,
+      "original": "Yanasse__Tabela2__L13-1",
+      "reference": {
+        "exit_code": 0,
+        "memory_bytes": 8589934592,
+        "peak_campaign_rss_bytes": 60411904,
+        "peak_tree_rss_bytes": 13807616,
+        "process_cap": 12.0,
+        "raw_dir": "verification\\timing-parity\\raw\\canonical\\c31d0b23c5db420bbf7801937163b5b3",
+        "requested_cap": 12.0,
+        "wall_seconds": 0.278114499989897,
+        "watchdog": null
+      },
+      "route": "PI"
+    },
+    {
+      "arm": "mlp",
+      "instrumented": {
+        "exit_code": 0,
+        "memory_bytes": 8589934592,
+        "peak_campaign_rss_bytes": 60149760,
+        "peak_tree_rss_bytes": 14188544,
+        "process_cap": 12.0,
+        "raw_dir": "verification\\timing-parity\\raw\\instrumented\\6e8edc13475343a1b2a7080b5e7d6af8",
+        "requested_cap": 12.0,
+        "wall_seconds": 0.2164547999855131,
+        "watchdog": null
+      },
+      "nodes": 306,
+      "original": "Yanasse__Tabela2__L13-1",
+      "reference": {
+        "exit_code": 0,
+        "memory_bytes": 8589934592,
+        "peak_campaign_rss_bytes": 60190720,
+        "peak_tree_rss_bytes": 14249984,
+        "process_cap": 12.0,
+        "raw_dir": "verification\\timing-parity\\raw\\canonical\\a4371f886e7b4d7fb317e7299c41c309",
+        "requested_cap": 12.0,
+        "wall_seconds": 0.21320310002192855,
+        "watchdog": null
+      },
+      "route": "PI"
+    },
+    {
+      "arm": "xgboost",
+      "instrumented": {
+        "exit_code": 0,
+        "memory_bytes": 8589934592,
+        "peak_campaign_rss_bytes": 60420096,
+        "peak_tree_rss_bytes": 14471168,
+        "process_cap": 12.0,
+        "raw_dir": "verification\\timing-parity\\raw\\instrumented\\5d2d28252ea443eba7eacee19f1333df",
+        "requested_cap": 12.0,
+        "wall_seconds": 0.3852923000231385,
+        "watchdog": null
+      },
+      "nodes": 854,
+      "original": "Yanasse__Tabela2__L13-1",
+      "reference": {
+        "exit_code": 0,
+        "memory_bytes": 8589934592,
+        "peak_campaign_rss_bytes": 60506112,
+        "peak_tree_rss_bytes": 14524416,
+        "process_cap": 12.0,
+        "raw_dir": "verification\\timing-parity\\raw\\canonical\\b6ca8465cf2e44ba9418829bc0d648b3",
+        "requested_cap": 12.0,
+        "wall_seconds": 0.36583349999273196,
+        "watchdog": null
+      },
+      "route": "PI"
+    }
+  ],
+  "root_proof": {
+    "exit_code": 0,
+    "memory_bytes": 8589934592,
+    "peak_campaign_rss_bytes": 47206400,
+    "peak_tree_rss_bytes": 1216512,
+    "process_cap": 4.0,
+    "raw_dir": "verification\\timing-parity\\raw\\root-proof\\04f95dfaf31b4cebadd79a84f6739e88",
+    "requested_cap": 4.0,
+    "wall_seconds": 0.07907310000155121,
+    "watchdog": null
+  }
+}

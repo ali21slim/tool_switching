@@ -1,0 +1,91 @@
+{
+  "checks": {
+    "discovery_recovery": {
+      "path": "verification/recovery-discovery-v2/interruption.json",
+      "sha256": "f591e16132fd342dca7753f4a587a3d8d3d88fe456753e0d79a6a47ea4206ae3"
+    },
+    "historical_export_parity": {
+      "path": "verification/historical-export-check/native_parity.json",
+      "sha256": "0b8f20cb13b43af005d4963149a83bf6374db8cb10f967e091c396a35e35c4ee"
+    },
+    "native_timing_and_root_proof": {
+      "path": "verification/timing-parity/report.json",
+      "sha256": "ed304550bcd8f68ddec51aa35663717beee5824870861bf280dc32ac54d354d8"
+    },
+    "pi_ctest": {
+      "path": "verification/pi-after.log",
+      "sha256": "36201fd760baadc1f2c8a725653b053670bc242d2af556e8aedcd98f5d0b7beb"
+    },
+    "pilot_parity": {
+      "path": "verification/pilot-v1-checks/report.json",
+      "sha256": "1296bf08062d86f8c64e807f6e9023ff71bc1baa021da6df1e99992f5f44e09a"
+    },
+    "python_tests": {
+      "path": "verification/python-after.log",
+      "sha256": "38307809330945331e1aedf08405a083e4c3c6b132dd12fb02fb73d4cd1303bf"
+    },
+    "router_ctest": {
+      "path": "verification/router-after.log",
+      "sha256": "6318df09f5e508bbea87350020e7dc2bf7f6a48ac71fd686765788cc1bcc29d3"
+    },
+    "staged_scheduler": {
+      "path": "verification/campaign-integration/report.json",
+      "sha256": "0cb0e376ce9c92e29134c58c5add9ee7d31bb54225fbe8fbf1f672d129703c11"
+    },
+    "supply": {
+      "path": "verification/pilot-supply/summary.json",
+      "sha256": "3320199f3d410541ac99d94445758849f087539f49a8bd2a625e3ba69827060b"
+    },
+    "teacher_recovery": {
+      "path": "verification/recovery-teacher/interruption.json",
+      "sha256": "12dc911e80e685849c0a3cf046bc967e215905c0c93ed32bef3a6822fc1c3e7e"
+    },
+    "worker_and_limits": {
+      "path": "verification/limits/report.json",
+      "sha256": "f7297dda016b2c361afd6b05b162a2f352f1d27ac8769e27545270309c193a4a"
+    }
+  },
+  "collection_config_sha256": "f893760d5dc187fedc1946fc291bfd342f2b8e3a3c0f12c7fe45accbe0f418b1",
+  "executables": {
+    "ssp_deployment_pi.exe": "5bd6a719826c4a8cbdba9c0a2f9c7ca5faa4149641d5cd8f821b9724d1b8c4ff",
+    "ssp_deployment_router_timing.exe": "91d777a699e61310cd3ceeb3a14a731286750e42b6255283c8949e7638afb6f7",
+    "ssp_pi_depth1_targeted.exe": "6bf5a0b6458647edb4fafb4ad6cacb2d2c3976a328dc8e46c99a24bd83933876",
+    "ssp_router.exe": "9f5e09d0ea0dd483644d5c7612f4c046616c5bf0ea77661b47fd12ba946ecad0"
+  },
+  "phase": 2,
+  "pilot_cost_per_complete_vector_seconds": {
+    "2": 0.05304032001295127,
+    "3": 0.0613199400017038,
+    "4": 0.09329749998869374,
+    "5": 0.13331367222902676,
+    "6": 0.2692124777693405,
+    "7": 0.5067604176378261,
+    "8": 0.9676270307614826,
+    "9": 0.6472823583317222,
+    "10": 3.1322545083239675,
+    "11": 19.31321571249282,
+    "12": 50.544586583321994,
+    "13": 77.69535419996828
+  },
+  "samples": {
+    "2": 10,
+    "3": 10,
+    "4": 12,
+    "5": 18,
+    "6": 18,
+    "7": 17,
+    "8": 13,
+    "9": 12,
+    "10": 12,
+    "11": 8,
+    "12": 6,
+    "13": 1
+  },
+  "status": "pass",
+  "validation_unpruned_ceiling": {
+    "10": 300,
+    "11": 60,
+    "12": 15,
+    "13": 5
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "diagnostics": {
+    "exit_code": 137,
+    "memory_bytes": 8589934592,
+    "peak_campaign_rss_bytes": 74702848,
+    "peak_tree_rss_bytes": 26955776,
+    "process_cap": 60.0,
+    "raw_dir": "evaluation\\fresh_holdout\\Yanasse__Tabela4__L26-7\\raw\\preprocess\\1245382a90ae4e0fbc30854b469bdccf",
+    "requested_cap": 60.0,
+    "wall_seconds": 60.01521199999843,
+    "watchdog": "STAGE_TIME_LIMIT"
+  },
+  "native": {
+    "failure_reason": "STAGE_TIME_LIMIT",
+    "status": "TIME_LIMIT",
+    "termination_reason": "STAGE_TIME_LIMIT"
+  },
+  "original_load_seconds": 0.005003799975384027,
+  "snapshot": null,
+  "snapshot_verification_seconds": 7.00005330145359e-07
+}

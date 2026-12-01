@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/ssp_pe_depth1.dir/link.d CMakeFiles/ssp_pe_depth1.dir/src/pe_depth1_main.cpp.o -o ssp_pe_depth1  libssp_pe_core.a shared/libssp_core.a

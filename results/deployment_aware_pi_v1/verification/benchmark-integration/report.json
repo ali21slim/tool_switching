@@ -1,0 +1,95 @@
+{
+  "end_to_end_worker_sha256": "ce6d309b1158409dc2aed2ac175ca7adf5502a690146c7bb7e22fb8f1b34bb34",
+  "fixtures": [
+    {
+      "canonical_sha256": "115bcd2850aa62c68ecebe190861e2d33171822c8ef6356cfcf8a3e2f1abe131",
+      "capacity": 5,
+      "family": "Catanzaro",
+      "fingerprint": "006070368ff2a52cf7cc66a9d3424ff56c1ed77c2d78195db8187f04a3bc0742",
+      "instance_id": "Catanzaro__Tabela2__datA1",
+      "n_jobs": 10,
+      "n_tools": 10,
+      "normalized_path": "data/normalized/Catanzaro/Tabela2/datA1.ssp",
+      "raw_sha256": "3674449fcd9baf43c39e5d80a84f96ac6863ac4efd9b0fee4b03295024f82166",
+      "source_relative_path": "data/raw/hgs_ssp/Instances/Catanzaro/Tabela2/datA1",
+      "split": "train"
+    },
+    {
+      "canonical_sha256": "3512d906b06d68c24c0086f1df5ccd9f1f597d3f80719deebd4d55b61b4228e0",
+      "capacity": 10,
+      "family": "Yanasse",
+      "fingerprint": "6c61b0ee0bafe22de9f9092941bc52df82f06361885855d5ea315204d2d28f17",
+      "instance_id": "Yanasse__Tabela2__L13-1",
+      "n_jobs": 9,
+      "n_tools": 25,
+      "normalized_path": "data/normalized/Yanasse/Tabela2/L13-1.ssp",
+      "raw_sha256": "fd6709a7d902323fd22b8d59551a0bf186cb606ae4ae3c5712747cd25e8f89a9",
+      "source_relative_path": "data/raw/hgs_ssp/Instances/Yanasse/Tabela2/L13-1.txt",
+      "split": "train"
+    },
+    {
+      "canonical_sha256": "73b95d74dc9f2925e7ce7519af2d29587362fbdb787b33e688d8a32f0b95655c",
+      "capacity": 12,
+      "family": "Catanzaro",
+      "fingerprint": "b3bb3aeb2e097790969437f05236f4528292eb33251ca666edfa1972e666dffd",
+      "instance_id": "Catanzaro__Tabela4__datB10",
+      "n_jobs": 15,
+      "n_tools": 20,
+      "normalized_path": "data/normalized/Catanzaro/Tabela4/datB10.ssp",
+      "raw_sha256": "a316cbb1a8fc3c4aef15c1426bee3d4eb4171092413786c4bcb9d08195b5bfe9",
+      "source_relative_path": "data/raw/hgs_ssp/Instances/Catanzaro/Tabela4/datB10",
+      "split": "train"
+    }
+  ],
+  "native": [
+    {
+      "actual": "PROVEN",
+      "diagnostics": {
+        "exit_code": 0,
+        "memory_bytes": 8589934592,
+        "peak_campaign_rss_bytes": 64454656,
+        "peak_tree_rss_bytes": 17088512,
+        "process_cap": 16.0,
+        "raw_dir": "verification\\benchmark-integration\\Catanzaro__Tabela2__datA1\\raw\\native-end-to-end\\be44a6c854dd4611aff6a45442c89054",
+        "requested_cap": 16.0,
+        "wall_seconds": 0.3101551000145264,
+        "watchdog": null
+      },
+      "expected": "PROVEN",
+      "original": "Catanzaro__Tabela2__datA1"
+    },
+    {
+      "actual": "PROVEN",
+      "diagnostics": {
+        "exit_code": 0,
+        "memory_bytes": 8589934592,
+        "peak_campaign_rss_bytes": 61911040,
+        "peak_tree_rss_bytes": 14733312,
+        "process_cap": 16.0,
+        "raw_dir": "verification\\benchmark-integration\\Yanasse__Tabela2__L13-1\\raw\\native-end-to-end\\4b737a9dc9fe47219adf5985a8b091bb",
+        "requested_cap": 16.0,
+        "wall_seconds": 0.2683936000103131,
+        "watchdog": null
+      },
+      "expected": "PROVEN",
+      "original": "Yanasse__Tabela2__L13-1"
+    },
+    {
+      "actual": "PREPROCESS_PROVEN",
+      "diagnostics": {
+        "exit_code": 0,
+        "memory_bytes": 8589934592,
+        "peak_campaign_rss_bytes": 71843840,
+        "peak_tree_rss_bytes": 25182208,
+        "process_cap": 16.0,
+        "raw_dir": "verification\\benchmark-integration\\Catanzaro__Tabela4__datB10\\raw\\native-end-to-end\\12a1f8857b134d23bc986f31666ea0d4",
+        "requested_cap": 16.0,
+        "wall_seconds": 4.345113300019875,
+        "watchdog": null
+      },
+      "expected": "PREPROCESS_PROVEN",
+      "original": "Catanzaro__Tabela4__datB10"
+    }
+  ],
+  "rows": 165
+}

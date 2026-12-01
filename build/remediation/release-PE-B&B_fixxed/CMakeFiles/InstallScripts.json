@@ -1,0 +1,8 @@
+{
+	"InstallScripts" : 
+	[
+		"C:/Users/jawad/Desktop/Projects/tool_switching/build/remediation/release-PE-B&B_fixxed/cmake_install.cmake",
+		"C:/Users/jawad/Desktop/Projects/tool_switching/build/remediation/release-PE-B&B_fixxed/shared/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

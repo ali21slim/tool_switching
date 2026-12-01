@@ -1,0 +1,10 @@
+{
+  "anomalies_sha256": "0498a30ee947d7534d39bae537f6f4cb0d5cd7e8fd5b7ea4b54c5fc25af6be74",
+  "groups": 9,
+  "rows_sha256": {
+    "cross_size": "83b354b8dd0866f3230ddec3be79fec390c26872ac4d5963dc1811e1b09e3ccf",
+    "fresh_holdout": "1efc8882fd1f6009762d90e9e621fc352da28ba073e178ce4560c49c3085d605",
+    "frozen_e11": "352ef8132e6428f6f2830d06223ffff4b6de4ecaa884f898ecb54d8c1f8e6284",
+    "independent_holdout": "e1ce2222a71f825146faeab90321214427f4f5ba1326181af0818bda935ec6b8"
+  }
+}

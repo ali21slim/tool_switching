@@ -1,0 +1,35 @@
+-- Configuring done (0.1s)
+-- Generating done (1.4s)
+-- Build files have been written to: /mnt/c/Users/jawad/Desktop/Projects/tool_switching/build/remediation/linux-PI-B&B
+[ 10%] Built target ssp_pi_depth1
+[ 10%] Built target ssp_depth1_tests
+[ 12%] Building CXX object CMakeFiles/ssp_paper.dir/src/paper_ssp/main.cpp.o
+[ 17%] Built target ssp_pi_depth1_online
+[ 22%] Built target ssp_pi_mlp
+[ 44%] Built target ssp_core
+[ 50%] Built target ssp_pi_depth1_online_tests
+[ 55%] Built target ssp_pi_depth1_targeted
+[ 58%] Built target ssp_lookahead_probe
+[ 62%] Built target ssp_gap_verify
+[ 65%] Built target ssp_solver
+[ 68%] Built target ssp_initializer
+[ 72%] Built target ssp_pe_core
+[ 75%] Built target ssp_pe_depth1
+[ 79%] Built target ssp_pe
+[ 93%] Built target ssp_tests
+[ 96%] Built target ssp_pe_tests
+[ 98%] Linking CXX executable ssp_paper
+[100%] Built target ssp_paper
+Test project /mnt/c/Users/jawad/Desktop/Projects/tool_switching/build/remediation/linux-PI-B&B
+    Start 1: ssp_tests
+1/4 Test #1: ssp_tests ........................   Passed    0.92 sec
+    Start 2: ssp_depth1_tests
+2/4 Test #2: ssp_depth1_tests .................   Passed    0.01 sec
+    Start 3: ssp_pi_depth1_online_tests
+3/4 Test #3: ssp_pi_depth1_online_tests .......   Passed    0.39 sec
+    Start 4: ssp_pe_tests
+4/4 Test #4: ssp_pe_tests .....................   Passed    1.25 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =   2.67 sec

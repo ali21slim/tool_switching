@@ -1,0 +1,135 @@
+{
+  "candidates": [
+    {
+      "Q1": 153,
+      "job": 8,
+      "probe_seconds": 1.3162434,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 17,
+      "job": 9,
+      "probe_seconds": 1.4740306,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 1932,
+      "job": 10,
+      "probe_seconds": 15.4660314,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 822,
+      "job": 11,
+      "probe_seconds": 22.4517393,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 17,
+      "job": 12,
+      "probe_seconds": 22.6326873,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 17,
+      "job": 13,
+      "probe_seconds": 22.8109881,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 17,
+      "job": 17,
+      "probe_seconds": 22.9798446,
+      "status": "CANDIDATE_COMPLETE"
+    }
+  ],
+  "diagnostics": {
+    "exit_code": 137,
+    "memory_bytes": 8589934592,
+    "peak_campaign_rss_bytes": 226729984,
+    "peak_tree_rss_bytes": 14577664,
+    "process_cap": 30.0,
+    "raw_dir": "dataset\\deployment_aware\\train\\Yanasse__Tabela4__L19-7\\raw\\teacher\\d1a7263abc644341ad9320280cf7476d",
+    "requested_cap": 30.0,
+    "wall_seconds": 30.015691600041464,
+    "watchdog": "STAGE_TIME_LIMIT"
+  },
+  "instance_id": "Yanasse__Tabela4__L19-7",
+  "label": {
+    "failure_reason": "STAGE_TIME_LIMIT",
+    "status": "CENSORED"
+  },
+  "snapshot_id": "7c1736c3d349a528055041fe5afdc200fc027b26a10a16d27207620ea3a5a2f8",
+  "state": {
+    "PI_job": 21,
+    "U": 6,
+    "bounds": [
+      5,
+      5,
+      0,
+      5
+    ],
+    "depth": 13,
+    "event": "branching_state",
+    "incumbent_solution": [
+      11,
+      13,
+      9,
+      17,
+      18,
+      14,
+      20,
+      5,
+      8,
+      1,
+      7,
+      3,
+      2,
+      21,
+      4,
+      6,
+      23,
+      24,
+      22,
+      0,
+      12,
+      19,
+      10,
+      16,
+      15
+    ],
+    "prefix": [
+      16,
+      4,
+      2,
+      6,
+      3,
+      23,
+      1,
+      24,
+      0,
+      7,
+      20,
+      5,
+      15,
+      14,
+      18
+    ],
+    "remaining": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      17,
+      19,
+      21,
+      22
+    ],
+    "remaining_n": 10,
+    "state_visit_id": 938,
+    "trajectory_policy": "published_PI"
+  },
+  "state_key": "dc1a87df55a7e9dd711e8eb75d3c460f1ce1b2a3054cf2e73f9be5288005f40c"
+}

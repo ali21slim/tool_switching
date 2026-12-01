@@ -1,0 +1,92 @@
+{
+  "arm": "C0",
+  "cap": 60.0,
+  "diagnostics": {
+    "exit_code": 0,
+    "memory_bytes": 8589934592,
+    "peak_campaign_rss_bytes": 67203072,
+    "peak_tree_rss_bytes": 13979648,
+    "process_cap": 60.0,
+    "raw_dir": "evaluation\\frozen_e11\\repeats\\Yanasse__Tabela2__L23-5\\run-2\\raw\\C0\\6696af120889492b886750a067d3937e",
+    "requested_cap": 60.0,
+    "wall_seconds": 0.0915281999623403,
+    "watchdog": null
+  },
+  "native": {
+    "UB": 7,
+    "algorithm": "PI",
+    "bound_evaluations": 16,
+    "branching_decisions": 4,
+    "certified_LB": 7,
+    "cpu_seconds": 0.03125,
+    "event": "result",
+    "final_witness_verification_seconds": 0.0001249,
+    "first_candidate": null,
+    "global_optimality_proven": true,
+    "inference_bands": [
+      {
+        "feature_seconds": 0,
+        "inference_seconds": 0,
+        "remaining": "2-9",
+        "scored_decisions": 0
+      },
+      {
+        "feature_seconds": 0,
+        "inference_seconds": 0,
+        "remaining": "10-13",
+        "scored_decisions": 0
+      },
+      {
+        "feature_seconds": 0,
+        "inference_seconds": 0,
+        "remaining": ">13",
+        "scored_decisions": 0
+      }
+    ],
+    "initial_LB": 6,
+    "initial_UB": 7,
+    "initial_witness": [
+      1,
+      4,
+      5,
+      3,
+      8,
+      7,
+      0,
+      2,
+      6
+    ],
+    "instance_loading_seconds": 0.0001099,
+    "memo_hits": 1,
+    "mst_evaluations": 101,
+    "native_search_seconds": 0.0255644,
+    "nodes": 16,
+    "nonexact_prunes": 0,
+    "optimal_objective": 7,
+    "optimality_proven": true,
+    "root_LB": 5,
+    "root_bound_seconds": 0.0020161,
+    "search_complete": true,
+    "search_scope": "global",
+    "search_setup_seconds": 0.0001263,
+    "snapshot_restore_seconds": 0.0008084,
+    "snapshot_sha256": "ce0a5a148d96271fbb3fe19396ad25be8f48e510429a6e1a36a1b86e4f36f325",
+    "status": "PROVEN",
+    "termination_reason": "TREE_COMPLETE",
+    "total_wall_seconds": 0.0295776,
+    "valid_LB": 7,
+    "wall_seconds": 0.0258162,
+    "witness": [
+      1,
+      4,
+      5,
+      3,
+      8,
+      7,
+      0,
+      2,
+      6
+    ]
+  },
+  "snapshot_id": "ce0a5a148d96271fbb3fe19396ad25be8f48e510429a6e1a36a1b86e4f36f325"
+}

@@ -1,0 +1,109 @@
+{
+  "candidates": [
+    {
+      "Q1": 4595,
+      "job": 0,
+      "probe_seconds": 14.4133506,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 22208,
+      "job": 2,
+      "probe_seconds": 60.1628892,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 4236,
+      "job": 3,
+      "probe_seconds": 64.5958138,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 4727,
+      "job": 4,
+      "probe_seconds": 77.6849059,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 20183,
+      "job": 5,
+      "probe_seconds": 111.2942039,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 4230,
+      "job": 6,
+      "probe_seconds": 115.6103889,
+      "status": "CANDIDATE_COMPLETE"
+    }
+  ],
+  "diagnostics": {
+    "exit_code": 137,
+    "memory_bytes": 8589934592,
+    "peak_campaign_rss_bytes": 226729984,
+    "peak_tree_rss_bytes": 17252352,
+    "process_cap": 120.0,
+    "raw_dir": "dataset\\deployment_aware\\train\\Catanzaro__Tabela1__datB8\\raw\\teacher\\16af02a7344347a0aaff814f54f044a5",
+    "requested_cap": 120.0,
+    "wall_seconds": 120.0093289000215,
+    "watchdog": "STAGE_TIME_LIMIT"
+  },
+  "instance_id": "Catanzaro__Tabela1__datB8",
+  "label": {
+    "failure_reason": "STAGE_TIME_LIMIT",
+    "status": "CENSORED"
+  },
+  "snapshot_id": "7ac0c2b8190af994847e1d98ec71b6ae7092180e69d41bf2f3f2a40c552cfa51",
+  "state": {
+    "PI_job": 6,
+    "U": 22,
+    "bounds": [
+      14,
+      12,
+      14,
+      14
+    ],
+    "depth": 1,
+    "event": "branching_state",
+    "incumbent_solution": [
+      14,
+      4,
+      5,
+      12,
+      0,
+      8,
+      3,
+      7,
+      13,
+      10,
+      2,
+      6,
+      11,
+      9,
+      1
+    ],
+    "prefix": [
+      10,
+      1,
+      12
+    ],
+    "remaining": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      13,
+      14
+    ],
+    "remaining_n": 12,
+    "state_visit_id": 2,
+    "trajectory_policy": "published_PI"
+  },
+  "state_key": "2172da127a6871cfc5e530360fa2db34b70e00a0d8d745cd1675c6e0d30bf019"
+}

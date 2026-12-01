@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/ssp_initializer.dir/link.d CMakeFiles/ssp_initializer.dir/src/initializer_main.cpp.o -o ssp_initializer  libssp_core.a

@@ -1,0 +1,2 @@
+{"Q1":10891,"job":0,"probe_seconds":9.6026146000000008,"status":"CANDIDATE_COMPLETE"}
+{"failure_reason":"TIME_LIMIT","lower_bound":{"certification":"counted_online_continuation_nodes","job":1,"nodes":5523},"probe_seconds":14.750871200000001,"status":"CENSORED"}

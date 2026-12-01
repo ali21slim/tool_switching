@@ -1,0 +1,9 @@
+[1/9] Building CXX object CMakeFiles/ssp_router_stage_tests.dir/C_/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/src/instance.cpp.obj
+[2/9] Building CXX object CMakeFiles/ssp_router.dir/C_/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/src/instance.cpp.obj
+[3/9] Building CXX object CMakeFiles/ssp_router_hgs_tests.dir/C_/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/src/instance.cpp.obj
+[4/9] Building CXX object CMakeFiles/ssp_router_stage_tests.dir/native/test_cbb.cpp.obj
+[5/9] Linking CXX executable ssp_router_stage_tests.exe
+[6/9] Building CXX object CMakeFiles/ssp_router_hgs_tests.dir/native/test_hgs.cpp.obj
+[7/9] Linking CXX executable ssp_router_hgs_tests.exe
+[8/9] Building CXX object CMakeFiles/ssp_router.dir/native/main.cpp.obj
+[9/9] Linking CXX executable ssp_router.exe

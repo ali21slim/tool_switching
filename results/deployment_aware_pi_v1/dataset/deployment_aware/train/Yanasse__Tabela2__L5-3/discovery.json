@@ -1,0 +1,456 @@
+{
+  "diagnostics": {
+    "exit_code": 0,
+    "memory_bytes": 8589934592,
+    "peak_campaign_rss_bytes": 114372608,
+    "peak_tree_rss_bytes": 0,
+    "process_cap": 12.0,
+    "raw_dir": "dataset\\deployment_aware\\train\\Yanasse__Tabela2__L5-3\\raw\\discovery\\616b85e50a5f4203bbb410b792618bf5",
+    "requested_cap": 12.0,
+    "wall_seconds": 0.04233810002915561,
+    "watchdog": null
+  },
+  "result": {
+    "UB": 11,
+    "captured": 10,
+    "certified_LB": 11,
+    "cpu_seconds": 0.015625,
+    "event": "result",
+    "first_candidate": null,
+    "initialization": {
+      "initial_LB": 10,
+      "initial_UB": 11,
+      "initial_witness": [
+        2,
+        6,
+        5,
+        8,
+        0,
+        3,
+        4,
+        1,
+        7
+      ],
+      "memo_limit": 10000000,
+      "seed": [
+        4,
+        6
+      ],
+      "snapshot_sha256": "2e0459f9d753e0cbf649463cd6d36bd3db0f2ab55763c5572ece30b63befa7f5"
+    },
+    "instance_loading_seconds": 2.25e-05,
+    "native_search_seconds": 0.0130157,
+    "nodes": 52,
+    "nonexact_prunes": 0,
+    "root_LB": 10,
+    "status": "PROVEN",
+    "termination_reason": "TREE_COMPLETE",
+    "total_wall_seconds": 0.014308,
+    "valid_LB": 11,
+    "wall_seconds": 0.0131996,
+    "witness": [
+      2,
+      6,
+      5,
+      8,
+      0,
+      3,
+      4,
+      1,
+      7
+    ]
+  },
+  "snapshot_id": "2e0459f9d753e0cbf649463cd6d36bd3db0f2ab55763c5572ece30b63befa7f5",
+  "states": [
+    {
+      "PI_job": 8,
+      "U": 11,
+      "bounds": [
+        10,
+        6,
+        6,
+        10
+      ],
+      "depth": 0,
+      "event": "branching_state",
+      "incumbent_solution": [
+        2,
+        6,
+        5,
+        8,
+        0,
+        3,
+        4,
+        1,
+        7
+      ],
+      "prefix": [
+        4,
+        6
+      ],
+      "remaining": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        7,
+        8
+      ],
+      "remaining_n": 7,
+      "state_visit_id": 1,
+      "trajectory_policy": "published_PI"
+    },
+    {
+      "PI_job": 3,
+      "U": 11,
+      "bounds": [
+        10,
+        6,
+        5,
+        10
+      ],
+      "depth": 1,
+      "event": "branching_state",
+      "incumbent_solution": [
+        2,
+        6,
+        5,
+        8,
+        0,
+        3,
+        4,
+        1,
+        7
+      ],
+      "prefix": [
+        4,
+        8,
+        6
+      ],
+      "remaining": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        7
+      ],
+      "remaining_n": 6,
+      "state_visit_id": 3,
+      "trajectory_policy": "published_PI"
+    },
+    {
+      "PI_job": 7,
+      "U": 11,
+      "bounds": [
+        10,
+        9,
+        5,
+        10
+      ],
+      "depth": 2,
+      "event": "branching_state",
+      "incumbent_solution": [
+        2,
+        6,
+        5,
+        8,
+        0,
+        3,
+        4,
+        1,
+        7
+      ],
+      "prefix": [
+        3,
+        4,
+        8,
+        6
+      ],
+      "remaining": [
+        0,
+        1,
+        2,
+        5,
+        7
+      ],
+      "remaining_n": 5,
+      "state_visit_id": 4,
+      "trajectory_policy": "published_PI"
+    },
+    {
+      "PI_job": 1,
+      "U": 11,
+      "bounds": [
+        10,
+        10,
+        5,
+        10
+      ],
+      "depth": 3,
+      "event": "branching_state",
+      "incumbent_solution": [
+        2,
+        6,
+        5,
+        8,
+        0,
+        3,
+        4,
+        1,
+        7
+      ],
+      "prefix": [
+        7,
+        3,
+        4,
+        8,
+        6
+      ],
+      "remaining": [
+        0,
+        1,
+        2,
+        5
+      ],
+      "remaining_n": 4,
+      "state_visit_id": 5,
+      "trajectory_policy": "published_PI"
+    },
+    {
+      "PI_job": 1,
+      "U": 11,
+      "bounds": [
+        10,
+        10,
+        5,
+        10
+      ],
+      "depth": 3,
+      "event": "branching_state",
+      "incumbent_solution": [
+        2,
+        6,
+        5,
+        8,
+        0,
+        3,
+        4,
+        1,
+        7
+      ],
+      "prefix": [
+        3,
+        7,
+        4,
+        8,
+        6
+      ],
+      "remaining": [
+        0,
+        1,
+        2,
+        5
+      ],
+      "remaining_n": 4,
+      "state_visit_id": 12,
+      "trajectory_policy": "published_PI"
+    },
+    {
+      "PI_job": 7,
+      "U": 11,
+      "bounds": [
+        10,
+        9,
+        5,
+        10
+      ],
+      "depth": 2,
+      "event": "branching_state",
+      "incumbent_solution": [
+        2,
+        6,
+        5,
+        8,
+        0,
+        3,
+        4,
+        1,
+        7
+      ],
+      "prefix": [
+        4,
+        3,
+        8,
+        6
+      ],
+      "remaining": [
+        0,
+        1,
+        2,
+        5,
+        7
+      ],
+      "remaining_n": 5,
+      "state_visit_id": 22,
+      "trajectory_policy": "published_PI"
+    },
+    {
+      "PI_job": 1,
+      "U": 11,
+      "bounds": [
+        10,
+        10,
+        6,
+        10
+      ],
+      "depth": 3,
+      "event": "branching_state",
+      "incumbent_solution": [
+        2,
+        6,
+        5,
+        8,
+        0,
+        3,
+        4,
+        1,
+        7
+      ],
+      "prefix": [
+        7,
+        4,
+        3,
+        8,
+        6
+      ],
+      "remaining": [
+        0,
+        1,
+        2,
+        5
+      ],
+      "remaining_n": 4,
+      "state_visit_id": 23,
+      "trajectory_policy": "published_PI"
+    },
+    {
+      "PI_job": 1,
+      "U": 11,
+      "bounds": [
+        10,
+        10,
+        5,
+        10
+      ],
+      "depth": 3,
+      "event": "branching_state",
+      "incumbent_solution": [
+        2,
+        6,
+        5,
+        8,
+        0,
+        3,
+        4,
+        1,
+        7
+      ],
+      "prefix": [
+        4,
+        7,
+        3,
+        8,
+        6
+      ],
+      "remaining": [
+        0,
+        1,
+        2,
+        5
+      ],
+      "remaining_n": 4,
+      "state_visit_id": 30,
+      "trajectory_policy": "published_PI"
+    },
+    {
+      "PI_job": 7,
+      "U": 11,
+      "bounds": [
+        10,
+        9,
+        6,
+        10
+      ],
+      "depth": 2,
+      "event": "branching_state",
+      "incumbent_solution": [
+        2,
+        6,
+        5,
+        8,
+        0,
+        3,
+        4,
+        1,
+        7
+      ],
+      "prefix": [
+        4,
+        8,
+        3,
+        6
+      ],
+      "remaining": [
+        0,
+        1,
+        2,
+        5,
+        7
+      ],
+      "remaining_n": 5,
+      "state_visit_id": 40,
+      "trajectory_policy": "published_PI"
+    },
+    {
+      "PI_job": 7,
+      "U": 11,
+      "bounds": [
+        10,
+        9,
+        6,
+        10
+      ],
+      "depth": 2,
+      "event": "branching_state",
+      "incumbent_solution": [
+        2,
+        6,
+        5,
+        8,
+        0,
+        3,
+        4,
+        1,
+        7
+      ],
+      "prefix": [
+        4,
+        8,
+        6,
+        3
+      ],
+      "remaining": [
+        0,
+        1,
+        2,
+        5,
+        7
+      ],
+      "remaining_n": 5,
+      "state_visit_id": 46,
+      "trajectory_policy": "published_PI"
+    }
+  ]
+}

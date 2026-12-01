@@ -1,0 +1,100 @@
+{
+  "arm": "C2",
+  "cap": 60.0,
+  "diagnostics": {
+    "exit_code": 0,
+    "memory_bytes": 8589934592,
+    "peak_campaign_rss_bytes": 65241088,
+    "peak_tree_rss_bytes": 15020032,
+    "process_cap": 60.0,
+    "raw_dir": "evaluation\\validation\\Yanasse__Tabela2__L4-6\\raw\\C2\\0ea8be8871c94ddca894bfe51f88b6d2",
+    "requested_cap": 60.0,
+    "wall_seconds": 1.1267260999884456,
+    "watchdog": null
+  },
+  "native": {
+    "UB": 14,
+    "algorithm": "PI",
+    "bound_evaluations": 5210,
+    "branching_decisions": 765,
+    "branching_policy": "xgboost",
+    "certified_LB": 14,
+    "cpu_seconds": 0.984375,
+    "event": "result",
+    "feature_seconds": 0.0494704999999999,
+    "final_witness_verification_seconds": 3.74e-05,
+    "first_candidate": null,
+    "global_optimality_proven": true,
+    "inference_bands": [
+      {
+        "feature_seconds": 0.0494704999999999,
+        "inference_seconds": 0.0036644,
+        "remaining": "2-9",
+        "scored_decisions": 711
+      },
+      {
+        "feature_seconds": 0,
+        "inference_seconds": 0,
+        "remaining": "10-13",
+        "scored_decisions": 0
+      },
+      {
+        "feature_seconds": 0,
+        "inference_seconds": 0,
+        "remaining": ">13",
+        "scored_decisions": 0
+      }
+    ],
+    "inference_seconds": 0.0036644,
+    "initial_LB": 12,
+    "initial_UB": 14,
+    "initial_witness": [
+      4,
+      3,
+      1,
+      5,
+      6,
+      7,
+      0,
+      2,
+      8
+    ],
+    "instance_loading_seconds": 2.26e-05,
+    "learned_fallback_count": 0,
+    "learned_fallback_reason": null,
+    "learned_policy_degraded": false,
+    "memo_hits": 1,
+    "model_load_setup_seconds": 0.0002862,
+    "mst_evaluations": 13531,
+    "native_search_seconds": 1.0478763,
+    "nodes": 5696,
+    "nonexact_prunes": 0,
+    "optimal_objective": 14,
+    "optimality_proven": true,
+    "root_LB": 8,
+    "root_bound_seconds": 0.0005691,
+    "scored_decisions": 711,
+    "search_complete": true,
+    "search_scope": "global",
+    "search_setup_seconds": 0.0003437,
+    "snapshot_restore_seconds": 0.0002121,
+    "snapshot_sha256": "922a1d967daa6033a87776b1bba565d13593a07c3d347034ec54d725d027ffc4",
+    "status": "PROVEN",
+    "termination_reason": "TREE_COMPLETE",
+    "total_wall_seconds": 1.0509891,
+    "valid_LB": 14,
+    "wall_seconds": 1.0482577,
+    "witness": [
+      4,
+      3,
+      1,
+      5,
+      6,
+      7,
+      0,
+      2,
+      8
+    ]
+  },
+  "snapshot_id": "922a1d967daa6033a87776b1bba565d13593a07c3d347034ec54d725d027ffc4"
+}

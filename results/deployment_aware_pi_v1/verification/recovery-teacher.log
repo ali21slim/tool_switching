@@ -1,0 +1,1 @@
+{'stage': 'teacher', 'interrupted_raw': 'Catanzaro__Tabela2__datA1/raw/teacher/e538f15174074abd999ba13d89b0e7ed/stdout.jsonl', 'child_pids': [70584, 70504, 67748], 'orphan_count': 0, 'preserved': 6, 'completed_after_resume': 60, 'labels': 50, 'resumed_exit_code': 0, 'mode': 'nt'}

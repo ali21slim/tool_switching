@@ -1,0 +1,14 @@
+{
+  "child_pids": [
+    68024,
+    63864
+  ],
+  "completed_after_resume": 60,
+  "interrupted_raw": "Yanasse__Tabela2__L13-1/raw/discovery/55402f8eba194286ab20632c5a82b3b6/stdout.jsonl",
+  "labels": 50,
+  "mode": "nt",
+  "orphan_count": 0,
+  "preserved": 6,
+  "resumed_exit_code": 0,
+  "stage": "discovery"
+}

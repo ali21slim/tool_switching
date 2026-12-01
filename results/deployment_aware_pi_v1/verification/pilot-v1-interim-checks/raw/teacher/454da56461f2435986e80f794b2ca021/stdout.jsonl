@@ -1,0 +1,5 @@
+{"Q1":4890,"job":0,"probe_seconds":3.9127437,"status":"CANDIDATE_COMPLETE"}
+{"Q1":3753,"job":1,"probe_seconds":7.0373507000000002,"status":"CANDIDATE_COMPLETE"}
+{"Q1":3388,"job":2,"probe_seconds":9.9255049,"status":"CANDIDATE_COMPLETE"}
+{"Q1":4288,"job":6,"probe_seconds":12.8234408,"status":"CANDIDATE_COMPLETE"}
+{"failure_reason":"TIME_LIMIT","lower_bound":{"certification":"counted_online_continuation_nodes","job":7,"nodes":2560},"probe_seconds":14.7501347,"status":"CENSORED"}

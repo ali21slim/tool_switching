@@ -1,0 +1,111 @@
+Start testing: Nov 28 13:22 Middle East Standard Time
+----------------------------------------------------------
+1/4 Testing: ssp_tests
+1/4 Test: ssp_tests
+Command: "C:/Users/jawad/Desktop/Projects/tool_switching/build/pe-depth1/ssp_tests.exe"
+Directory: C:/Users/jawad/Desktop/Projects/tool_switching/build/pe-depth1
+"ssp_tests" start time: Nov 28 13:22 Middle East Standard Time
+Output:
+----------------------------------------------------------
+KTNS: 300 seeded cases plus subsequences, fixtures, validation passed
+Initializer: priorities, transitions, seeds, rollout schedule, source ties, determinism and extraction passed
+Experiment A: ablations, FNV, prefix enumeration, exhaustion, counts, fake-clock budgets and telemetry passed
+Research V2: queue quotas, cutoffs, completion caps, deadlines, deterministic modes and warm-start counters passed
+Gap MLSB T1-T5: 12 historical states, exact shortlist/probe lock, key algebra/overflow, tiny optimal solves passed; changed fixture decisions linear/quadratic/balanced=0/0/0
+W5: independent 3/5 shortlist comparisons, archived rank-5 winners, exact probes and overflow passed
+Experts: 100 independent integer-score and unique-probe comparisons passed
+Solver: 100 exhaustive DP comparisons, 500 bound checks, n<=6 insertion completeness, limits passed (3 policies)
+<end of output>
+Test time =   4.41 sec
+----------------------------------------------------------
+Test Passed.
+"ssp_tests" end time: Nov 28 13:22 Middle East Standard Time
+"ssp_tests" time elapsed: 00:00:04
+----------------------------------------------------------
+
+2/4 Testing: ssp_depth1_tests
+2/4 Test: ssp_depth1_tests
+Command: "C:/Users/jawad/Desktop/Projects/tool_switching/build/pe-depth1/ssp_depth1_tests.exe"
+Directory: C:/Users/jawad/Desktop/Projects/tool_switching/build/pe-depth1
+"ssp_depth1_tests" start time: Nov 28 13:22 Middle East Standard Time
+Output:
+----------------------------------------------------------
+Depth-1 native: PI-preserving ties, non-PI ties, unique minimum, checked overflow and immutable context passed
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"ssp_depth1_tests" end time: Nov 28 13:22 Middle East Standard Time
+"ssp_depth1_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/4 Testing: ssp_pi_depth1_online_tests
+3/4 Test: ssp_pi_depth1_online_tests
+Command: "C:/Users/jawad/Desktop/Projects/tool_switching/build/pe-depth1/ssp_pi_depth1_online_tests.exe"
+Directory: C:/Users/jawad/Desktop/Projects/tool_switching/build/pe-depth1
+"ssp_pi_depth1_online_tests" start time: Nov 28 13:22 Middle East Standard Time
+Output:
+----------------------------------------------------------
+{"forced_censored":136,"incumbent_improvements":65,"passed":true,"remaining_sizes":[2,3,4],"verified_vectors":107}
+<end of output>
+Test time =   2.89 sec
+----------------------------------------------------------
+Test Passed.
+"ssp_pi_depth1_online_tests" end time: Nov 28 13:22 Middle East Standard Time
+"ssp_pi_depth1_online_tests" time elapsed: 00:00:02
+----------------------------------------------------------
+
+4/4 Testing: ssp_pe_tests
+4/4 Test: ssp_pe_tests
+Command: "C:/Users/jawad/Desktop/Projects/tool_switching/build/pe-depth1/ssp_pe_tests.exe"
+Directory: C:/Users/jawad/Desktop/Projects/tool_switching/build/pe-depth1
+"ssp_pe_tests" start time: Nov 28 13:22 Middle East Standard Time
+Output:
+----------------------------------------------------------
+case,n,m,c,oracle_objective,pe_objective,pi_objective,prefix_checks,pe_nodes,pi_nodes,pe_bound_prunes,pe_dominance5_prunes,pe_dominance6_prunes,oracle_s,pe_profiled_s,pi_s,ktns_s,bound_s,dominance_s,state_s,snapshot_s,snapshots,dominance_swaps_checked
+empty_jobs,3,4,4,0,0,0,16,1,0,1,0,0,0.0003832,0.0001925,0.0060356,4.14e-05,6.26e-05,0,0,0,0,15
+singleton,1,3,2,0,0,0,2,1,0,1,0,0,1.8e-06,4.3e-06,0.0011267,3e-07,7e-07,0,0,0,0,0
+ties,5,5,3,2,2,2,326,1,0,1,0,0,0.0002555,4.4e-06,0.0036412,2e-07,2e-07,0,0,0,0,40
+disjoint,4,8,2,6,6,6,65,1,0,1,0,0,2.76e-05,4.2e-06,0.0003258,2e-07,3e-07,0,0,0,0,0
+identical,5,5,3,0,0,0,326,1,0,1,0,0,0.0001101,4e-06,0.0013672,2e-07,3e-07,0,0,0,0,650
+near_full,5,6,5,4,4,4,326,206,0,120,0,0,0.0001087,0.0012682,0.0010397,0.0001589,7.55e-05,0.0003644,0.0002929,0,0,0
+symmetric_groups,6,6,3,3,3,3,1957,40,36,20,0,0,0.0007968,0.0001054,0.0100884,1.61e-05,6.1e-06,6.1e-06,1.5e-05,0,0,978
+seeded_0,3,4,1,1,1,1,16,1,0,1,0,0,5e-06,2.5e-06,5.72e-05,1e-07,2e-07,0,0,0,0,5
+seeded_1,4,5,2,1,1,1,65,1,0,1,0,0,2.9e-05,4e-06,0.0001462,2e-07,3e-07,0,0,0,0,42
+seeded_2,5,6,3,2,2,2,326,16,13,10,0,0,0.0001788,6.26e-05,0.0009911,4.5e-06,2.4e-06,1.6e-06,2.99e-05,0,0,226
+seeded_3,6,7,4,4,4,4,1957,135,27,75,19,0,0.00118,0.0003793,0.0045195,4.75e-05,2.39e-05,3.09e-05,4.98e-05,0,0,578
+seeded_4,7,4,1,2,2,2,13700,29,26,21,0,0,0.0054476,4.26e-05,0.0016004,7.2e-06,3.4e-06,4e-06,6.1e-06,0,0,21976
+seeded_5,3,5,1,1,1,1,16,1,0,1,0,0,6.4e-06,2.5e-06,3.84e-05,1e-07,1e-07,0,0,0,0,8
+seeded_6,4,6,1,0,0,0,65,1,0,1,0,0,1.5e-05,3.7e-06,4.38e-05,2e-07,2e-07,0,0,0,0,63
+seeded_7,5,7,1,2,2,2,326,16,13,10,0,0,0.0001141,4.09e-05,0.0004455,4.1e-06,2.3e-06,4.5e-06,5.7e-06,0,0,187
+seeded_8,6,4,1,2,2,2,1957,22,19,15,0,0,0.0006826,5.36e-05,0.0012676,5.9e-06,4.2e-06,2.1e-06,8.9e-06,0,0,1840
+seeded_9,7,5,5,0,0,0,13700,1,0,1,0,0,0.0039919,6e-06,0.000593,7e-07,9e-07,0,0,0,0,26290
+seeded_10,3,6,5,0,0,0,16,1,0,1,0,0,6.2e-06,2.5e-06,7.48e-05,7e-07,2e-07,0,0,0,0,6
+seeded_11,4,7,5,0,0,0,65,1,0,1,0,0,3.12e-05,1.8e-06,6.41e-05,1e-07,0,0,0,0,0,64
+seeded_12,5,4,1,1,1,1,326,1,0,1,0,0,5.93e-05,4.1e-06,8.1e-05,3e-07,2e-07,0,0,0,0,367
+seeded_13,6,5,4,0,0,0,1957,1,0,1,0,0,0.000812,3.8e-06,0.0002133,2e-07,2e-07,0,0,0,0,4425
+seeded_14,7,6,3,3,3,3,13700,49,26,34,2,0,0.0056734,6.85e-05,0.0039425,8.5e-06,5.5e-06,3.4e-06,1.14e-05,0,0,13622
+seeded_15,3,7,2,0,0,0,16,1,0,1,0,0,2.29e-05,3.1e-06,3.31e-05,2e-07,8e-07,0,0,0,0,9
+seeded_16,4,4,1,1,1,1,65,1,0,1,0,0,1.07e-05,1.6e-06,5.51e-05,1e-07,1e-07,0,0,0,0,36
+seeded_17,5,5,3,2,2,2,326,1,0,1,0,0,5.33e-05,1.9e-06,9.5e-05,3e-07,1e-07,0,0,0,0,241
+seeded_18,6,6,1,2,2,2,1957,1,0,1,0,0,0.0007224,4.5e-06,0.0001818,2e-07,3e-07,0,0,0,0,2246
+seeded_19,7,7,6,1,1,1,13700,1,0,1,0,0,0.0052136,7.5e-06,0.0008674,9e-07,1e-06,0,0,0,0,25489
+seeded_20,3,4,1,1,1,1,16,1,0,1,0,0,8.9e-06,4.4e-06,5.25e-05,5e-07,3e-07,0,0,0,0,6
+seeded_21,4,5,2,2,2,2,65,1,0,1,0,0,3.19e-05,4e-06,0.0001171,2e-07,3e-07,0,0,0,0,29
+seeded_22,5,6,5,1,1,1,326,1,0,1,0,0,0.0001359,2.1e-06,0.0001075,1e-07,1e-07,0,0,0,0,175
+seeded_23,6,7,3,3,3,3,1957,31,19,22,0,0,0.0008237,7.63e-05,0.0021418,1.01e-05,5.8e-06,4.8e-06,1.15e-05,0,0,1351
+seeded_24,8,4,1,1,1,1,109601,1,0,1,0,0,0.0349132,3.2e-06,0.0003705,4e-07,6e-07,0,0,0,0,286394
+Catanzaro_datA1,10,10,4,,10,10,0,14826,1684,11781,144,55,,0.0376371,0.6843405,0.0083395,0.0024673,0.0008563,0.0057086,0,0,0
+Crama_s1n001,10,10,4,,7,7,0,2562,3709,1915,134,12,,0.005425,0.7965223,0.0012262,0.0003471,0.0001414,0.000742,0,0,0
+overlap_8,8,7,4,6,6,6,109601,1593,381,1205,20,2,0.0314725,0.003697,0.0771417,0.0006618,0.0002591,9.97e-05,0.00056,0,0,13120
+Yanasse_L2_1,15,15,10,,5,5,0,3701,486,2427,382,63,,0.0103737,0.7003866,0.003367,0.0005585,0.0003174,0.0012135,0,0,0
+Yanasse_L2_1_capture_all,15,15,10,,5,5,0,3701,486,2427,382,63,,0.0117224,0.7003866,0.0031359,0.0005807,0.0003327,0.0012673,0.0008234,818,0
+<end of output>
+Test time =   4.33 sec
+----------------------------------------------------------
+Test Passed.
+"ssp_pe_tests" end time: Nov 28 13:22 Middle East Standard Time
+"ssp_pe_tests" time elapsed: 00:00:04
+----------------------------------------------------------
+
+End testing: Nov 28 13:22 Middle East Standard Time

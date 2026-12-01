@@ -1,0 +1,478 @@
+{
+  "Catanzaro__Tabela1__datA2": {
+    "route": "PE",
+    "states": 76,
+    "status": "PROVEN"
+  },
+  "Catanzaro__Tabela1__datA5": {
+    "route": "PE",
+    "states": 24,
+    "status": "PROVEN"
+  },
+  "Catanzaro__Tabela1__datA6": {
+    "route": "PE",
+    "states": 373,
+    "status": "PROVEN"
+  },
+  "Catanzaro__Tabela2__datA7": {
+    "route": "PE",
+    "states": 21,
+    "status": "PROVEN"
+  },
+  "Catanzaro__Tabela2__datB4": {
+    "route": "PE",
+    "states": 302,
+    "status": "PROVEN"
+  },
+  "Catanzaro__Tabela2__datB7": {
+    "states": 0,
+    "status": "PREPROCESS_PROVEN"
+  },
+  "Catanzaro__Tabela3__datA3": {
+    "states": 0,
+    "status": "PREPROCESS_PROVEN"
+  },
+  "Catanzaro__Tabela4__datA1": {
+    "states": 0,
+    "status": "PREPROCESS_PROVEN"
+  },
+  "Catanzaro__Tabela4__datA7": {
+    "states": 0,
+    "status": "PREPROCESS_PROVEN"
+  },
+  "Crama__Tabela1__s1n003": {
+    "route": "PE",
+    "states": 34,
+    "status": "PROVEN"
+  },
+  "Crama__Tabela1__s1n006": {
+    "route": "PE",
+    "states": 55,
+    "status": "PROVEN"
+  },
+  "Crama__Tabela1__s1n007": {
+    "route": "PE",
+    "states": 28,
+    "status": "PROVEN"
+  },
+  "Crama__Tabela1__s2n006": {
+    "route": "PI",
+    "states": 374,
+    "status": "CENSORED"
+  },
+  "Crama__Tabela1__s2n009": {
+    "route": "PE",
+    "states": 479,
+    "status": "CENSORED"
+  },
+  "Crama__Tabela1__s2n010": {
+    "route": "PE",
+    "states": 557,
+    "status": "PROVEN"
+  },
+  "Crama__Tabela2__s1n006": {
+    "route": "PE",
+    "states": 38,
+    "status": "PROVEN"
+  },
+  "Crama__Tabela3__s1n005": {
+    "states": 0,
+    "status": "PREPROCESS_PROVEN"
+  },
+  "Crama__Tabela3__s1n009": {
+    "states": 0,
+    "status": "PREPROCESS_PROVEN"
+  },
+  "Yanasse__Tabela1__L10-1": {
+    "route": "PE",
+    "states": 14,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela1__L10-6": {
+    "route": "PE",
+    "states": 14,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela1__L11-7": {
+    "route": "PI",
+    "states": 75,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela1__L12-1": {
+    "route": "PE",
+    "states": 6,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela1__L12-10": {
+    "route": "PE",
+    "states": 40,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela1__L12-2": {
+    "route": "PE",
+    "states": 20,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela1__L12-4": {
+    "route": "PE",
+    "states": 8,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela1__L12-6": {
+    "route": "PE",
+    "states": 14,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela1__L13-9": {
+    "route": "PI",
+    "states": 31,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela1__L14-10": {
+    "states": 0,
+    "status": "PREPROCESS_PROVEN"
+  },
+  "Yanasse__Tabela1__L14-7": {
+    "states": 0,
+    "status": "PREPROCESS_PROVEN"
+  },
+  "Yanasse__Tabela1__L15-3": {
+    "states": 0,
+    "status": "PREPROCESS_PROVEN"
+  },
+  "Yanasse__Tabela1__L15-9": {
+    "route": "PE",
+    "states": 4,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela1__L16-3": {
+    "states": 0,
+    "status": "PREPROCESS_PROVEN"
+  },
+  "Yanasse__Tabela1__L18-9": {
+    "route": "PI",
+    "states": 108,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela1__L20-1": {
+    "states": 0,
+    "status": "PREPROCESS_PROVEN"
+  },
+  "Yanasse__Tabela1__L20-5": {
+    "states": 0,
+    "status": "PREPROCESS_PROVEN"
+  },
+  "Yanasse__Tabela1__L21-2": {
+    "route": "PE",
+    "states": 24,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela1__L21-8": {
+    "route": "PE",
+    "states": 8,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela1__L23-5": {
+    "states": 0,
+    "status": "PREPROCESS_PROVEN"
+  },
+  "Yanasse__Tabela1__L23-8": {
+    "states": 0,
+    "status": "PREPROCESS_PROVEN"
+  },
+  "Yanasse__Tabela1__L24-1": {
+    "route": "PE",
+    "states": 14,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela1__L24-10": {
+    "route": "PE",
+    "states": 19,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela1__L25-6": {
+    "route": "PE",
+    "states": 12,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela1__L27-3": {
+    "route": "PI",
+    "states": 60,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela1__L28-4": {
+    "route": "PE",
+    "states": 170,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela1__L28-8": {
+    "states": 0,
+    "status": "PREPROCESS_PROVEN"
+  },
+  "Yanasse__Tabela1__L3-6": {
+    "route": "PE",
+    "states": 27,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela1__L32-6": {
+    "route": "PE",
+    "states": 30,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela1__L4-5": {
+    "route": "PI",
+    "states": 110,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela1__L4-7": {
+    "route": "PE",
+    "states": 26,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela1__L4-9": {
+    "route": "PI",
+    "states": 37,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela1__L5-10": {
+    "route": "PI",
+    "states": 11,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela1__L6-10": {
+    "route": "PE",
+    "states": 34,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela1__L7-1": {
+    "states": 0,
+    "status": "PREPROCESS_PROVEN"
+  },
+  "Yanasse__Tabela1__L7-4": {
+    "states": 0,
+    "status": "PREPROCESS_PROVEN"
+  },
+  "Yanasse__Tabela1__L8-2": {
+    "route": "PE",
+    "states": 28,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela1__L8-5": {
+    "route": "PE",
+    "states": 12,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela1__L8-8": {
+    "route": "PI",
+    "states": 46,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela2__L10-2": {
+    "route": "PI",
+    "states": 52,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela2__L10-3": {
+    "states": 0,
+    "status": "PREPROCESS_PROVEN"
+  },
+  "Yanasse__Tabela2__L11-3": {
+    "route": "PI",
+    "states": 98,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela2__L11-5": {
+    "route": "PE",
+    "states": 36,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela2__L12-2": {
+    "route": "PE",
+    "states": 35,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela2__L13-10": {
+    "route": "PE",
+    "states": 19,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela2__L13-4": {
+    "route": "PI",
+    "states": 332,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela2__L14-1": {
+    "route": "PE",
+    "states": 252,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela2__L16-3": {
+    "route": "PI",
+    "states": 12,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela2__L17-1": {
+    "route": "PI",
+    "states": 128,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela2__L17-2": {
+    "route": "PI",
+    "states": 74,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela2__L17-4": {
+    "route": "PI",
+    "states": 107,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela2__L19-2": {
+    "states": 0,
+    "status": "PREPROCESS_PROVEN"
+  },
+  "Yanasse__Tabela2__L19-3": {
+    "states": 0,
+    "status": "PREPROCESS_PROVEN"
+  },
+  "Yanasse__Tabela2__L19-5": {
+    "states": 0,
+    "status": "PREPROCESS_PROVEN"
+  },
+  "Yanasse__Tabela2__L20-2": {
+    "route": "PE",
+    "states": 188,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela2__L22-10": {
+    "states": 0,
+    "status": "PREPROCESS_PROVEN"
+  },
+  "Yanasse__Tabela2__L22-5": {
+    "route": "PE",
+    "states": 20,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela2__L23-3": {
+    "route": "PI",
+    "states": 16,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela2__L23-4": {
+    "states": 0,
+    "status": "PREPROCESS_PROVEN"
+  },
+  "Yanasse__Tabela2__L24-7": {
+    "route": "PE",
+    "states": 16,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela2__L26-2": {
+    "route": "PI",
+    "states": 189,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela2__L27-5": {
+    "route": "PE",
+    "states": 34,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela2__L28-5": {
+    "states": 0,
+    "status": "PREPROCESS_PROVEN"
+  },
+  "Yanasse__Tabela2__L3-3": {
+    "states": 0,
+    "status": "PREPROCESS_PROVEN"
+  },
+  "Yanasse__Tabela2__L30-2": {
+    "states": 0,
+    "status": "PREPROCESS_PROVEN"
+  },
+  "Yanasse__Tabela2__L30-7": {
+    "route": "PE",
+    "states": 31,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela2__L4-2": {
+    "route": "PI",
+    "states": 58,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela2__L4-6": {
+    "route": "PI",
+    "states": 247,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela2__L4-8": {
+    "route": "PE",
+    "states": 24,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela2__L5-1": {
+    "route": "PI",
+    "states": 153,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela2__L5-5": {
+    "route": "PI",
+    "states": 200,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela2__L6-7": {
+    "route": "PI",
+    "states": 120,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela2__L6-9": {
+    "route": "PI",
+    "states": 80,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela2__L7-5": {
+    "states": 0,
+    "status": "PREPROCESS_PROVEN"
+  },
+  "Yanasse__Tabela2__L8-4": {
+    "route": "PE",
+    "states": 51,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela2__L9-3": {
+    "states": 0,
+    "status": "PREPROCESS_PROVEN"
+  },
+  "Yanasse__Tabela5__L1-7": {
+    "route": "PE",
+    "states": 78,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela5__L2-5": {
+    "states": 0,
+    "status": "PREPROCESS_PROVEN"
+  },
+  "Yanasse__Tabela5__L3-5": {
+    "states": 0,
+    "status": "PREPROCESS_PROVEN"
+  },
+  "Yanasse__Tabela5__L3-6": {
+    "route": "PE",
+    "states": 9,
+    "status": "PROVEN"
+  },
+  "Yanasse__Tabela5__L3-7": {
+    "states": 0,
+    "status": "PREPROCESS_PROVEN"
+  },
+  "Yanasse__Tabela5__L3-8": {
+    "states": 0,
+    "status": "PREPROCESS_PROVEN"
+  },
+  "Yanasse__Tabela5__L4-2": {
+    "states": 0,
+    "status": "PREPROCESS_PROVEN"
+  },
+  "Yanasse__Tabela5__L4-7": {
+    "states": 0,
+    "status": "PREPROCESS_PROVEN"
+  }
+}

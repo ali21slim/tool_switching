@@ -1,0 +1,5 @@
+[1/1] Cleaning all built files...
+Cleaning... 3 files.
+[1/3] Building CXX object CMakeFiles/ssp_router.dir/C_/Users/jawad/Desktop/Projects/tool_switching/build/remediation/worker-invalidation/PI-B&B/src/instance.cpp.obj
+[2/3] Building CXX object CMakeFiles/ssp_router.dir/native/main.cpp.obj
+[3/3] Linking CXX executable ssp_router.exe

@@ -1,0 +1,109 @@
+{
+  "candidates": [
+    {
+      "Q1": 12395,
+      "job": 1,
+      "probe_seconds": 19.2440118,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 1780,
+      "job": 2,
+      "probe_seconds": 22.7758815,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 1574,
+      "job": 4,
+      "probe_seconds": 25.9753353,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 4972,
+      "job": 6,
+      "probe_seconds": 34.1185658,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 1267,
+      "job": 7,
+      "probe_seconds": 36.5255809,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 3764,
+      "job": 8,
+      "probe_seconds": 43.197377,
+      "status": "CANDIDATE_COMPLETE"
+    }
+  ],
+  "diagnostics": {
+    "exit_code": 137,
+    "memory_bytes": 8589934592,
+    "peak_campaign_rss_bytes": 98705408,
+    "peak_tree_rss_bytes": 16093184,
+    "process_cap": 45.0,
+    "raw_dir": "verification\\recovery-teacher\\Yanasse__Tabela3__L8-2\\raw\\teacher\\8c1b438eb41f4b9bb5ad04f73855eaa9",
+    "requested_cap": 45.0,
+    "wall_seconds": 45.01600470003905,
+    "watchdog": "STAGE_TIME_LIMIT"
+  },
+  "instance_id": "Yanasse__Tabela3__L8-2",
+  "label": {
+    "failure_reason": "STAGE_TIME_LIMIT",
+    "status": "CENSORED"
+  },
+  "snapshot_id": "a3050673e2e7784925ae0ec3f44dd095f8ae7bff81bfd7062491bb1e2b932261",
+  "state": {
+    "PI_job": 7,
+    "U": 28,
+    "bounds": [
+      19,
+      20,
+      22,
+      22
+    ],
+    "depth": 2,
+    "event": "branching_state",
+    "incumbent_solution": [
+      11,
+      12,
+      14,
+      8,
+      4,
+      3,
+      1,
+      7,
+      0,
+      2,
+      5,
+      13,
+      6,
+      10,
+      9
+    ],
+    "prefix": [
+      0,
+      11,
+      3,
+      5
+    ],
+    "remaining": [
+      1,
+      2,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14
+    ],
+    "remaining_n": 11,
+    "state_visit_id": 3,
+    "trajectory_policy": "published_PI"
+  },
+  "state_key": "d6d5b62a1a797efc3233687086be959a385b9b679b7c897bb900c1f971ce13e7"
+}

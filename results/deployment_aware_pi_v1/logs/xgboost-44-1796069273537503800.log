@@ -1,0 +1,5 @@
+Frozen E11 input verified: {'train': {'states': 41000, 'instances': 432}, 'validation': {'states': 3635, 'instances': 68}}
+Training xgboost
+xgboost trained in 2.014s
+pi native parity passed on 240 saved states
+xgboost native parity passed on 240 saved states

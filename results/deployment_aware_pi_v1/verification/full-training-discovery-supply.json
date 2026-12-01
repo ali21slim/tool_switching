@@ -1,0 +1,88 @@
+{
+  "buckets": [
+    {
+      "discovery_originals": 135,
+      "discovery_states": 4265,
+      "remaining": 2,
+      "target": 3000
+    },
+    {
+      "discovery_originals": 204,
+      "discovery_states": 6764,
+      "remaining": 3,
+      "target": 5000
+    },
+    {
+      "discovery_originals": 269,
+      "discovery_states": 7442,
+      "remaining": 4,
+      "target": 6000
+    },
+    {
+      "discovery_originals": 330,
+      "discovery_states": 9283,
+      "remaining": 5,
+      "target": 6000
+    },
+    {
+      "discovery_originals": 362,
+      "discovery_states": 12057,
+      "remaining": 6,
+      "target": 6000
+    },
+    {
+      "discovery_originals": 278,
+      "discovery_states": 13575,
+      "remaining": 7,
+      "target": 5000
+    },
+    {
+      "discovery_originals": 184,
+      "discovery_states": 12423,
+      "remaining": 8,
+      "target": 5000
+    },
+    {
+      "discovery_originals": 171,
+      "discovery_states": 9675,
+      "remaining": 9,
+      "target": 4000
+    },
+    {
+      "discovery_originals": 181,
+      "discovery_states": 4286,
+      "remaining": 10,
+      "target": 300
+    },
+    {
+      "discovery_originals": 193,
+      "discovery_states": 2024,
+      "remaining": 11,
+      "target": 400
+    },
+    {
+      "discovery_originals": 201,
+      "discovery_states": 1217,
+      "remaining": 12,
+      "target": 200
+    },
+    {
+      "discovery_originals": 202,
+      "discovery_states": 732,
+      "remaining": 13,
+      "target": 100
+    }
+  ],
+  "originals": 800,
+  "outcomes": {
+    "CENSORED": 253,
+    "NO_ROUTABLE_SNAPSHOT": 36,
+    "PREPROCESS_PROVEN": 232,
+    "PROVEN": 279
+  },
+  "rosters_sha256": "0f7894a964e2030251964e14d8eca8beb9cb861f78987ac2745e1464bf396d34",
+  "routes": {
+    "PE": 242,
+    "PI": 194
+  }
+}

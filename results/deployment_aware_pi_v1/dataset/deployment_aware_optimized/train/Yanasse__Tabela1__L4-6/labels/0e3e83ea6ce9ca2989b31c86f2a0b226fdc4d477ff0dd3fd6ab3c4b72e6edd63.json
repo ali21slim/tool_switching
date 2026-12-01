@@ -1,0 +1,195 @@
+{
+  "candidates": [
+    {
+      "Q1": 48,
+      "job": 2,
+      "probe_seconds": 0.0001861,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 8,
+      "job": 5,
+      "probe_seconds": 0.0004264,
+      "status": "CANDIDATE_COMPLETE"
+    }
+  ],
+  "diagnostics": {
+    "exit_code": 0,
+    "memory_bytes": 2147483648,
+    "peak_campaign_rss_bytes": 293249024,
+    "peak_tree_rss_bytes": 12468224,
+    "process_cap": 30.0,
+    "raw_dir": "dataset\\deployment_aware_optimized\\train\\Yanasse__Tabela1__L4-6\\raw\\teacher\\06efab037b264226aafd6eca32121fd0",
+    "requested_cap": 30.0,
+    "wall_seconds": 0.04420559998834506,
+    "watchdog": null
+  },
+  "instance_id": "Yanasse__Tabela1__L4-6",
+  "label": {
+    "B_PI": 8,
+    "PI_job": 5,
+    "Q1": [
+      {
+        "Q1": 48,
+        "job": 2
+      },
+      {
+        "Q1": 8,
+        "job": 5
+      }
+    ],
+    "Q1_min": 8,
+    "evaluator": "optimized",
+    "event": "result",
+    "feature_names": [
+      "n",
+      "r",
+      "prefix_length",
+      "m",
+      "capacity",
+      "capacity_over_m",
+      "r_over_n",
+      "prefix_tools_over_m",
+      "remaining_tools_over_m",
+      "remaining_count_mean_over_m",
+      "remaining_count_min_over_m",
+      "remaining_count_max_over_m",
+      "candidate_count_over_m",
+      "candidate_count_over_capacity",
+      "prefix_overlap_over_m",
+      "prefix_union_over_m",
+      "prefix_jaccard",
+      "first_overlap_over_m",
+      "first_jaccard",
+      "last_overlap_over_m",
+      "last_jaccard",
+      "other_overlap_min_over_m",
+      "other_overlap_mean_over_m",
+      "other_overlap_max_over_m",
+      "other_union_mean_over_m",
+      "candidate_tool_frequency",
+      "absent_count_over_m",
+      "absent_fraction",
+      "PI_score_over_m",
+      "PI_rank_fraction",
+      "PI_margin_over_m"
+    ],
+    "features": [
+      [
+        8,
+        2,
+        6,
+        15,
+        10,
+        0.6666666666666666,
+        0.25,
+        1,
+        0.6,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.5,
+        0.3333333333333333,
+        1,
+        0.3333333333333333,
+        0.26666666666666666,
+        0.6666666666666666,
+        0.13333333333333333,
+        0.15384615384615385,
+        0.06666666666666667,
+        0.06666666666666667,
+        0.06666666666666667,
+        0.6,
+        0.6,
+        0,
+        0,
+        0.4,
+        1,
+        0.2
+      ],
+      [
+        8,
+        2,
+        6,
+        15,
+        10,
+        0.6666666666666666,
+        0.25,
+        1,
+        0.6,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.5,
+        0.3333333333333333,
+        1,
+        0.3333333333333333,
+        0.06666666666666667,
+        0.1111111111111111,
+        0.2,
+        0.25,
+        0.06666666666666667,
+        0.06666666666666667,
+        0.06666666666666667,
+        0.6,
+        0.6,
+        0,
+        0,
+        0.6,
+        0,
+        0
+      ]
+    ],
+    "instance_loading_seconds": 1.88e-05,
+    "minimizing_jobs": [
+      5
+    ],
+    "probe_seconds": 0.0007679,
+    "selected_job": 5,
+    "status": "COMPLETE",
+    "tie_count": 1,
+    "total_wall_seconds": 0.001559
+  },
+  "snapshot_id": "c2c4a4cc7f9cf956d7e257417712bb86499caef2ea1a5b8702b5f65e8d95fab5",
+  "state": {
+    "PI_job": 5,
+    "U": 8,
+    "bounds": [
+      6,
+      6,
+      5,
+      6
+    ],
+    "depth": 4,
+    "event": "branching_state",
+    "incumbent_solution": [
+      5,
+      4,
+      6,
+      3,
+      7,
+      0,
+      1,
+      2
+    ],
+    "prefix": [
+      1,
+      0,
+      7,
+      3,
+      6,
+      4
+    ],
+    "remaining": [
+      2,
+      5
+    ],
+    "remaining_n": 2,
+    "state_visit_id": 141,
+    "trajectory_policy": "published_PI"
+  },
+  "state_key": "0e3e83ea6ce9ca2989b31c86f2a0b226fdc4d477ff0dd3fd6ab3c4b72e6edd63",
+  "worker_sha256": "178846be3c393f3aa2bbddba05e18464568b72b61a8f24f2a0c4c2ddc995df1e"
+}

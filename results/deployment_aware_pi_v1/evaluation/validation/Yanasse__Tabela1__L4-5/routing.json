@@ -1,0 +1,46 @@
+{
+  "0": {
+    "route": "PI",
+    "wall_seconds": 1.600012183189392e-06
+  },
+  "1": {
+    "route": "PI",
+    "wall_seconds": 1.600012183189392e-06
+  },
+  "2": {
+    "route": "PI",
+    "wall_seconds": 1.600012183189392e-06
+  },
+  "3": {
+    "route": "PI",
+    "wall_seconds": 1.600012183189392e-06
+  },
+  "4": {
+    "route": "PI",
+    "wall_seconds": 1.600012183189392e-06
+  },
+  "5": {
+    "route": "PI",
+    "wall_seconds": 1.600012183189392e-06
+  },
+  "6": {
+    "route": "PI",
+    "wall_seconds": 1.600012183189392e-06
+  },
+  "7": {
+    "route": "PE",
+    "wall_seconds": 1.600012183189392e-06
+  },
+  "8": {
+    "route": "PE",
+    "wall_seconds": 1.600012183189392e-06
+  },
+  "always_pe": {
+    "route": "PE",
+    "wall_seconds": 1.600012183189392e-06
+  },
+  "always_pi": {
+    "route": "PI",
+    "wall_seconds": 1.600012183189392e-06
+  }
+}

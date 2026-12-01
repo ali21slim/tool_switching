@@ -1,0 +1,31 @@
+{
+  "bucket_order": [
+    13,
+    12,
+    11,
+    10,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "discovered_train_reused": true,
+  "machine": {
+    "cores": 18,
+    "memory_available": 26855960576,
+    "memory_total": 51127103488
+  },
+  "original_config_sha256": "f893760d5dc187fedc1946fc291bfd342f2b8e3a3c0f12c7fe45accbe0f418b1",
+  "original_start": 1796057211.9172516,
+  "parity_sha256": "317e189b3b422353b33be3f703ca4fe9c00462fe64e21451e128bbb88b8c1531",
+  "replay_memory_bytes": 2147483648,
+  "rosters_sha256": "0f7894a964e2030251964e14d8eca8beb9cb861f78987ac2745e1464bf396d34",
+  "scheduler_sha256": "4d8b982604ad03fcb5aeaf0d26f22ccddd4fb1352609051460f5d08701f5f917",
+  "scheduling": "fixed bucket order, continuous dispatch, round-robin originals, deterministic reservations",
+  "worker_sha256": "178846be3c393f3aa2bbddba05e18464568b72b61a8f24f2a0c4c2ddc995df1e",
+  "workers": 8
+}

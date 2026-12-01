@@ -1,0 +1,86 @@
+{
+  "audit_sha256": "6f0d0031208eea9216e73d2bcd1a6b1a3ca283b671dda763fe4dc5d97c6b6c34",
+  "campaigns": {
+    "train": {
+      "capture_limits": [
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        48,
+        32,
+        24,
+        16
+      ],
+      "discovery_seconds": 12.0,
+      "parent_seconds": 900.0,
+      "wall_seconds": 50400,
+      "worker_seconds": 100800,
+      "workers": 2
+    },
+    "validation": {
+      "capture_limits": [
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        48,
+        32,
+        24,
+        16
+      ],
+      "discovery_seconds": 12.0,
+      "parent_seconds": 900.0,
+      "wall_seconds": 9000,
+      "worker_seconds": 18000,
+      "workers": 2
+    }
+  },
+  "collector_sha256": "5bd6a719826c4a8cbdba9c0a2f9c7ca5faa4149641d5cd8f821b9724d1b8c4ff",
+  "memory_bytes": 8589934592,
+  "projections": {
+    "train": {
+      "estimate_formula": "sum(pilot all-attempt elapsed / complete vectors * target) + 12 s/original",
+      "hard_wall_hours": 14.0,
+      "hard_worker_hours": 28,
+      "worker_hours": 13.762540169291311
+    },
+    "validation": {
+      "estimate_formula": "sum(pilot all-attempt elapsed / complete vectors * target) + 12 s/original",
+      "hard_wall_hours": 2.5,
+      "hard_worker_hours": 5,
+      "worker_hours": 2.1869044439890075
+    }
+  },
+  "resources": {
+    "available_memory_at_freeze_bytes": 28822118400,
+    "logical_cpus": 18,
+    "total_memory_bytes": 51127103488
+  },
+  "retries": "compatible interrupted work only, no adaptive budget increases",
+  "rosters_sha256": "0f7894a964e2030251964e14d8eca8beb9cb861f78987ac2745e1464bf396d34",
+  "router_sha256": "9f5e09d0ea0dd483644d5c7612f4c046616c5bf0ea77661b47fd12ba946ecad0",
+  "scheduling": "all-original preprocessing/discovery first, fixed cyclic bucket order and parent rotation",
+  "vector_caps": {
+    "10": 30.0,
+    "11": 45.0,
+    "12": 120.0,
+    "13": 180.0,
+    "2": 30.0,
+    "3": 30.0,
+    "4": 30.0,
+    "5": 30.0,
+    "6": 30.0,
+    "7": 30.0,
+    "8": 30.0,
+    "9": 60.0
+  }
+}

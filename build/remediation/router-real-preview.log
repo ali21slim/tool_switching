@@ -1,0 +1,76 @@
+{
+  "additional_wall_seconds": 0.0,
+  "campaign_written": false,
+  "catalog_decisions": {
+    "EVALUATION_OR_ALIAS_EXCLUDED": 691,
+    "NO_TRAIN_APPROVAL": 137,
+    "SELECTABLE": 902
+  },
+  "command": "start",
+  "compile_mode": "Release",
+  "cumulative_wall_seconds": 72.0,
+  "dry_run": true,
+  "eligibility_manifest": "C:\\Users\\jawad\\Desktop\\Projects\\tool_switching\\build\\remediation\\router-real-preview\\candidate_originals.csv",
+  "eligible_by_size": {
+    "8": 116,
+    "9": 113,
+    "10": 46,
+    "15": 307,
+    "20": 115,
+    "25": 52,
+    "30": 49,
+    "40": 57,
+    "50": 18,
+    "60": 16,
+    "70": 13
+  },
+  "eligible_by_split": {
+    "train": 305,
+    "train_extension": 597
+  },
+  "eligible_originals": 902,
+  "first_preprocess": [
+    "Mecler__Tabela1__F3003",
+    "Mecler__Tabela2__F3001",
+    "Mecler__Tabela3__F3005",
+    "Mecler__Tabela4__F3002",
+    "Mecler__Tabela1__F2002",
+    "Mecler__Tabela1__F2004",
+    "Mecler__Tabela3__F2003",
+    "Mecler__Tabela4__F2002"
+  ],
+  "frozen_split": "C:\\Users\\jawad\\Desktop\\Projects\\tool_switching\\PI-B&B\\results\\pi_depth1_dataset_v1\\e11_audit\\split_assignments.csv",
+  "hgs_enabled": true,
+  "ledger": "C:\\Users\\jawad\\Desktop\\Projects\\tool_switching\\build\\remediation\\router-real-preview\\label_commit.json",
+  "native_searches": 0,
+  "output_dir": "C:\\Users\\jawad\\Desktop\\Projects\\tool_switching\\build\\remediation\\router-real-preview",
+  "paired_caps_seconds": [
+    10.0,
+    30.0,
+    120.0
+  ],
+  "pipeline_variant": "CBB_independent_enriched_HGS",
+  "preprocess_cap_seconds": 60.0,
+  "resume_state": null,
+  "shutdown_reserve_seconds": 3.599999999976717,
+  "source_sha256": {
+    "data/catalog.csv": "365c6f1e76efa7628276a1db2480451cab4fd9a8c6638af7f19f4564dd8f7f84",
+    "results/pi_depth1_cross_size_2h_v1/benchmark_manifest.json": "174e4ba6593a13faaa7b0665e0352b79554ceae9a189dcf6efe5c0ea2af0e32c",
+    "results/pi_depth1_cross_size_2h_v1/cohort.csv": "baf9b4764087b92a77f8a2e46e4e143a51382407d8683a9da69485535a9bc81e",
+    "results/pi_depth1_cross_size_2h_v1/cohort_extension.csv": "2c9959835c0585a51e4df181018ad6e71fc4f9c5915d87b93f1119f5707909e3",
+    "results/pi_depth1_cross_size_2h_v1/solver_results.csv": "7c0d849ef35e8111e9702f14c71e675225a6fa7dccc797bc760edd144a178c68",
+    "results/pi_depth1_dataset_v1/e11_audit/split_assignments.csv": "a0d3d24b49a93ad2cdfa9def6fc5d2abcd4621aad199cfcc0990c063226353d3",
+    "results/pi_depth1_mlp_campaign_v1/split_manifest.json": "2ab6143b631fe356a8a22f79652fa5f936a7991a1c33ab2e520119d99c00bd3f",
+    "results/pi_depth1_students_v1/solver_benchmark_manifest.json": "7b3362e01363054949d35696d1d567fc0a8da092331525b19d9b6d4cf2fb8124"
+  },
+  "streams": [
+    "preprocess_records.jsonl",
+    "attempts.jsonl",
+    "paired_results.jsonl",
+    "censored_or_failed.jsonl"
+  ],
+  "worker": "C:\\Users\\jawad\\Desktop\\Projects\\tool_switching\\build\\remediation\\native-router\\ssp_router.exe",
+  "worker_sha256": "f242043511f36caa0aecd6dc20092f468a5cadeaa5ea5329ef234d82b9cc3072",
+  "workers": 1,
+  "writer_lock": "C:\\Users\\jawad\\Desktop\\Projects\\tool_switching\\build\\remediation\\router-real-preview\\.writer.lock"
+}

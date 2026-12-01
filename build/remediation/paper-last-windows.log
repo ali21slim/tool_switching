@@ -1,0 +1,18 @@
+[1/2] Building CXX object CMakeFiles/ssp_paper.dir/src/paper_ssp/main.cpp.obj
+[2/2] Linking CXX executable ssp_paper.exe
+Test project C:/Users/jawad/Desktop/Projects/tool_switching/build/remediation/native-pi
+    Start 1: ssp_tests
+1/4 Test #1: ssp_tests ........................   Passed    1.59 sec
+    Start 2: ssp_depth1_tests
+2/4 Test #2: ssp_depth1_tests .................   Passed    0.03 sec
+    Start 3: ssp_pi_depth1_online_tests
+3/4 Test #3: ssp_pi_depth1_online_tests .......   Passed    0.87 sec
+    Start 4: ssp_pe_tests
+4/4 Test #4: ssp_pe_tests .....................   Passed    2.79 sec
+
+100% tests passed out of 4
+
+Total Test time (real) =   5.30 sec
+............s....... [ 60%]
+.............                                                          [100%]
+32 passed, 1 skipped, 54 subtests passed in 2.90s

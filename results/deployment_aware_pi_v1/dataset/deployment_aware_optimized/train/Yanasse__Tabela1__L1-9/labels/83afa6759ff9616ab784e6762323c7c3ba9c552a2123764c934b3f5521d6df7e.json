@@ -1,0 +1,195 @@
+{
+  "candidates": [
+    {
+      "Q1": 40,
+      "job": 2,
+      "probe_seconds": 4.8e-05,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 8,
+      "job": 5,
+      "probe_seconds": 0.0002917,
+      "status": "CANDIDATE_COMPLETE"
+    }
+  ],
+  "diagnostics": {
+    "exit_code": 0,
+    "memory_bytes": 2147483648,
+    "peak_campaign_rss_bytes": 293249024,
+    "peak_tree_rss_bytes": 0,
+    "process_cap": 30.0,
+    "raw_dir": "dataset\\deployment_aware_optimized\\train\\Yanasse__Tabela1__L1-9\\raw\\teacher\\8cde9783340f473b9e11e68e8d630f16",
+    "requested_cap": 30.0,
+    "wall_seconds": 0.05094190000090748,
+    "watchdog": null
+  },
+  "instance_id": "Yanasse__Tabela1__L1-9",
+  "label": {
+    "B_PI": 40,
+    "PI_job": 2,
+    "Q1": [
+      {
+        "Q1": 40,
+        "job": 2
+      },
+      {
+        "Q1": 8,
+        "job": 5
+      }
+    ],
+    "Q1_min": 8,
+    "evaluator": "optimized",
+    "event": "result",
+    "feature_names": [
+      "n",
+      "r",
+      "prefix_length",
+      "m",
+      "capacity",
+      "capacity_over_m",
+      "r_over_n",
+      "prefix_tools_over_m",
+      "remaining_tools_over_m",
+      "remaining_count_mean_over_m",
+      "remaining_count_min_over_m",
+      "remaining_count_max_over_m",
+      "candidate_count_over_m",
+      "candidate_count_over_capacity",
+      "prefix_overlap_over_m",
+      "prefix_union_over_m",
+      "prefix_jaccard",
+      "first_overlap_over_m",
+      "first_jaccard",
+      "last_overlap_over_m",
+      "last_jaccard",
+      "other_overlap_min_over_m",
+      "other_overlap_mean_over_m",
+      "other_overlap_max_over_m",
+      "other_union_mean_over_m",
+      "candidate_tool_frequency",
+      "absent_count_over_m",
+      "absent_fraction",
+      "PI_score_over_m",
+      "PI_rank_fraction",
+      "PI_margin_over_m"
+    ],
+    "features": [
+      [
+        8,
+        2,
+        6,
+        15,
+        5,
+        0.3333333333333333,
+        0.25,
+        0.9333333333333333,
+        0.4,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.6,
+        0.2,
+        0.9333333333333333,
+        0.21428571428571427,
+        0.06666666666666667,
+        0.14285714285714285,
+        0.06666666666666667,
+        0.16666666666666666,
+        0,
+        0,
+        0,
+        0.4,
+        0.5,
+        0,
+        0,
+        0.3333333333333333,
+        0,
+        0
+      ],
+      [
+        8,
+        2,
+        6,
+        15,
+        5,
+        0.3333333333333333,
+        0.25,
+        0.9333333333333333,
+        0.4,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.6,
+        0.13333333333333333,
+        1,
+        0.13333333333333333,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.4,
+        0.5,
+        0.06666666666666667,
+        0.3333333333333333,
+        0.3333333333333333,
+        0,
+        0
+      ]
+    ],
+    "instance_loading_seconds": 1.95e-05,
+    "minimizing_jobs": [
+      5
+    ],
+    "probe_seconds": 0.0004357,
+    "selected_job": 5,
+    "status": "COMPLETE",
+    "tie_count": 1,
+    "total_wall_seconds": 0.0008838
+  },
+  "snapshot_id": "feaf91c15bef02efff037d389bd41c48649e9dee11f2c9d7f67c75067862c14d",
+  "state": {
+    "PI_job": 2,
+    "U": 12,
+    "bounds": [
+      11,
+      10,
+      9,
+      11
+    ],
+    "depth": 4,
+    "event": "branching_state",
+    "incumbent_solution": [
+      3,
+      6,
+      2,
+      1,
+      7,
+      0,
+      5,
+      4
+    ],
+    "prefix": [
+      3,
+      6,
+      1,
+      7,
+      0,
+      4
+    ],
+    "remaining": [
+      2,
+      5
+    ],
+    "remaining_n": 2,
+    "state_visit_id": 23,
+    "trajectory_policy": "published_PI"
+  },
+  "state_key": "83afa6759ff9616ab784e6762323c7c3ba9c552a2123764c934b3f5521d6df7e",
+  "worker_sha256": "178846be3c393f3aa2bbddba05e18464568b72b61a8f24f2a0c4c2ddc995df1e"
+}

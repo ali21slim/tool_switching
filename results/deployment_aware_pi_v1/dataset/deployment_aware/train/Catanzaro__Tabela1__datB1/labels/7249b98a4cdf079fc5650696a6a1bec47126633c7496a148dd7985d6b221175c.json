@@ -1,0 +1,103 @@
+{
+  "candidates": [
+    {
+      "Q1": 56053,
+      "job": 0,
+      "probe_seconds": 28.026171,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 67154,
+      "job": 1,
+      "probe_seconds": 92.9760163,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 38989,
+      "job": 2,
+      "probe_seconds": 112.3696385,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 39091,
+      "job": 3,
+      "probe_seconds": 133.4246063,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 38735,
+      "job": 4,
+      "probe_seconds": 164.5616227,
+      "status": "CANDIDATE_COMPLETE"
+    }
+  ],
+  "diagnostics": {
+    "exit_code": 137,
+    "memory_bytes": 8589934592,
+    "peak_campaign_rss_bytes": 220057600,
+    "peak_tree_rss_bytes": 25710592,
+    "process_cap": 180.0,
+    "raw_dir": "dataset\\deployment_aware\\train\\Catanzaro__Tabela1__datB1\\raw\\teacher\\4867f31bdd4e43c98bb58f7ed7d99933",
+    "requested_cap": 180.0,
+    "wall_seconds": 180.0151276999968,
+    "watchdog": "STAGE_TIME_LIMIT"
+  },
+  "instance_id": "Catanzaro__Tabela1__datB1",
+  "label": {
+    "failure_reason": "STAGE_TIME_LIMIT",
+    "status": "CENSORED"
+  },
+  "snapshot_id": "c35b694c9cb84ea2d3a115681415289a89e93ca87424a2cd0e41e7623c2216ea",
+  "state": {
+    "PI_job": 9,
+    "U": 19,
+    "bounds": [
+      14,
+      5,
+      8,
+      14
+    ],
+    "depth": 0,
+    "event": "branching_state",
+    "incumbent_solution": [
+      1,
+      13,
+      0,
+      14,
+      3,
+      7,
+      8,
+      2,
+      10,
+      4,
+      11,
+      12,
+      9,
+      6,
+      5
+    ],
+    "prefix": [
+      6,
+      10
+    ],
+    "remaining": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14
+    ],
+    "remaining_n": 13,
+    "state_visit_id": 1,
+    "trajectory_policy": "published_PI"
+  },
+  "state_key": "7249b98a4cdf079fc5650696a6a1bec47126633c7496a148dd7985d6b221175c"
+}

@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/ssp_pe_tests.dir/link.d CMakeFiles/ssp_pe_tests.dir/tests/test_pe_bb.cpp.o -o ../ssp_pe_tests  libssp_pe_core.a ../libssp_core.a

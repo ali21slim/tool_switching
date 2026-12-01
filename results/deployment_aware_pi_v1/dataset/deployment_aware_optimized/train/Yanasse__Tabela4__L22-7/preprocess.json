@@ -1,0 +1,18 @@
+{
+  "diagnostics": {
+    "exit_code": 137,
+    "memory_bytes": 8589934592,
+    "peak_campaign_rss_bytes": 114372608,
+    "peak_tree_rss_bytes": 26890240,
+    "process_cap": 60.0,
+    "raw_dir": "dataset\\deployment_aware\\train\\Yanasse__Tabela4__L22-7\\raw\\preprocess\\53eda3976c2e4929b5f5884055989226",
+    "requested_cap": 60.0,
+    "wall_seconds": 60.021290500008035,
+    "watchdog": "STAGE_TIME_LIMIT"
+  },
+  "native": {
+    "failure_reason": "STAGE_TIME_LIMIT",
+    "status": "CENSORED"
+  },
+  "snapshot": null
+}

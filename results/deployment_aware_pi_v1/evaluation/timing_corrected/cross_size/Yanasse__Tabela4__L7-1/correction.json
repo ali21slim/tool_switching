@@ -1,0 +1,12 @@
+{
+  "invalid": [
+    "preprocess"
+  ],
+  "new_snapshot": true,
+  "original_records": {
+    "preprocess.json": "d87310cdb9d31912820bfb0ce2b96bdffccca47345742a81c48747291933ad11"
+  },
+  "valid_records": {
+    "preprocess.json": "f274767cc11a761194091060bba813ae7399785dd5633a0a0989762be21b711c"
+  }
+}

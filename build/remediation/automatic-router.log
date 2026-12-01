@@ -1,0 +1,5 @@
+Building Router Release worker automatically (logs: C:\Users\jawad\Desktop\Projects\tool_switching\build\remediation\automatic-router\build_logs)
+Reusing Release worker: C:\Users\jawad\Desktop\Projects\tool_switching\build\remediation\automatic-router\ssp_router.exe
+C:\Users\jawad\Desktop\Projects\tool_switching\build\remediation\automatic-router\ssp_router.exe
+{"generator": "Ninja", "platform": null, "source_sha256": "507c38eeaebc9584fa30f02a31a44700b6765737645e3fcaf8872cc7a1b08ea9", "toolchain_sha256": "e3ad97c22ee522af706c9d80803bdb056cef1131a6a4385f616ca8dd19267d93", "worker_sha256": "33be4e0147954db74339f0d858f2e99cb93491ce005de45d44cc414f53af2183"}
+

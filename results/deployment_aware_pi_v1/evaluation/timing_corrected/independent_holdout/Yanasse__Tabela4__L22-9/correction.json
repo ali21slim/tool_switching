@@ -1,0 +1,26 @@
+{
+  "invalid": [
+    "C4"
+  ],
+  "new_snapshot": false,
+  "original_records": {
+    "C0.json": "1789a1bf87a1f57c954bec182e4534051089c21fff6a36ad8735cfac321020ce",
+    "C1.json": "d8c9bc09703576ae3bcba27aa6d86ee3dc7040e24ac32c1d321189f2ebe72ba0",
+    "C2.json": "ae3e77243e13b5dde1a7655a5e17676f3b0860a11c2a858761dbbfd3cbf06061",
+    "C3.json": "98fd4c2b6970306434aca9c499c9dd2e7f197ad09d3b622bb1b9d9a2e3258964",
+    "C4.json": "1ffeea7e8e2ce98df658737cfd7695e37b61c4eaf27750b24aadb7bfe4d873cc",
+    "PE.json": "44af0f899de667fb9c888a04940b77eafcdfaf75dceb79fde12bb2a5c4d30ea5",
+    "preprocess.json": "bbd6f7013f6f7dcf1198460e7be78c885f943ee6b652841a7def5d6df8561988",
+    "routing.json": "2cccb9c6cf31b1e128ab0d3faf9b6d446fb77e8e08118d2c9af2a84a8c7c466d"
+  },
+  "valid_records": {
+    "C0.json": "1789a1bf87a1f57c954bec182e4534051089c21fff6a36ad8735cfac321020ce",
+    "C1.json": "d8c9bc09703576ae3bcba27aa6d86ee3dc7040e24ac32c1d321189f2ebe72ba0",
+    "C2.json": "ae3e77243e13b5dde1a7655a5e17676f3b0860a11c2a858761dbbfd3cbf06061",
+    "C3.json": "98fd4c2b6970306434aca9c499c9dd2e7f197ad09d3b622bb1b9d9a2e3258964",
+    "C4.json": "6b9bed24ee077e9ba1e42cb9536896e9990689df7b44bb2783aff4b5ca1d7127",
+    "PE.json": "44af0f899de667fb9c888a04940b77eafcdfaf75dceb79fde12bb2a5c4d30ea5",
+    "preprocess.json": "bbd6f7013f6f7dcf1198460e7be78c885f943ee6b652841a7def5d6df8561988",
+    "routing.json": "2cccb9c6cf31b1e128ab0d3faf9b6d446fb77e8e08118d2c9af2a84a8c7c466d"
+  }
+}

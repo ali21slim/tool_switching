@@ -1,0 +1,4 @@
+.......s...........                                                      [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] PI-B&B\tests\test_pi_depth1_students_v1.py:89: E11 archives unavailable
+18 passed, 1 skipped in 2.58s

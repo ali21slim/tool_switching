@@ -1,0 +1,15 @@
+{
+  "compiled": {
+    "cbb.hpp": "1fb6e5e7af78de56d09413272baa30859de847f5f6c5a7b73fe7f42f2667bc6c",
+    "enriched_hgs.hpp": "72d0de2b7e42fa2a30db18b7b75a9cc05182189ec24cd17b4a3bacd2aa60440c",
+    "learned_order.hpp": "a3fea11b96611e6cea6bfbec21c0999966d9bf930e41d4e32c529360706acfbb",
+    "main.cpp": "8e66509021da65dbf2df7d14e6ea4fcdb8447f07f9a961c09292e194dba394bd"
+  },
+  "generator_sha256": "5e68bbaa8ad8942cf9ff433bb1208b116e8e387a4f438b0346e1987af7b600c8",
+  "upstream": {
+    "cbb.hpp": "31a4025517412035b7afdd88fc168c43b34dd9d5bf888c3f703f1d3022df94f7",
+    "enriched_hgs.hpp": "52c44bece4f226b5adbde097db9c67d705214e35bb9edf43a141dc8c57c37ac7",
+    "learned_order.hpp": "b0f38349e20dfbea5ef6f2b69a211e123cf20c9a21a9ff2475da53da76716c11",
+    "main.cpp": "e2d5a9fa0d6ce594a8d8ab0501d359cf82d6a7fa2ad9039fb8bcebd506066104"
+  }
+}

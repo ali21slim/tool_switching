@@ -1,0 +1,21 @@
+{
+  "samples": [
+    {
+      "path": "dataset/deployment_aware/train/Yanasse__Tabela4__L19-2/labels/7fe3f6f6d923bcc8b2b25d93380814bd7b187bcd7be6b5705aac6b98b61a344b.json",
+      "sha256": "9c09c2f46d15d0a3578909c25415ba232f6fef996c73c25dff2ac07c5fe043f4"
+    },
+    {
+      "path": "dataset/deployment_aware/train/Catanzaro__Tabela1__datB6/labels/42d379180ce8968a7e87347df71b4b5f2faf3681eb2c684f4c5c5f3fdcf1d442.json",
+      "sha256": "7bc932dad2d541d16c6a577593b5b949d927e249c963ab805798026bdfd3ee89"
+    },
+    {
+      "path": "dataset/deployment_aware/train/Catanzaro__Tabela1__datB3/labels/04c9114f0d0b5a915d7d927b9693d1a7fe4795f9703127237e8166ddadb96c5d.json",
+      "sha256": "4a1ec952882d444e54cb1d6a633e5ef90235eaba12cdf02e955a2184b4746406"
+    },
+    {
+      "path": "dataset/deployment_aware/train/Catanzaro__Tabela1__datB10/labels/1a470b417371e4961599d5b3e120c6fc1b1b9da5f8a5e3bdb1863702dfbfc045.json",
+      "sha256": "2001ecdf7a9b59cedc925742f01d1729786422c1bf82087d06fb926ca17f9ef5"
+    }
+  ],
+  "worker_sha256": "6bf5a0b6458647edb4fafb4ad6cacb2d2c3976a328dc8e46c99a24bd83933876"
+}

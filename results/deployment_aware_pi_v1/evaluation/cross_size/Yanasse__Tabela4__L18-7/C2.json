@@ -1,0 +1,21 @@
+{
+  "arm": "C2",
+  "cap": 180.0,
+  "diagnostics": {
+    "exit_code": 137,
+    "memory_bytes": 8589934592,
+    "peak_campaign_rss_bytes": 67145728,
+    "peak_tree_rss_bytes": 19636224,
+    "process_cap": 180.0,
+    "raw_dir": "evaluation\\cross_size\\Yanasse__Tabela4__L18-7\\raw\\C2\\cbc15abaef9348aea05a87fc537f5481",
+    "requested_cap": 180.0,
+    "wall_seconds": 180.00367539998842,
+    "watchdog": "STAGE_TIME_LIMIT"
+  },
+  "native": {
+    "failure_reason": "STAGE_TIME_LIMIT",
+    "status": "TIME_LIMIT",
+    "termination_reason": "STAGE_TIME_LIMIT"
+  },
+  "snapshot_id": "772d63ee543aa19d4b2fdfe6f067e1ab6b9b98268c717747d623e7f8cd23ca75"
+}

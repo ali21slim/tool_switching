@@ -1,0 +1,307 @@
+{
+  "active_preprocessing": {
+    "HGS": "independent HGS, IGA scalar and partial trace",
+    "PE": "paper_ssp Engine",
+    "PE_first_candidate": "PE_INPUT_ORDER",
+    "PIH": "paper_ssp PI-H DFS",
+    "hgs": {
+      "closest": 3,
+      "elite": 10,
+      "no_improvement": 0,
+      "offspring_batch": 40,
+      "population": 20,
+      "seed": 42
+    },
+    "memo_limit": 10000000,
+    "source_sha256": {
+      "PI-B&B/src/diagnostic_json.hpp": "34a86f58377361644df760afc3ad7207bd71e78ff5c23e0d92ac7d0f3a81c6cd",
+      "PI-B&B/src/instance.cpp": "74147d7c84c0801b1e1f6c43fa4532d2e244ee3bf8d6b94fb07672d23d9d7481",
+      "PI-B&B/src/instance.hpp": "06d8007ae3c529c14efcc5c870f5d1c18ba051ce640244cf041aa865088e7341",
+      "PI-B&B/src/paper_ssp/core.hpp": "5d40958a645bd27a911d584054a36e90f901c3514f08516674fbe4d25bf9c229",
+      "router/native/cbb.hpp": "04c43e67c05d7b4be4bd818aac5b72e5d8ab481fa5f9b1b67b056ea0ea5fcbcc",
+      "router/native/enriched_hgs.hpp": "72d0de2b7e42fa2a30db18b7b75a9cc05182189ec24cd17b4a3bacd2aa60440c",
+      "router/native/main.cpp": "b5c2228966b801fa8d7b8be18abb4915664511ab17f0244af1664e1f446cfbe8",
+      "router/run_cbb.py": "c164925f9628071258068ea93380767809148a490f02ab7cf2d53d37c03a0f86"
+    },
+    "t_max": 0.001
+  },
+  "artifact_sha256": {
+    "PE-B&B/results/pe_depth1_students_v1/data_manifest.json": "30018ad657f9be2391dc920db9ca17e1e076bee6116bc7f9bd50bc8db965ee35",
+    "PE-B&B/src/pe_bb.cpp": "e2a9ccf1bdf3b3b2dfacac5f057d50b4b89c9f344bec1657bf0b0ab49c569f96",
+    "PE-B&B/src/pe_bb.hpp": "4ad5e1ebe76142928304bd6bd671bb444c896545b64d4178d9814054e12aa333",
+    "PE-B&B/src/pe_bb_main.cpp": "b9a6fda13009b57fc9ae59c22ac42bb7989cd10b6fb3882ef6844c5439e66b90",
+    "PE-B&B/src/pe_depth1_main.cpp": "f7ae56558f94af78af84cad88084872d1115b7e62edfb995e036a74af3ef47e8",
+    "PE-B&B/src/pe_students.hpp": "88fd2b5aeb120cd9cf6ebdd77af94adea403e81268935c66c5c8b99baed72106",
+    "PI-B&B/data/catalog.csv": "365c6f1e76efa7628276a1db2480451cab4fd9a8c6638af7f19f4564dd8f7f84",
+    "PI-B&B/results/pi_depth1_cross_size_2h_v1/cohort.csv": "baf9b4764087b92a77f8a2e46e4e143a51382407d8683a9da69485535a9bc81e",
+    "PI-B&B/results/pi_depth1_cross_size_2h_v1/cohort_extension.csv": "2c9959835c0585a51e4df181018ad6e71fc4f9c5915d87b93f1119f5707909e3",
+    "PI-B&B/results/pi_depth1_dataset_v1/e11_audit/split_assignments.csv": "a0d3d24b49a93ad2cdfa9def6fc5d2abcd4621aad199cfcc0990c063226353d3",
+    "PI-B&B/results_1/pi_depth1_dataset_v1/online/balanced_15h_v1/parent_eligibility.json": "daa0e3547aa02486447a9caf96619ad038921fe38d7d67c9ad2550fb6c9d8a89",
+    "PI-B&B/scripts/campaign_resources.py": "5cdff0d001ca3864a141a31b9d57487d2f565ae33cb8bdf1dc070db317ef9bff",
+    "PI-B&B/scripts/run_pi_depth1_students_v1.py": "1b8f6c9eb9b38ee6fc3a691819c2f2473a0645fd2fd4ffafe16d2b20fb5988fb",
+    "PI-B&B/src/paper_ssp/core.hpp": "6daf57744d1a3b7a0c81ed2c7961b81265cd66ce48be51444bb0dc64095d0b5d",
+    "PI-B&B/src/paper_ssp/depth1.hpp": "2903b4f3eaf0b5faa07787de9cd9146bf05c962e4753d4dbeaaa8547e94000c5",
+    "PI-B&B/src/paper_ssp/depth1_main.cpp": "0130d2a713cabd6d237188c0eb98be38c28e909ab4a32442a8a4be204eb087eb",
+    "PI-B&B/src/paper_ssp/hgs_cbb.hpp": "16282587cc123b8d1f4886d4914550e21bab433f78faecd8ade802716df0ab80",
+    "PI-B&B/src/paper_ssp/main.cpp": "c5d918b4d5129b3271cd59aafe175b5f82f1b6960b1931d82cbb197f36402fb8",
+    "PI-B&B/src/paper_ssp/mlp.hpp": "9ca0e732dcbc1a7e94c5297eebbe73c57166e8e1ea2a56889cbf0b8ddafa3ea9",
+    "PI-B&B/src/paper_ssp/mlp_main.cpp": "2fcd9c015b05fd2111767739b9307591d3786b05fa1a102314f80822c9e8c1d3",
+    "PI-B&B/src/paper_ssp/online_depth1.hpp": "b33f9866a7b8e86c9f9599a84044257d307169b96295c589cba332afe08d8787",
+    "PI-B&B/src/paper_ssp/online_depth1_main.cpp": "927d7672c58249a7c0bb493a63251a185a4be211dde06dc8b6be51d014d5e2d8",
+    "PI-B&B/src/paper_ssp/students.hpp": "cbedb90558f8670160564869f9fef14f670fef0420920d06270eb070994aae5d",
+    "PI-B&B/src/paper_ssp/targeted_depth1_main.cpp": "27b81e4ae57d559f620a5530ba02c1d8cc1a9d921cf81afd9799909eb8e7601d",
+    "PI-B&B/src/paper_ssp/targeted_rollout.hpp": "63cb06b78e07d679ef90eb77457edeed119e036132cd2a35661c3c18b7473320",
+    "investigation/development/manifest.json": "bb10d558ae5327758b49569aceb9f7589aaa683c698bf0af672824c02f64f74c",
+    "investigation/diagnostic/manifest.json": "44022134bfa5eac16abc65a872680cbb723317a703ab801768e55851057e29a2",
+    "investigation/matched/manifest.json": "f88d682d06c135cea3597a14a81cd8a07b721af42e35d9cc74b60f7eb614f1fd",
+    "investigation/pilot/manifest.json": "14b9764f1fa7a46d9f81cede87a7179e070a3e9c46a5d934d5f4b071641cca39",
+    "investigation/replay.py": "a8efc5bfbe5d23c5162fdeb93100053c462a119af2eb803f7c3ce5fb2decf3a2",
+    "investigation/verify.py": "040bbb21ab54a559a1f6e2869a26701d4e9f9a3824a1259ac0ac46e222a65cde",
+    "results/pi_depth1_dataset_v1/e11_audit/split_assignments.csv": "a0d3d24b49a93ad2cdfa9def6fc5d2abcd4621aad199cfcc0990c063226353d3",
+    "results/pi_depth1_dataset_v1/online/target_11_13_v1/label_commit.json": "82695300f322f7bb24ea8fe74c8b6c28856bfb47982b638a73933bb56404d3b4",
+    "results/pi_depth1_dataset_v1/online/target_11_13_v1/status.json": "350c183b3374ab5c7c012b1732808302058cefb5b48b446b873e5e53d7df3b7d",
+    "results/pi_depth1_students_v1/solver_benchmark_manifest.json": "7b3362e01363054949d35696d1d567fc0a8da092331525b19d9b6d4cf2fb8124",
+    "results/pi_depth1_students_v1/solver_results.csv": "0d7d1a7c626e156e5552ea2a90fdbdb925a4bab98e7567a9af1d14d986f7a8b7",
+    "router/native/cbb.hpp": "31a4025517412035b7afdd88fc168c43b34dd9d5bf888c3f703f1d3022df94f7",
+    "router/native/enriched_hgs.hpp": "52c44bece4f226b5adbde097db9c67d705214e35bb9edf43a141dc8c57c37ac7",
+    "router/native/learned_order.hpp": "b0f38349e20dfbea5ef6f2b69a211e123cf20c9a21a9ff2475da53da76716c11",
+    "router/native/main.cpp": "e2d5a9fa0d6ce594a8d8ab0501d359cf82d6a7fa2ad9039fb8bcebd506066104",
+    "router/native/test_cbb.cpp": "e20d4897b59daa7eb1fa8570e468aeab38ba3a6474f49462b3583f5580bb65a4",
+    "router/native/test_hgs.cpp": "3644eb471c62483291792ba07911fbb4c16d149e3802238629fb4d4cb4b2e17d",
+    "router/results/cbb_pi_only_v1/benchmark_manifest.json": "68f009ee396466fc30e0a834153189846662653242cbd64111862d7fb3b8e6df",
+    "router/results/cbb_students_v1/benchmark_manifest.json": "ba3a8ce5422bae2cec68c276270783d853dd7271ce0e95611d43a2a4e0df60f9",
+    "router/run_cbb.py": "bcfd51caf1f2c29526b8d46d48af8f5179af5a383c3f99096012a96d7291a2b3",
+    "scripts/run_ssp_students.py": "31e2f4863b64b0cd84b1ca2d00f045f7c9c70dc71877abd70a2673b582af705f"
+  },
+  "catalog_count": 1730,
+  "environment": {
+    "compiler": "g++ (Rev4, Built by MSYS2 project) 16.2.0",
+    "cpu": "ARMv8 (64-bit) Family 8 Model 2 Revision 201, Qualcomm Technologies Inc",
+    "dependencies": {
+      "cmake": "4.4.5",
+      "ninja": "1.13.2",
+      "numpy": "2.5.0",
+      "psutil": "7.2.2",
+      "torch": "2.12.0+cpu",
+      "xgboost": "3.4.1"
+    },
+    "logical_cpus": 18,
+    "machine": "ARM64",
+    "platform": "Windows-11-10.0.28000-SP0",
+    "python": "3.13.14"
+  },
+  "historical_cbb_pair_count": 0,
+  "historical_data_availability": {
+    "PI-B&B/results_1/pi_depth1_dataset_v1/online/balanced_15h_v1/parent_eligibility.json": {
+      "bytes": 618733,
+      "expected_sha256": "daa0e3547aa02486447a9caf96619ad038921fe38d7d67c9ad2550fb6c9d8a89",
+      "sha256": "daa0e3547aa02486447a9caf96619ad038921fe38d7d67c9ad2550fb6c9d8a89",
+      "status": "present"
+    },
+    "PI-B&B/results_1/pi_depth1_dataset_v1/online/balanced_15h_v1/training_union_manifest.json": {
+      "bytes": 1786708,
+      "expected_sha256": "12f46b4fb83b3e6ae9734d07f5616937e0e37fcc7920ac3e38d893092a9715f0",
+      "sha256": "12f46b4fb83b3e6ae9734d07f5616937e0e37fcc7920ac3e38d893092a9715f0",
+      "status": "present"
+    },
+    "results/pi_depth1_dataset_v1/e11_audit/split_assignments.csv": {
+      "bytes": 6634225,
+      "expected_sha256": "a0d3d24b49a93ad2cdfa9def6fc5d2abcd4621aad199cfcc0990c063226353d3",
+      "sha256": "a0d3d24b49a93ad2cdfa9def6fc5d2abcd4621aad199cfcc0990c063226353d3",
+      "status": "present"
+    },
+    "results/pi_depth1_dataset_v1/online/completed_labels.jsonl": {
+      "bytes": 481709,
+      "expected_sha256": "c10a346723d2f4ab40d12d5e895ae70e0ddc5a287ec940c0918741a66b725d75",
+      "sha256": "c10a346723d2f4ab40d12d5e895ae70e0ddc5a287ec940c0918741a66b725d75",
+      "status": "present"
+    },
+    "results/pi_depth1_dataset_v1/online/generation_12h_v1/completed_labels.jsonl": {
+      "expected_sha256": "44f940758d0805f66c3fbd2ca0901215ceeeee304a00bf15521f0739b7f200e2",
+      "status": "missing"
+    },
+    "results/pi_depth1_dataset_v1/online/generation_12h_v1/label_commit.json": {
+      "bytes": 71,
+      "expected_sha256": "f1fa427d30a83b07e1509990e236d994dc51e3e9ecb9eb03f86aae9d32fa06b8",
+      "sha256": "f1fa427d30a83b07e1509990e236d994dc51e3e9ecb9eb03f86aae9d32fa06b8",
+      "status": "present"
+    },
+    "results/pi_depth1_dataset_v1/online/instance_cap_calibration/completed_labels.jsonl": {
+      "bytes": 5177998,
+      "expected_sha256": "477f63f104300aaa2e70acdb4515c37fd00d3bbd92ef77842efb6aedae5dfcd3",
+      "sha256": "477f63f104300aaa2e70acdb4515c37fd00d3bbd92ef77842efb6aedae5dfcd3",
+      "status": "present"
+    }
+  },
+  "historical_models": {
+    "pi_depth1_students_expanded_v1": {
+      "data": {
+        "test": {
+          "instances": 100,
+          "states": 6359
+        },
+        "train": {
+          "instances": 755,
+          "states": 26162
+        },
+        "validation": {
+          "instances": 102,
+          "states": 5209
+        }
+      },
+      "models": {
+        "mlp": {
+          "artifacts": {
+            "mlp.pt": "9f0e402f8fe1f652edfb9a6f8552a4d3de8642f07db95aed4cb30249ffb52659",
+            "mlp.sspmodel": "3a46ccc64c7f3682ddf191cfd05eb4fa839dcfc3c3e0b14977f13ba1134b8b0c",
+            "mlp_scaler.joblib": "f11f57df2fb624db0450b2b95429555bc4adccdcece378b920042cf1defd6c31"
+          },
+          "direction": "higher",
+          "train_only_standard_scaling": true,
+          "training_parameters": {
+            "activation": "ReLU",
+            "batch_states": 128,
+            "best_epoch": 4,
+            "dtype": "float64",
+            "layers": [
+              31,
+              64,
+              32,
+              1
+            ],
+            "learning_rate": 0.001,
+            "max_epochs": 100,
+            "optimizer": "AdamW",
+            "patience": 10,
+            "seed": 42,
+            "weight_decay": 0.0001
+          }
+        },
+        "xgboost": {
+          "artifacts": {
+            "xgboost.sspmodel": "2ecb8f179466f7f2f009954c27861c834ceb646bf6178bbfa8f669d81f4739d4",
+            "xgboost.xgb.json": "909a25aff6083098418a227ac65959748ee210fbff7997caac1578145436bd1b"
+          },
+          "direction": "lower",
+          "train_only_standard_scaling": false,
+          "training_parameters": {
+            "colsample_bytree": 0.9,
+            "early_stopping_rounds": 30,
+            "learning_rate": 0.05,
+            "max_depth": 5,
+            "min_child_weight": 3,
+            "n_estimators": 500,
+            "n_jobs": 12,
+            "objective": "reg:squarederror",
+            "random_state": 42,
+            "subsample": 0.9
+          }
+        }
+      },
+      "path": "PI-B&B/results/pi_depth1_students_expanded_v1"
+    },
+    "pi_depth1_students_v1": {
+      "data": {
+        "test": {
+          "instances": 100,
+          "states": 6359
+        },
+        "train": {
+          "instances": 472,
+          "states": 27805
+        },
+        "validation": {
+          "instances": 102,
+          "states": 5209
+        }
+      },
+      "models": {
+        "mlp": {
+          "artifacts": {
+            "mlp.pt": "fabe24fc1439296611619a22064a399a03267039ff5165aaf2ea606cedd84313",
+            "mlp.sspmodel": "8365a165793492ce00284ce68c2374eb24c38728742f9349cc2162acfc1564fc",
+            "mlp_scaler.joblib": "c1c140db5e1028c454deee31f734218143079e2ae1be5709c95f2cc362b6c1eb"
+          },
+          "direction": "higher",
+          "train_only_standard_scaling": true,
+          "training_parameters": {
+            "activation": "ReLU",
+            "batch_states": 128,
+            "best_epoch": 6,
+            "dtype": "float64",
+            "layers": [
+              31,
+              64,
+              32,
+              1
+            ],
+            "learning_rate": 0.001,
+            "max_epochs": 100,
+            "optimizer": "AdamW",
+            "patience": 10,
+            "seed": 42,
+            "weight_decay": 0.0001
+          }
+        },
+        "xgboost": {
+          "artifacts": {
+            "xgboost.sspmodel": "0a0e941f483f6cf0426ecd050b0f360a011b2a3dc5e1c88d9dab5c4a5ec18381",
+            "xgboost.xgb.json": "60a518390435712162b6529cacf0f94e070804c02c8a9545c4ca5bc3e9ccd795"
+          },
+          "direction": "lower",
+          "train_only_standard_scaling": false,
+          "training_parameters": {
+            "colsample_bytree": 0.9,
+            "early_stopping_rounds": 30,
+            "learning_rate": 0.05,
+            "max_depth": 5,
+            "min_child_weight": 3,
+            "n_estimators": 500,
+            "n_jobs": 18,
+            "objective": "reg:squarederror",
+            "random_state": 42,
+            "subsample": 0.9
+          }
+        }
+      },
+      "path": "PI-B&B/results/pi_depth1_students_v1"
+    }
+  },
+  "historical_preprocessing": {
+    "HGS": "independent HGS, IGA scalar and partial trace",
+    "PE": "paper_ssp Engine",
+    "PE_first_candidate": "PE_INPUT_ORDER",
+    "PIH": "paper_ssp PI-H DFS",
+    "hgs": {
+      "closest": 3,
+      "elite": 10,
+      "no_improvement": 0,
+      "offspring_batch": 40,
+      "population": 20,
+      "seed": 42
+    },
+    "memo_limit": 10000000,
+    "source_sha256": {
+      "PI-B&B/src/diagnostic_json.hpp": "95cdd1c0051cf3a2d757d38967d96cce97a5cd9a68236aec3bc989d9458c0e4a",
+      "PI-B&B/src/instance.cpp": "1f42f28646314edbbf2184ad574015976ff4bbe1d2c73d56ad329a6af6a2bfec",
+      "PI-B&B/src/instance.hpp": "06d8007ae3c529c14efcc5c870f5d1c18ba051ce640244cf041aa865088e7341",
+      "PI-B&B/src/paper_ssp/core.hpp": "9b9dd64f6a713723bfa381f05e966b612802e0995f7c3d8e3d8f378bd828a05f",
+      "router/native/cbb.hpp": "8946139f2b010af7ddc55d5326a98e3062de4b7a324ab48be462986763d58ba6",
+      "router/native/enriched_hgs.hpp": "72d0de2b7e42fa2a30db18b7b75a9cc05182189ec24cd17b4a3bacd2aa60440c",
+      "router/native/main.cpp": "343ba1dfd8dd34cb40258e3eff1bf74e5ef92ee44c6842de9779c055bad444e1",
+      "router/run_cbb.py": "c5f0b398a0dcd122d0b08c6869a3ed33afdb5c589ad279ad1acb5f08551f1550"
+    },
+    "t_max": 0.001
+  },
+  "revision": "8f0895e934ce5577dca3320dceb3edbe38f45dcd",
+  "roster_counts": {
+    "cross_size": 14,
+    "fresh_holdout": 40,
+    "frozen_e11": 100,
+    "independent_holdout": 16,
+    "train": 1067,
+    "validation": 102
+  },
+  "spec_sha256": "e60c04b01306f8eb80aee1b0b171e9c28eb40b846356efd6fdcfc5acd4a0361e",
+  "tracked_diff": ""
+}

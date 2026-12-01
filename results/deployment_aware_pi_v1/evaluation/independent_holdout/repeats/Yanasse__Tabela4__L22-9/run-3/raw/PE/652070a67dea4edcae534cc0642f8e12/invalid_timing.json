@@ -1,0 +1,15 @@
+{
+  "diagnostics": {
+    "awake_seconds": 120.36570309998933,
+    "exit_code": 137,
+    "memory_bytes": 8589934592,
+    "peak_campaign_rss_bytes": 65007616,
+    "peak_tree_rss_bytes": 14233600,
+    "process_cap": 300.0,
+    "raw_dir": "evaluation\\independent_holdout\\repeats\\Yanasse__Tabela4__L22-9\\run-3\\raw\\PE\\652070a67dea4edcae534cc0642f8e12",
+    "requested_cap": 300.0,
+    "wall_seconds": 673.8875232999562,
+    "watchdog": "STAGE_TIME_LIMIT"
+  },
+  "reason": "watchdog_elapsed_above_cap"
+}

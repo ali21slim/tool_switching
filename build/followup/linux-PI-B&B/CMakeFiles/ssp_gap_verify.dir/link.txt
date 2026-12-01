@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/ssp_gap_verify.dir/link.d CMakeFiles/ssp_gap_verify.dir/src/mlsb_gap_verify.cpp.o -o ssp_gap_verify  libssp_core.a

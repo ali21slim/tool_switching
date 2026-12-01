@@ -1,0 +1,15 @@
+[1/6] Building CXX object CMakeFiles/ssp_router_hgs_tests.dir/native/test_hgs.cpp.obj
+[2/6] Building CXX object CMakeFiles/ssp_router_stage_tests.dir/native/test_cbb.cpp.obj
+[3/6] Linking CXX executable ssp_router_hgs_tests.exe
+[4/6] Linking CXX executable ssp_router_stage_tests.exe
+[5/6] Building CXX object CMakeFiles/ssp_router.dir/native/main.cpp.obj
+[6/6] Linking CXX executable ssp_router.exe
+Test project C:/Users/jawad/Desktop/Projects/tool_switching/build/remediation/native-router
+    Start 1: ssp_router_stage_tests
+1/2 Test #1: ssp_router_stage_tests ...........   Passed    0.18 sec
+    Start 2: ssp_router_hgs_tests
+2/2 Test #2: ssp_router_hgs_tests .............   Passed    0.17 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   0.36 sec

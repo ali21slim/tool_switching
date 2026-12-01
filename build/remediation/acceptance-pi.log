@@ -1,0 +1,27 @@
+[1/14] Building CXX object CMakeFiles/ssp_pi_depth1_online.dir/src/paper_ssp/online_depth1_main.cpp.obj
+[2/14] Building CXX object CMakeFiles/ssp_pi_mlp.dir/src/paper_ssp/mlp_main.cpp.obj
+[3/14] Building CXX object CMakeFiles/ssp_paper.dir/src/paper_ssp/main.cpp.obj
+[4/14] Building CXX object CMakeFiles/ssp_pi_depth1_online_tests.dir/tests/test_pi_depth1_online.cpp.obj
+[5/14] Building CXX object CMakeFiles/ssp_pi_depth1_targeted.dir/src/paper_ssp/targeted_depth1_main.cpp.obj
+[6/14] Linking CXX executable ssp_paper.exe
+[7/14] Linking CXX executable ssp_pi_mlp.exe
+[8/14] Linking CXX executable ssp_pi_depth1_online.exe
+[9/14] Linking CXX executable ssp_pi_depth1_targeted.exe
+[10/14] Linking CXX executable ssp_pi_depth1_online_tests.exe
+[11/14] Building CXX object pe/CMakeFiles/ssp_pe.dir/src/pe_bb_main.cpp.obj
+[12/14] Linking CXX executable ssp_pe.exe
+[13/14] Building CXX object pe/CMakeFiles/ssp_pe_tests.dir/tests/test_pe_bb.cpp.obj
+[14/14] Linking CXX executable ssp_pe_tests.exe
+Test project C:/Users/jawad/Desktop/Projects/tool_switching/build/remediation/native-pi
+    Start 1: ssp_tests
+1/4 Test #1: ssp_tests ........................   Passed    1.57 sec
+    Start 2: ssp_depth1_tests
+2/4 Test #2: ssp_depth1_tests .................   Passed    0.02 sec
+    Start 3: ssp_pi_depth1_online_tests
+3/4 Test #3: ssp_pi_depth1_online_tests .......   Passed    0.96 sec
+    Start 4: ssp_pe_tests
+4/4 Test #4: ssp_pe_tests .....................   Passed    2.84 sec
+
+100% tests passed out of 4
+
+Total Test time (real) =   5.41 sec

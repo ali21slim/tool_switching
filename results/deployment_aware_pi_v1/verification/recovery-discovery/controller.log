@@ -1,0 +1,2 @@
+Status {('PROVEN', 'PE'): 1, ('PREPROCESS_PROVEN', None): 2, ('PROVEN', 'PI'): 1, ('CENSORED', 'PE'): 1, ('CENSORED', 'PI'): 1}
+Teacher {'10:COMPLETE': 4, '11:CENSORED': 2, '11:COMPLETE': 2, '12:CENSORED': 1, '12:COMPLETE': 1, '12:not_attempted': 1, '13:not_attempted': 2, '2:COMPLETE': 2, '3:COMPLETE': 2, '4:COMPLETE': 4, '5:COMPLETE': 8, '6:COMPLETE': 8, '7:COMPLETE': 7, '8:COMPLETE': 5, '9:COMPLETE': 4}

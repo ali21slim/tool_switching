@@ -1,0 +1,24 @@
+# ninja log v7
+53	619	8177567886908623	shared/CMakeFiles/ssp_core.dir/src/bounds.cpp.obj	964d1e79ce7b5a6a
+32	740	8177567886693563	shared/CMakeFiles/ssp_core.dir/src/instance.cpp.obj	26d923ae4c8c5e19
+46	921	8177567886830215	shared/CMakeFiles/ssp_core.dir/src/ktns.cpp.obj	79a2b5b08f19a713
+740	1322	8177567893768382	shared/CMakeFiles/ssp_core.dir/src/initial_solution.cpp.obj	747da23640b98312
+60	1496	8177567886976469	shared/CMakeFiles/ssp_core.dir/src/branching.cpp.obj	fdb285219bac0b8f
+624	1549	8177567892601282	shared/CMakeFiles/ssp_core.dir/src/solver.cpp.obj	2c47dc9a44e0074d
+1322	2133	8177567899586149	shared/CMakeFiles/ssp_core.dir/src/multistart.cpp.obj	ed005689b1967866
+1549	2788	8177567901858972	shared/CMakeFiles/ssp_core.dir/src/mlsb_diagnostic.cpp.obj	e07838c4f434114f
+2139	3779	8177567907759478	shared/CMakeFiles/ssp_core.dir/src/mlsb_capture.cpp.obj	ae3c34e16c229d52
+921	4512	8177567895586637	shared/CMakeFiles/ssp_core.dir/src/magazine_search.cpp.obj	b5c72dfec8dcfbde
+1496	4799	8177567901321485	shared/CMakeFiles/ssp_core.dir/src/research_initializer.cpp.obj	95c6daacfc031c5f
+2788	6046	8177567914254394	shared/CMakeFiles/ssp_core.dir/src/lookahead_probe.cpp.obj	7c20268667d8df48
+6046	6218	8177567946831361	shared/libssp_core.a	807d004b957f9ea0
+3779	8127	8177567924158840	CMakeFiles/ssp_pe_core.dir/src/pe_bb.cpp.obj	3f55d25d511826e2
+4799	8163	8177567934354745	CMakeFiles/ssp_pe_depth1.dir/src/pe_depth1_main.cpp.obj	e82310bb3f4ea123
+8128	8237	8177567967652867	libssp_pe_core.a	8da6a1a758bb3e8a
+4512	8379	8177567931483577	CMakeFiles/ssp_pe.dir/src/pe_bb_main.cpp.obj	2241dc2aadaf3923
+8237	8460	8177567968749203	ssp_pe_depth1.exe	970bb388c98d3cbc
+8379	8556	8177567970155981	ssp_pe.exe	852da644dc635690
+6218	15653	8177567948554407	CMakeFiles/ssp_pe_tests.dir/tests/test_pe_bb.cpp.obj	7499e12ac82eff7f
+15654	15845	8177568042913813	ssp_pe_tests.exe	b778f905321edffc
+22	3008	8177574283799084	CMakeFiles/ssp_pe_depth1.dir/src/pe_depth1_main.cpp.obj	e82310bb3f4ea123
+3008	3171	8177574313788842	ssp_pe_depth1.exe	970bb388c98d3cbc

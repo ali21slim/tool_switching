@@ -1,0 +1,9 @@
+[1/2] Building CXX object CMakeFiles/ssp_pe_tests.dir/tests/test_pe_bb.cpp.obj
+[2/2] Linking CXX executable ssp_pe_tests.exe
+Test project C:/Users/jawad/Desktop/Projects/tool_switching/build/remediation/native-pe-fixxed
+    Start 1: ssp_pe_tests
+1/1 Test #1: ssp_pe_tests .....................   Passed    1.36 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   1.38 sec

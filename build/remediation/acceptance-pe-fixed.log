@@ -1,0 +1,8 @@
+ninja: no work to do.
+Test project C:/Users/jawad/Desktop/Projects/tool_switching/build/remediation/native-pe-fixed
+    Start 1: ssp_pe_tests
+1/1 Test #1: ssp_pe_tests .....................   Passed    1.17 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   1.18 sec

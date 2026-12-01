@@ -1,0 +1,11 @@
+[ 33%] Building CXX object CMakeFiles/ssp_paper.dir/src/paper_ssp/main.cpp.o
+[ 66%] Linking CXX executable ssp_paper
+[100%] Built target ssp_paper
+[ 33%] Building CXX object CMakeFiles/ssp_paper.dir/src/paper_ssp/main.cpp.o
+[ 66%] Linking CXX executable ssp_paper
+[100%] Built target ssp_paper
+......ss
+----------------------------------------------------------------------
+Ran 8 tests in 4.596s
+
+OK (skipped=2)

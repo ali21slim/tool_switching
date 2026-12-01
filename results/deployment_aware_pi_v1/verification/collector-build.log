@@ -1,0 +1,3 @@
+[1/3] Building CXX object CMakeFiles/ssp_deployment_pi.dir/C_/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/src/instance.cpp.obj
+[2/3] Building CXX object CMakeFiles/ssp_deployment_pi.dir/collector.cpp.obj
+[3/3] Linking CXX executable ssp_deployment_pi.exe

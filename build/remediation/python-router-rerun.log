@@ -1,0 +1,169 @@
+..........................s...F..FF.............ss.. [ 96%]
+..                                                                       [100%]
+================================== FAILURES ===================================
+____ FinalizationTests.test_dry_run_checks_destination_without_creating_it ____
+
+self = <test_router_finalization.FinalizationTests testMethod=test_dry_run_checks_destination_without_creating_it>
+
+    def test_dry_run_checks_destination_without_creating_it(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "new" / "campaign"
+            spec = dict(pipeline_variant=runner.base.router.DIAGNOSTIC_VARIANT, worker_sha256="fixture",
+                        compile_mode="Release", workers=1, paired_caps_seconds=[10., 30., 120.], eligible_count=1,
+                        split_file="split", registry_evidence={})
+            plan = [dict(instance_id="a", status="SELECTABLE", preprocess_priority=1)]
+            args = self.args("start", "--output-dir", str(path), "--dry-run", "--max-wall-hours", "15")
+            def configuration(_request, _worker, budget, _frozen):
+                budget.check()
+                return {}, plan, spec, {}
+            with patch.object(runner.base.router, "worker_at", return_value=Path("fixture")), \
+                    patch.object(runner, "configuration", side_effect=configuration), \
+                    patch.object(runner, "collect", side_effect=AssertionError("Dry run dispatched work")):
+>               result = runner.campaign(args)
+                         ^^^^^^^^^^^^^^^^^^^^^
+
+router\tests\test_router_finalization.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+router\run_router_readiness.py:313: in campaign
+    native = prepare_native(journal, limit)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+router\run_router_readiness.py:306: in prepare_native
+    return generation_build.ensure_worker(args, frozen, ENTRY, remaining)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+router\router_generation_build.py:149: in ensure_worker
+    cache = release_cache(worker)
+            ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+worker = WindowsPath('fixture')
+
+    def release_cache(worker):
+        for parent in (worker.parent, worker.parent.parent):
+            cache = parent / 'CMakeCache.txt'
+            if not cache.is_file():
+                continue
+            lines = dict(line.split('=', 1) for line in cache.read_text(errors='replace').splitlines()
+                         if '=' in line and not line.startswith(('//', '#')))
+            if lines.get('CMAKE_BUILD_TYPE:STRING', '').lower() == 'release':
+                # Multi-config builds ignore CMAKE_BUILD_TYPE; require the Release directory.
+                if not lines.get('CMAKE_CONFIGURATION_TYPES:STRING') or worker.parent.name.lower() == 'release':
+                    return cache
+            if ('Release' in lines.get('CMAKE_CONFIGURATION_TYPES:STRING', '').split(';')
+                    and worker.parent.name.lower() == 'release'):
+                return cache
+>       raise ValueError('Router worker is not a verifiable CMake Release executable; use the automatic builder.')
+E       ValueError: Router worker is not a verifiable CMake Release executable; use the automatic builder.
+
+router\router_generation_build.py:59: ValueError
+---------------------------- Captured stderr call -----------------------------
+Building Router Release worker automatically (logs: C:\Users\jawad\Desktop\Projects\tool_switching\router\build\build_logs)
+_ FinalizationTests.test_resume_rejects_changed_config_without_repairing_or_extending_archive _
+ValueError: Router worker is not a verifiable CMake Release executable; use the automatic builder.
+
+During handling of the above exception, another exception occurred:
+
+self = <test_router_finalization.FinalizationTests testMethod=test_resume_rejects_changed_config_without_repairing_or_extending_archive>
+
+    def test_resume_rejects_changed_config_without_repairing_or_extending_archive(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "campaign"
+            path.mkdir()
+            request, limit, _, _ = runner.settings(self.args("start"))
+            store = journal.Journal(path, new_limit=limit, request=request)
+            store.commit({"config": {"fixture": True}})
+            tail = path / journal.ARMS
+            tail.write_bytes(b'{"incomplete":')
+            ledger = store.path.read_bytes()
+            args = self.args("resume", "--output-dir", str(path), "--max-wall-hours", "1")
+            with patch.object(runner.base.router, "worker_at", return_value=Path("fixture")), \
+                    patch.object(runner.base.router.balanced, "active_campaigns", return_value=[]), \
+                    patch.object(runner, "configuration", side_effect=ValueError("Frozen input changed")):
+>               with self.assertRaisesRegex(ValueError, "Frozen input changed"):
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               AssertionError: "Frozen input changed" does not match "Router worker is not a verifiable CMake Release executable; use the automatic builder."
+
+router\tests\test_router_finalization.py:82: AssertionError
+---------------------------- Captured stderr call -----------------------------
+Building Router Release worker automatically (logs: C:\Users\jawad\Desktop\Projects\tool_switching\router\build\build_logs)
+_ FinalizationTests.test_resume_replays_only_missing_arm_and_keeps_completed_pair _
+
+self = <test_router_finalization.FinalizationTests testMethod=test_resume_replays_only_missing_arm_and_keeps_completed_pair>
+
+    def test_resume_replays_only_missing_arm_and_keeps_completed_pair(self):
+        pre, _, observations, spec = example()
+        variant = runner.base.router.DIAGNOSTIC_VARIANT
+        plan = [dict(instance_id=name, family="fixture", n_jobs=5, status="SELECTABLE", split="train",
+                     fingerprint=name, preprocess_priority=i)
+                for i, name in enumerate(("already_proved", "first", "second"), 1)]
+        spec.update(paired_caps_seconds=[1., 3., 12.], pipeline_variant=variant, solver_commit="fixture",
+                    compile_mode="Release", campaign_format=3, available_families=1, available_bands=1,
+                    eligible_count=len(plan), preprocess_cap_seconds=.2)
+        prepared = []
+        launched = []
+    
+        def fake_pre(_worker, original, _budget, _spec, attempt):
+            name = original["instance_id"]
+            prepared.append(name)
+            status = "PREPROCESS_PROVEN" if name == "already_proved" else "ROUTE_ELIGIBLE"
+            return attempt, dict(pre["snapshot"], variant=variant, status=status), {}, .1
+    
+        def fake_arm(_worker, original, _budget, _spec, _row, arm, cap):
+            self.assertEqual(cap, 1.)
+            name = original["instance_id"]
+            launched.append((name, arm))
+            return dict(observations[arm])
+    
+        with TemporaryDirectory() as tmp, ExitStack() as stack:
+            path = Path(tmp) / "campaign"
+            mocks = ((runner, "ENTRY", time.perf_counter()), (runner.base.router, "worker_at", lambda _: Path("fixture")),
+                     (runner.base.router.balanced, "active_campaigns", lambda: []),
+                     (runner, "configuration", lambda *args: ({}, plan, spec, {})),
+                     (runner.base.router, "pick_training", lambda _, name: {"instance_id": name}),
+                     (collection, "preprocessing", fake_pre), (collection, "exact_arm", fake_arm))
+            for obj, attribute, value in mocks:
+                stack.enter_context(patch.object(obj, attribute, value))
+            def interrupt(*args):
+                if args[1]["instance_id"] == "second" and args[5] == "PE":
+                    raise KeyboardInterrupt
+                return fake_arm(*args)
+            with patch.object(collection, "exact_arm", interrupt), self.assertRaises(KeyboardInterrupt):
+>               runner.campaign(self.args("start", "--output-dir", str(path), "--caps", "1", "3", "12"))
+
+router\tests\test_router_finalization.py:142: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+router\run_router_readiness.py:328: in campaign
+    native = prepare_native(journal, limit)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+router\run_router_readiness.py:306: in prepare_native
+    return generation_build.ensure_worker(args, frozen, ENTRY, remaining)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+router\router_generation_build.py:149: in ensure_worker
+    cache = release_cache(worker)
+            ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def release_cache(worker):
+        for parent in (worker.parent, worker.parent.parent):
+            cache = parent / 'CMakeCache.txt'
+            if not cache.is_file():
+                continue
+            lines = dict(line.split('=', 1) for line in cache.read_text(errors='replace').splitlines()
+                         if '=' in line and not line.startswith(('//', '#')))
+            if lines.get('CMAKE_BUILD_TYPE:STRING', '').lower() == 'release':
+                # Multi-config builds ignore CMAKE_BUILD_TYPE; require the Release directory.
+                if not lines.get('CMAKE_CONFIGURATION_TYPES:STRING') or worker.parent.name.lower() == 'release':
+                    return cache
+            if ('Release' in lines.get('CMAKE_CONFIGURATION_TYPES:STRING', '').split(';')
+                    and worker.parent.name.lower() == 'release'):
+                return cache
+>       raise ValueError('Router worker is not a verifiable CMake Release executable; use the automatic builder.')
+E       ValueError: Router worker is not a verifiable CMake Release executable; use the automatic builder.
+
+router\router_generation_build.py:59: ValueError
+---------------------------- Captured stderr call -----------------------------
+Building Router Release worker automatically (logs: C:\Users\jawad\Desktop\Projects\tool_switching\router\build\build_logs)
+=========================== short test summary info ===========================
+FAILED router/tests/test_router_finalization.py::FinalizationTests::test_dry_run_checks_destination_without_creating_it
+FAILED router/tests/test_router_finalization.py::FinalizationTests::test_resume_rejects_changed_config_without_repairing_or_extending_archive
+FAILED router/tests/test_router_finalization.py::FinalizationTests::test_resume_replays_only_missing_arm_and_keeps_completed_pair
+3 failed, 48 passed, 3 skipped, 20 subtests passed in 5.55s

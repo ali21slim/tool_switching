@@ -1,0 +1,80 @@
+[
+  {
+    "canonical_sha256": "115bcd2850aa62c68ecebe190861e2d33171822c8ef6356cfcf8a3e2f1abe131",
+    "capacity": 5,
+    "family": "Catanzaro",
+    "fingerprint": "006070368ff2a52cf7cc66a9d3424ff56c1ed77c2d78195db8187f04a3bc0742",
+    "instance_id": "Catanzaro__Tabela2__datA1",
+    "n_jobs": 10,
+    "n_tools": 10,
+    "normalized_path": "data/normalized/Catanzaro/Tabela2/datA1.ssp",
+    "raw_sha256": "3674449fcd9baf43c39e5d80a84f96ac6863ac4efd9b0fee4b03295024f82166",
+    "source_relative_path": "data/raw/hgs_ssp/Instances/Catanzaro/Tabela2/datA1",
+    "split": "train"
+  },
+  {
+    "canonical_sha256": "f3424e47152bc606b49a94f06edaa34e6906c1308d19583ddcd07e0b8e201b22",
+    "capacity": 6,
+    "family": "Crama",
+    "fingerprint": "8a5916cbfd6760becf1899df15afff80dd60d63c9b1f9f2eb3eb954c86fb5a21",
+    "instance_id": "Crama__Tabela3__s1n004",
+    "n_jobs": 10,
+    "n_tools": 10,
+    "normalized_path": "data/normalized/Crama/Tabela3/s1n004.ssp",
+    "raw_sha256": "52e65f2d5f8369c4699b2a5f535fc0b6c6e2ed651c7ed2f2277b2d6499bd6ba6",
+    "source_relative_path": "data/raw/hgs_ssp/Instances/Crama/Tabela3/s1n004.txt",
+    "split": "train"
+  },
+  {
+    "canonical_sha256": "3512d906b06d68c24c0086f1df5ccd9f1f597d3f80719deebd4d55b61b4228e0",
+    "capacity": 10,
+    "family": "Yanasse",
+    "fingerprint": "6c61b0ee0bafe22de9f9092941bc52df82f06361885855d5ea315204d2d28f17",
+    "instance_id": "Yanasse__Tabela2__L13-1",
+    "n_jobs": 9,
+    "n_tools": 25,
+    "normalized_path": "data/normalized/Yanasse/Tabela2/L13-1.ssp",
+    "raw_sha256": "fd6709a7d902323fd22b8d59551a0bf186cb606ae4ae3c5712747cd25e8f89a9",
+    "source_relative_path": "data/raw/hgs_ssp/Instances/Yanasse/Tabela2/L13-1.txt",
+    "split": "train"
+  },
+  {
+    "canonical_sha256": "73b95d74dc9f2925e7ce7519af2d29587362fbdb787b33e688d8a32f0b95655c",
+    "capacity": 12,
+    "family": "Catanzaro",
+    "fingerprint": "b3bb3aeb2e097790969437f05236f4528292eb33251ca666edfa1972e666dffd",
+    "instance_id": "Catanzaro__Tabela4__datB10",
+    "n_jobs": 15,
+    "n_tools": 20,
+    "normalized_path": "data/normalized/Catanzaro/Tabela4/datB10.ssp",
+    "raw_sha256": "a316cbb1a8fc3c4aef15c1426bee3d4eb4171092413786c4bcb9d08195b5bfe9",
+    "source_relative_path": "data/raw/hgs_ssp/Instances/Catanzaro/Tabela4/datB10",
+    "split": "train"
+  },
+  {
+    "canonical_sha256": "4dec6abe317d6a7c2a15f87533772c75f20b6cb24c82dfb9a3527123b314e9cf",
+    "capacity": 8,
+    "family": "Crama",
+    "fingerprint": "e16b9be145b72286b035835da8e3a0dbfa966aae947fce9e6a7f5f243d9379e8",
+    "instance_id": "Crama__Tabela2__s2n010",
+    "n_jobs": 15,
+    "n_tools": 20,
+    "normalized_path": "data/normalized/Crama/Tabela2/s2n010.ssp",
+    "raw_sha256": "dbda11d9c6ab46df2286fbcfca681c3d932c137929589fdcf66c2e0eda7e29cc",
+    "source_relative_path": "data/raw/hgs_ssp/Instances/Crama/Tabela2/s2n010.txt",
+    "split": "test"
+  },
+  {
+    "canonical_sha256": "986f91e8081a530a21ae809c28cb8553ade6b6f6fcacd311d81cc1adfb8f559a",
+    "capacity": 10,
+    "family": "Yanasse",
+    "fingerprint": "c2fa6b07007cc514d593899cac042b443244ca5f4b29cdac88f38d15676a98d1",
+    "instance_id": "Yanasse__Tabela3__L8-2",
+    "n_jobs": 15,
+    "n_tools": 20,
+    "normalized_path": "data/normalized/Yanasse/Tabela3/L8-2.ssp",
+    "raw_sha256": "128d152ab3896b35b88b5646b543a4aa176805b784d90da686b6b9e669422fa9",
+    "source_relative_path": "data/raw/hgs_ssp/Instances/Yanasse/Tabela3/L8-2.txt",
+    "split": "train"
+  }
+]

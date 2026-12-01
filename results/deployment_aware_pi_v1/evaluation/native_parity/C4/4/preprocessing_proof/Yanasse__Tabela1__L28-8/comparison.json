@@ -1,0 +1,98 @@
+{
+  "diagnostics": {
+    "exit_code": 0,
+    "memory_bytes": 8589934592,
+    "peak_campaign_rss_bytes": 55087104,
+    "peak_tree_rss_bytes": 2826240,
+    "process_cap": 120.0,
+    "raw_dir": "evaluation\\native_parity\\C4\\4\\preprocessing_proof\\Yanasse__Tabela1__L28-8\\raw\\97523ce7d1c74a768ef2af4232a9bf04",
+    "requested_cap": 120.0,
+    "wall_seconds": 0.07097230001818389,
+    "watchdog": null
+  },
+  "native": {
+    "event": "result",
+    "instance_loading_seconds": 9.71e-05,
+    "preprocess": {
+      "LB": 20,
+      "PIH_NONEXACT_RULE_USED": false,
+      "PIH_TIMED_OUT": false,
+      "UB": 20,
+      "native_preprocess_seconds": 0.0030656,
+      "proving_stage": "PE_short",
+      "root_L3_empty": 17,
+      "stages": {
+        "PE_short": {
+          "UB": 20,
+          "bound_evaluations": 0,
+          "branching_decisions": 0,
+          "certified_LB": 20,
+          "cpu_seconds": 0,
+          "final_witness_verification_seconds": 0.0001264,
+          "first_candidate": {
+            "UB": 21,
+            "policy": "PE_INPUT_ORDER",
+            "wall_seconds": 7.34e-05
+          },
+          "memo_hits": 0,
+          "mst_evaluations": 0,
+          "nodes": 22,
+          "nonexact_prunes": 0,
+          "proves_optimality": true,
+          "root_LB": 20,
+          "root_bound_seconds": 1.7e-06,
+          "search_setup_seconds": 7.38e-05,
+          "status": "TIME_LIMIT",
+          "termination_reason": "TIME_LIMIT",
+          "valid_LB_promoted": true,
+          "wall_seconds": 0.0015551,
+          "witness": [
+            0,
+            1,
+            2,
+            4,
+            3,
+            5,
+            6,
+            7
+          ]
+        }
+      },
+      "status": "PREPROCESS_PROVEN",
+      "witness": [
+        0,
+        1,
+        2,
+        4,
+        3,
+        5,
+        6,
+        7
+      ]
+    },
+    "preprocess_seconds": 0.0031019,
+    "route": null,
+    "status": "PREPROCESS_PROVEN",
+    "total_wall_seconds": 0.0041593
+  },
+  "original": "Yanasse__Tabela1__L28-8",
+  "reconstructed": {
+    "arm": null,
+    "charged_seconds": 0.06607630004873499,
+    "config": "C4",
+    "family": "Yanasse",
+    "final_seconds": 0.0,
+    "original": "Yanasse__Tabela1__L28-8",
+    "preprocess_seconds": 0.06607630004873499,
+    "proven": true,
+    "routing_seconds": 0.0,
+    "sha256": "b819fe9810b0d912e2f2c7ab321bc62aeb3a63373956b1fa8dfbd6dfe143e0b1",
+    "size": 8,
+    "status": "PREPROCESS_PROVEN",
+    "threshold": 4,
+    "wall_seconds": 0.06607630004873499
+  },
+  "same_snapshot": true,
+  "threshold": 4,
+  "wall_difference_seconds": 0.004895999969448894
+}

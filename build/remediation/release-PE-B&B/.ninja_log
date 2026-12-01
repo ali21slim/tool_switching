@@ -1,0 +1,17 @@
+# ninja log v7
+39	591	8177539234220819	shared/CMakeFiles/ssp_core.dir/src/bounds.cpp.obj	964d1e79ce7b5a6a
+27	666	8177539234102858	shared/CMakeFiles/ssp_core.dir/src/instance.cpp.obj	26d923ae4c8c5e19
+33	867	8177539234175255	shared/CMakeFiles/ssp_core.dir/src/ktns.cpp.obj	79a2b5b08f19a713
+867	1435	8177539242497244	shared/CMakeFiles/ssp_core.dir/src/initial_solution.cpp.obj	747da23640b98312
+666	1514	8177539240507403	shared/CMakeFiles/ssp_core.dir/src/solver.cpp.obj	2c47dc9a44e0074d
+618	2010	8177539240024941	shared/CMakeFiles/ssp_core.dir/src/branching.cpp.obj	fdb285219bac0b8f
+1514	2275	8177539248977986	shared/CMakeFiles/ssp_core.dir/src/multistart.cpp.obj	ed005689b1967866
+2277	3611	8177539256605570	shared/CMakeFiles/ssp_core.dir/src/mlsb_diagnostic.cpp.obj	e07838c4f434114f
+1435	5016	8177539248189308	shared/CMakeFiles/ssp_core.dir/src/magazine_search.cpp.obj	b5c72dfec8dcfbde
+3611	5209	8177539269945391	shared/CMakeFiles/ssp_core.dir/src/mlsb_capture.cpp.obj	ae3c34e16c229d52
+2027	5287	8177539254117104	shared/CMakeFiles/ssp_core.dir/src/research_initializer.cpp.obj	95c6daacfc031c5f
+5016	8150	8177539283997902	shared/CMakeFiles/ssp_core.dir/src/lookahead_probe.cpp.obj	7c20268667d8df48
+8150	8330	8177539315342040	shared/libssp_core.a	807d004b957f9ea0
+5287	8881	8177539286717263	CMakeFiles/ssp_pe.dir/src/pe_bb_main.cpp.obj	2241dc2aadaf3923
+5209	9654	8177539285931814	CMakeFiles/ssp_pe_core.dir/src/pe_bb.cpp.obj	3f55d25d511826e2
+8881	14206	8177539322651573	CMakeFiles/ssp_pe_tests.dir/tests/test_pe_bb.cpp.obj	7499e12ac82eff7f

@@ -1,0 +1,18 @@
+Frozen E11 input verified: {'train': {'states': 41000, 'instances': 432}, 'validation': {'states': 3635, 'instances': 68}}
+Training mlp
+mlp epoch 1: validation loss 0.734360
+mlp epoch 2: validation loss 0.746866
+mlp epoch 3: validation loss 0.722821
+mlp epoch 4: validation loss 0.762569
+mlp epoch 5: validation loss 0.742173
+mlp epoch 6: validation loss 0.723496
+mlp epoch 7: validation loss 0.738952
+mlp epoch 8: validation loss 0.759621
+mlp epoch 9: validation loss 0.761476
+mlp epoch 10: validation loss 0.760388
+mlp epoch 11: validation loss 0.778181
+mlp epoch 12: validation loss 0.783638
+mlp epoch 13: validation loss 0.760702
+mlp trained in 7.380s
+pi native parity passed on 240 saved states
+mlp native parity passed on 240 saved states

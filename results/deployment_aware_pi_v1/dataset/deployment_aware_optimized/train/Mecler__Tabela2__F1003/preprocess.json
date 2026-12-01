@@ -1,0 +1,18 @@
+{
+  "diagnostics": {
+    "exit_code": 137,
+    "memory_bytes": 8589934592,
+    "peak_campaign_rss_bytes": 114233344,
+    "peak_tree_rss_bytes": 32837632,
+    "process_cap": 60.0,
+    "raw_dir": "dataset\\deployment_aware\\train\\Mecler__Tabela2__F1003\\raw\\preprocess\\08d72e628c5d4cddbc2640eb72398ab9",
+    "requested_cap": 60.0,
+    "wall_seconds": 60.01622580003459,
+    "watchdog": "STAGE_TIME_LIMIT"
+  },
+  "native": {
+    "failure_reason": "STAGE_TIME_LIMIT",
+    "status": "CENSORED"
+  },
+  "snapshot": null
+}

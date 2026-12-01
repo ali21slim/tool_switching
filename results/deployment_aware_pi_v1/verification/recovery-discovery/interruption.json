@@ -1,0 +1,15 @@
+{
+  "child_pids": [
+    67072,
+    60676,
+    69744
+  ],
+  "completed_after_resume": 60,
+  "interrupted_raw": "Catanzaro__Tabela2__datA1/raw/discovery/7db8cbc2ccc740d1897c836436edb269/stdout.jsonl",
+  "labels": 50,
+  "mode": "nt",
+  "orphan_count": 0,
+  "preserved": 1,
+  "resumed_exit_code": 0,
+  "stage": "discovery"
+}

@@ -1,0 +1,2 @@
+/usr/bin/ar qc libssp_pe_core.a CMakeFiles/ssp_pe_core.dir/src/pe_bb.cpp.o
+/usr/bin/ranlib libssp_pe_core.a

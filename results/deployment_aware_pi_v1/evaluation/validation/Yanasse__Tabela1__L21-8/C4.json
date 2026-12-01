@@ -1,0 +1,98 @@
+{
+  "arm": "C4",
+  "cap": 60.0,
+  "diagnostics": {
+    "exit_code": 0,
+    "memory_bytes": 8589934592,
+    "peak_campaign_rss_bytes": 63512576,
+    "peak_tree_rss_bytes": 14163968,
+    "process_cap": 60.0,
+    "raw_dir": "evaluation\\validation\\Yanasse__Tabela1__L21-8\\raw\\C4\\f92727628b8c47f484450e6fc56cc337",
+    "requested_cap": 60.0,
+    "wall_seconds": 0.13741319999098778,
+    "watchdog": null
+  },
+  "native": {
+    "UB": 8,
+    "algorithm": "PI",
+    "bound_evaluations": 61,
+    "branching_decisions": 13,
+    "branching_policy": "xgboost",
+    "certified_LB": 8,
+    "cpu_seconds": 0.078125,
+    "event": "result",
+    "feature_seconds": 0.0048365,
+    "final_witness_verification_seconds": 0.0002711,
+    "first_candidate": null,
+    "global_optimality_proven": true,
+    "inference_bands": [
+      {
+        "feature_seconds": 0.0048365,
+        "inference_seconds": 0.0004255,
+        "remaining": "2-9",
+        "scored_decisions": 13
+      },
+      {
+        "feature_seconds": 0,
+        "inference_seconds": 0,
+        "remaining": "10-13",
+        "scored_decisions": 0
+      },
+      {
+        "feature_seconds": 0,
+        "inference_seconds": 0,
+        "remaining": ">13",
+        "scored_decisions": 0
+      }
+    ],
+    "inference_seconds": 0.0004255,
+    "initial_LB": 7,
+    "initial_UB": 8,
+    "initial_witness": [
+      6,
+      1,
+      2,
+      7,
+      4,
+      0,
+      5,
+      3
+    ],
+    "instance_loading_seconds": 9.87e-05,
+    "learned_fallback_count": 0,
+    "learned_fallback_reason": null,
+    "learned_policy_degraded": false,
+    "memo_hits": 1,
+    "model_load_setup_seconds": 0.000931,
+    "mst_evaluations": 265,
+    "native_search_seconds": 0.0750912,
+    "nodes": 61,
+    "nonexact_prunes": 0,
+    "optimal_objective": 8,
+    "optimality_proven": true,
+    "root_LB": 5,
+    "root_bound_seconds": 0.0033272,
+    "scored_decisions": 13,
+    "search_complete": true,
+    "search_scope": "global",
+    "search_setup_seconds": 0.0011312,
+    "snapshot_restore_seconds": 0.0014441,
+    "snapshot_sha256": "131365fcf2d1954240c1b9fea9bb30e665ec4bf9df485dbe2667a63522310f08",
+    "status": "PROVEN",
+    "termination_reason": "TREE_COMPLETE",
+    "total_wall_seconds": 0.0817876,
+    "valid_LB": 8,
+    "wall_seconds": 0.076495,
+    "witness": [
+      6,
+      1,
+      2,
+      7,
+      4,
+      0,
+      5,
+      3
+    ]
+  },
+  "snapshot_id": "131365fcf2d1954240c1b9fea9bb30e665ec4bf9df485dbe2667a63522310f08"
+}

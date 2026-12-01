@@ -1,0 +1,1 @@
+{'stage': 'discovery', 'interrupted_raw': 'Catanzaro__Tabela2__datA1/raw/discovery/7db8cbc2ccc740d1897c836436edb269/stdout.jsonl', 'child_pids': [67072, 60676, 69744], 'orphan_count': 0, 'preserved': 1, 'completed_after_resume': 60, 'labels': 50, 'resumed_exit_code': 0, 'mode': 'nt'}

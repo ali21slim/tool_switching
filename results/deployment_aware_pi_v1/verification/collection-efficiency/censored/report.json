@@ -1,0 +1,94 @@
+[
+  {
+    "input": {
+      "path": "dataset/deployment_aware/train/Yanasse__Tabela4__L19-2/labels/7fe3f6f6d923bcc8b2b25d93380814bd7b187bcd7be6b5705aac6b98b61a344b.json",
+      "sha256": "9c09c2f46d15d0a3578909c25415ba232f6fef996c73c25dff2ac07c5fe043f4"
+    },
+    "legacy_candidates": 1,
+    "legacy_seconds": 120.01805710000917,
+    "optimized": {
+      "exit_code": 0,
+      "memory_bytes": 8589934592,
+      "peak_campaign_rss_bytes": 68739072,
+      "peak_tree_rss_bytes": 13983744,
+      "process_cap": 120.0,
+      "raw_dir": "verification\\collection-efficiency\\censored\\raw\\ebf4ab56b4b24b999a698d02bede363e",
+      "requested_cap": 120.0,
+      "wall_seconds": 75.1472100999672,
+      "watchdog": null
+    },
+    "optimized_candidates": 12,
+    "optimized_complete": true,
+    "remaining": 12,
+    "shared_exact_candidates": 1
+  },
+  {
+    "input": {
+      "path": "dataset/deployment_aware/train/Catanzaro__Tabela1__datB6/labels/42d379180ce8968a7e87347df71b4b5f2faf3681eb2c684f4c5c5f3fdcf1d442.json",
+      "sha256": "7bc932dad2d541d16c6a577593b5b949d927e249c963ab805798026bdfd3ee89"
+    },
+    "legacy_candidates": 11,
+    "legacy_seconds": 120.02113230002578,
+    "optimized": {
+      "exit_code": 0,
+      "memory_bytes": 8589934592,
+      "peak_campaign_rss_bytes": 68739072,
+      "peak_tree_rss_bytes": 14016512,
+      "process_cap": 120.0,
+      "raw_dir": "verification\\collection-efficiency\\censored\\raw\\554aab3d58814a308f2b88a103d6e525",
+      "requested_cap": 120.0,
+      "wall_seconds": 0.4650213999557309,
+      "watchdog": null
+    },
+    "optimized_candidates": 12,
+    "optimized_complete": true,
+    "remaining": 12,
+    "shared_exact_candidates": 11
+  },
+  {
+    "input": {
+      "path": "dataset/deployment_aware/train/Catanzaro__Tabela1__datB3/labels/04c9114f0d0b5a915d7d927b9693d1a7fe4795f9703127237e8166ddadb96c5d.json",
+      "sha256": "4a1ec952882d444e54cb1d6a633e5ef90235eaba12cdf02e955a2184b4746406"
+    },
+    "legacy_candidates": 1,
+    "legacy_seconds": 180.010742799961,
+    "optimized": {
+      "exit_code": 0,
+      "memory_bytes": 8589934592,
+      "peak_campaign_rss_bytes": 68739072,
+      "peak_tree_rss_bytes": 13975552,
+      "process_cap": 180.0,
+      "raw_dir": "verification\\collection-efficiency\\censored\\raw\\f1bf1d051018430fb3a48eb8bef4f2b8",
+      "requested_cap": 180.0,
+      "wall_seconds": 5.21957969997311,
+      "watchdog": null
+    },
+    "optimized_candidates": 13,
+    "optimized_complete": true,
+    "remaining": 13,
+    "shared_exact_candidates": 1
+  },
+  {
+    "input": {
+      "path": "dataset/deployment_aware/train/Catanzaro__Tabela1__datB10/labels/1a470b417371e4961599d5b3e120c6fc1b1b9da5f8a5e3bdb1863702dfbfc045.json",
+      "sha256": "2001ecdf7a9b59cedc925742f01d1729786422c1bf82087d06fb926ca17f9ef5"
+    },
+    "legacy_candidates": 9,
+    "legacy_seconds": 180.01584190002177,
+    "optimized": {
+      "exit_code": 0,
+      "memory_bytes": 8589934592,
+      "peak_campaign_rss_bytes": 68739072,
+      "peak_tree_rss_bytes": 13983744,
+      "process_cap": 180.0,
+      "raw_dir": "verification\\collection-efficiency\\censored\\raw\\3595671d08a34129805716779722879e",
+      "requested_cap": 180.0,
+      "wall_seconds": 0.34893099998589605,
+      "watchdog": null
+    },
+    "optimized_candidates": 13,
+    "optimized_complete": true,
+    "remaining": 13,
+    "shared_exact_candidates": 9
+  }
+]

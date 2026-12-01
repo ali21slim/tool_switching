@@ -1,0 +1,27 @@
+-- The CXX compiler identification is GNU 16.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/msys64/ucrt64/bin/g++.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (1.6s)
+-- Generating done (0.1s)
+-- Build files have been written to: C:/Users/jawad/Desktop/Projects/tool_switching/build/remediation/native-router-fixed
+[1/9] Building CXX object CMakeFiles/ssp_router_stage_tests.dir/C_/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/src/instance.cpp.obj
+[2/9] Building CXX object CMakeFiles/ssp_router.dir/C_/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/src/instance.cpp.obj
+[3/9] Building CXX object CMakeFiles/ssp_router_hgs_tests.dir/C_/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/src/instance.cpp.obj
+[4/9] Building CXX object CMakeFiles/ssp_router_stage_tests.dir/native/test_cbb.cpp.obj
+[5/9] Linking CXX executable ssp_router_stage_tests.exe
+[6/9] Building CXX object CMakeFiles/ssp_router_hgs_tests.dir/native/test_hgs.cpp.obj
+[7/9] Linking CXX executable ssp_router_hgs_tests.exe
+[8/9] Building CXX object CMakeFiles/ssp_router.dir/native/main.cpp.obj
+[9/9] Linking CXX executable ssp_router.exe
+Test project C:/Users/jawad/Desktop/Projects/tool_switching/build/remediation/native-router-fixed
+    Start 1: ssp_router_stage_tests
+1/2 Test #1: ssp_router_stage_tests ...........   Passed    0.06 sec
+    Start 2: ssp_router_hgs_tests
+2/2 Test #2: ssp_router_hgs_tests .............   Passed    0.10 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   0.19 sec

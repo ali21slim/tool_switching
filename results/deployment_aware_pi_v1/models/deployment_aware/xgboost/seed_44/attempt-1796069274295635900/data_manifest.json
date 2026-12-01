@@ -1,0 +1,47 @@
+{
+  "dataset_sha256": "3d04d7c53d4eac3b4f6ce7016543d4105761cdc9f1b536b3e5aa16bf1ce87e5d",
+  "feature_names": [
+    "n",
+    "r",
+    "prefix_length",
+    "m",
+    "capacity",
+    "capacity_over_m",
+    "r_over_n",
+    "prefix_tools_over_m",
+    "remaining_tools_over_m",
+    "remaining_count_mean_over_m",
+    "remaining_count_min_over_m",
+    "remaining_count_max_over_m",
+    "candidate_count_over_m",
+    "candidate_count_over_capacity",
+    "prefix_overlap_over_m",
+    "prefix_union_over_m",
+    "prefix_jaccard",
+    "first_overlap_over_m",
+    "first_jaccard",
+    "last_overlap_over_m",
+    "last_jaccard",
+    "other_overlap_min_over_m",
+    "other_overlap_mean_over_m",
+    "other_overlap_max_over_m",
+    "other_union_mean_over_m",
+    "candidate_tool_frequency",
+    "absent_count_over_m",
+    "absent_fraction",
+    "PI_score_over_m",
+    "PI_rank_fraction",
+    "PI_margin_over_m"
+  ],
+  "shared_training_preparation_seconds": 0.06105550000211224,
+  "split_counts": {
+    "train": {
+      "instances": 432,
+      "states": 41000
+    },
+    "validation": {
+      "instances": 68,
+      "states": 3635
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "arm": "C3",
+  "cap": 60.0,
+  "diagnostics": {
+    "exit_code": 0,
+    "memory_bytes": 8589934592,
+    "peak_campaign_rss_bytes": 64008192,
+    "peak_tree_rss_bytes": 14036992,
+    "process_cap": 60.0,
+    "raw_dir": "evaluation\\validation\\Yanasse__Tabela2__L12-2\\raw\\C3\\d88537758fd04a82aedf4e9628e1bb25",
+    "requested_cap": 60.0,
+    "wall_seconds": 0.10848300001816824,
+    "watchdog": null
+  },
+  "native": {
+    "UB": 18,
+    "algorithm": "PI",
+    "bound_evaluations": 249,
+    "branching_decisions": 46,
+    "branching_policy": "mlp",
+    "certified_LB": 18,
+    "cpu_seconds": 0.0625,
+    "event": "result",
+    "feature_seconds": 0.0041961,
+    "final_witness_verification_seconds": 5.41e-05,
+    "first_candidate": null,
+    "global_optimality_proven": true,
+    "inference_bands": [
+      {
+        "feature_seconds": 0.0041961,
+        "inference_seconds": 0.0003155,
+        "remaining": "2-9",
+        "scored_decisions": 42
+      },
+      {
+        "feature_seconds": 0,
+        "inference_seconds": 0,
+        "remaining": "10-13",
+        "scored_decisions": 0
+      },
+      {
+        "feature_seconds": 0,
+        "inference_seconds": 0,
+        "remaining": ">13",
+        "scored_decisions": 0
+      }
+    ],
+    "inference_seconds": 0.0003155,
+    "initial_LB": 15,
+    "initial_UB": 18,
+    "initial_witness": [
+      6,
+      1,
+      4,
+      0,
+      5,
+      7,
+      8,
+      2,
+      3
+    ],
+    "instance_loading_seconds": 2.86e-05,
+    "learned_fallback_count": 0,
+    "learned_fallback_reason": null,
+    "learned_policy_degraded": false,
+    "memo_hits": 1,
+    "model_load_setup_seconds": 0.0001768,
+    "mst_evaluations": 964,
+    "native_search_seconds": 0.0717261,
+    "nodes": 285,
+    "nonexact_prunes": 0,
+    "optimal_objective": 18,
+    "optimality_proven": true,
+    "root_LB": 15,
+    "root_bound_seconds": 0.0004782,
+    "scored_decisions": 42,
+    "search_complete": true,
+    "search_scope": "global",
+    "search_setup_seconds": 0.0002422,
+    "snapshot_restore_seconds": 0.0003422,
+    "snapshot_sha256": "8e4c5eed736b1e32fee2384a45e489c9cc37eb66968cab7ff7ef064bfbb8912a",
+    "status": "PROVEN",
+    "termination_reason": "TREE_COMPLETE",
+    "total_wall_seconds": 0.0736079,
+    "valid_LB": 18,
+    "wall_seconds": 0.0720228,
+    "witness": [
+      6,
+      1,
+      4,
+      0,
+      5,
+      7,
+      8,
+      2,
+      3
+    ]
+  },
+  "snapshot_id": "8e4c5eed736b1e32fee2384a45e489c9cc37eb66968cab7ff7ef064bfbb8912a"
+}

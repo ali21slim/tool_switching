@@ -1,0 +1,31 @@
+
+=================================== ERRORS ====================================
+_______ ERROR collecting router_fixed/tests/test_router_finalization.py _______
+ImportError while importing test module 'C:\Users\jawad\Desktop\Projects\tool_switching\router_fixed\tests\test_router_finalization.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+..\..\..\AppData\Local\Programs\Python\Python313-arm64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+router_fixed\tests\test_router_finalization.py:15: in <module>
+    import run_router_readiness as runner
+router_fixed\run_router_readiness.py:18: in <module>
+    import router_generation_build as generation_build
+E   ModuleNotFoundError: No module named 'router_generation_build'
+________ ERROR collecting router_fixed/tests/test_router_readiness.py _________
+ImportError while importing test module 'C:\Users\jawad\Desktop\Projects\tool_switching\router_fixed\tests\test_router_readiness.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+..\..\..\AppData\Local\Programs\Python\Python313-arm64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+router_fixed\tests\test_router_readiness.py:15: in <module>
+    import run_router_readiness as controller
+router_fixed\run_router_readiness.py:18: in <module>
+    import router_generation_build as generation_build
+E   ModuleNotFoundError: No module named 'router_generation_build'
+=========================== short test summary info ===========================
+ERROR router_fixed/tests/test_router_finalization.py
+ERROR router_fixed/tests/test_router_readiness.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!
+2 errors in 0.35s

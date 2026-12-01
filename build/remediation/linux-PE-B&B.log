@@ -1,0 +1,15 @@
+-- Configuring done (0.0s)
+-- Generating done (1.3s)
+-- Build files have been written to: /mnt/c/Users/jawad/Desktop/Projects/tool_switching/build/remediation/linux-PE-B&B
+[ 61%] Built target ssp_core
+[ 71%] Built target ssp_pe_core
+[ 90%] Built target ssp_pe_depth1
+[ 90%] Built target ssp_pe_tests
+[100%] Built target ssp_pe
+Test project /mnt/c/Users/jawad/Desktop/Projects/tool_switching/build/remediation/linux-PE-B&B
+    Start 1: ssp_pe_tests
+1/1 Test #1: ssp_pe_tests .....................   Passed    1.15 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   1.18 sec

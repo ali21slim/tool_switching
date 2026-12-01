@@ -1,0 +1,121 @@
+{
+  "candidates": [
+    {
+      "Q1": 1219,
+      "job": 0,
+      "probe_seconds": 2.5100273,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 2426,
+      "job": 2,
+      "probe_seconds": 6.6920441,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 1057,
+      "job": 3,
+      "probe_seconds": 8.8479493,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 1616,
+      "job": 5,
+      "probe_seconds": 11.3133416,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 3192,
+      "job": 6,
+      "probe_seconds": 17.5755385,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 1950,
+      "job": 7,
+      "probe_seconds": 21.4560292,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 1616,
+      "job": 8,
+      "probe_seconds": 24.0233626,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 2043,
+      "job": 9,
+      "probe_seconds": 27.9210417,
+      "status": "CANDIDATE_COMPLETE"
+    }
+  ],
+  "diagnostics": {
+    "exit_code": 137,
+    "memory_bytes": 8589934592,
+    "peak_campaign_rss_bytes": 101584896,
+    "peak_tree_rss_bytes": 14970880,
+    "process_cap": 43.26274189999094,
+    "raw_dir": "verification\\pilot-v1\\Yanasse__Tabela3__L18-5\\raw\\teacher\\c9f97f758d814d58887a01956e5276bc",
+    "requested_cap": 45.0,
+    "wall_seconds": 43.275800100003835,
+    "watchdog": "GLOBAL_DEADLINE"
+  },
+  "instance_id": "Yanasse__Tabela3__L18-5",
+  "label": {
+    "failure_reason": "GLOBAL_DEADLINE",
+    "status": "CENSORED"
+  },
+  "snapshot_id": "dcc017edf41e96c68d69217e7ea155cfbadd03aeca1a046c08e829614c833e62",
+  "state": {
+    "PI_job": 5,
+    "U": 31,
+    "bounds": [
+      22,
+      21,
+      23,
+      23
+    ],
+    "depth": 2,
+    "event": "branching_state",
+    "incumbent_solution": [
+      4,
+      3,
+      12,
+      5,
+      1,
+      13,
+      8,
+      10,
+      0,
+      2,
+      7,
+      11,
+      14,
+      9,
+      6
+    ],
+    "prefix": [
+      1,
+      11,
+      4,
+      10
+    ],
+    "remaining": [
+      0,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      12,
+      13,
+      14
+    ],
+    "remaining_n": 11,
+    "state_visit_id": 3,
+    "trajectory_policy": "published_PI"
+  },
+  "state_key": "5f992b57f93daa9c1ead82adf31891ea4fc458b31f0b6f442c7110705ae718b1"
+}

@@ -1,0 +1,97 @@
+{
+  "candidates": [
+    {
+      "Q1": 7385,
+      "job": 0,
+      "probe_seconds": 31.1217307,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 34686,
+      "job": 2,
+      "probe_seconds": 84.0129678,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 6184,
+      "job": 3,
+      "probe_seconds": 104.0065413,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 11852,
+      "job": 4,
+      "probe_seconds": 150.2704889,
+      "status": "CANDIDATE_COMPLETE"
+    }
+  ],
+  "diagnostics": {
+    "exit_code": 137,
+    "memory_bytes": 8589934592,
+    "peak_campaign_rss_bytes": 226729984,
+    "peak_tree_rss_bytes": 19558400,
+    "process_cap": 180.0,
+    "raw_dir": "dataset\\deployment_aware\\train\\Catanzaro__Tabela1__datB6\\raw\\teacher\\be8277919f7b4a7897102fb9890d0ef6",
+    "requested_cap": 180.0,
+    "wall_seconds": 180.01624989998527,
+    "watchdog": "STAGE_TIME_LIMIT"
+  },
+  "instance_id": "Catanzaro__Tabela1__datB6",
+  "label": {
+    "failure_reason": "STAGE_TIME_LIMIT",
+    "status": "CENSORED"
+  },
+  "snapshot_id": "275924a9bd527a9e37d4ba931c55cfbefcd2a9c963198d5dace74fa635cfb4e2",
+  "state": {
+    "PI_job": 6,
+    "U": 21,
+    "bounds": [
+      13,
+      5,
+      14,
+      14
+    ],
+    "depth": 0,
+    "event": "branching_state",
+    "incumbent_solution": [
+      0,
+      13,
+      9,
+      6,
+      7,
+      4,
+      10,
+      3,
+      11,
+      8,
+      14,
+      5,
+      2,
+      12,
+      1
+    ],
+    "prefix": [
+      1,
+      11
+    ],
+    "remaining": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14
+    ],
+    "remaining_n": 13,
+    "state_visit_id": 1,
+    "trajectory_policy": "published_PI"
+  },
+  "state_key": "5c12741f065f718819ae4402cb1cd106333bee2ea4b9f1e801b60fafb13b897e"
+}

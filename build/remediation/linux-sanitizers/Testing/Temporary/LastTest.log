@@ -1,0 +1,19 @@
+Start testing: Nov 30 17:22 EET
+----------------------------------------------------------
+2/4 Testing: ssp_depth1_tests
+2/4 Test: ssp_depth1_tests
+Command: "/mnt/c/Users/jawad/Desktop/Projects/tool_switching/build/remediation/linux-sanitizers/ssp_depth1_tests"
+Directory: /mnt/c/Users/jawad/Desktop/Projects/tool_switching/build/remediation/linux-sanitizers
+"ssp_depth1_tests" start time: Nov 30 17:22 EET
+Output:
+----------------------------------------------------------
+Depth-1 native: PI-preserving ties, non-PI ties, unique minimum, checked overflow and immutable context passed
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"ssp_depth1_tests" end time: Nov 30 17:22 EET
+"ssp_depth1_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 30 17:22 EET

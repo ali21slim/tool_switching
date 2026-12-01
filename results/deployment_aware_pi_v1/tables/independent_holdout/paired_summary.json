@@ -1,0 +1,2821 @@
+[
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        0.0,
+        0.0
+      ],
+      "speedup": [
+        1.0,
+        1.0
+      ]
+    },
+    "config": "C0",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 659.4102380000404,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 493.36774670000887,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 1.0,
+      "jointly_proven_material_losses": 0,
+      "jointly_proven_material_ties": 13,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 1,
+      "pi_routes": 2,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": 0.0,
+      "speedup": 1.0,
+      "timeouts": 3,
+      "wall_seconds": 659.4102380000404
+    },
+    "originals": 16,
+    "regressions": [],
+    "threshold": 4
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        0.0,
+        0.0007732020723758004
+      ],
+      "speedup": [
+        1.0,
+        1.0000077320805083
+      ]
+    },
+    "config": "C0",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 659.407391900022,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 493.3649005999905,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 1.0,
+      "jointly_proven_material_losses": 0,
+      "jointly_proven_material_ties": 13,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 0,
+      "pi_routes": 3,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": 0.0004316129556908011,
+      "speedup": 1.000004316148186,
+      "timeouts": 3,
+      "wall_seconds": 659.407391900022
+    },
+    "originals": 16,
+    "regressions": [],
+    "threshold": 0
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        0.0,
+        0.0007732020723758004
+      ],
+      "speedup": [
+        1.0,
+        1.0000077320805083
+      ]
+    },
+    "config": "C0",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 659.407391900022,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 493.3649005999905,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 1.0,
+      "jointly_proven_material_losses": 0,
+      "jointly_proven_material_ties": 13,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 0,
+      "pi_routes": 3,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": 0.0004316129556908011,
+      "speedup": 1.000004316148186,
+      "timeouts": 3,
+      "wall_seconds": 659.407391900022
+    },
+    "originals": 16,
+    "regressions": [],
+    "threshold": 1
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        0.0,
+        0.0007732020723758004
+      ],
+      "speedup": [
+        1.0,
+        1.0000077320805083
+      ]
+    },
+    "config": "C0",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 659.407391900022,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 493.3649005999905,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 1.0,
+      "jointly_proven_material_losses": 0,
+      "jointly_proven_material_ties": 13,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 0,
+      "pi_routes": 3,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": 0.0004316129556908011,
+      "speedup": 1.000004316148186,
+      "timeouts": 3,
+      "wall_seconds": 659.407391900022
+    },
+    "originals": 16,
+    "regressions": [],
+    "threshold": 2
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        0.0,
+        0.0
+      ],
+      "speedup": [
+        1.0,
+        1.0
+      ]
+    },
+    "config": "C0",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 659.4102380000404,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 493.36774670000887,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 1.0,
+      "jointly_proven_material_losses": 0,
+      "jointly_proven_material_ties": 13,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 1,
+      "pi_routes": 2,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": 0.0,
+      "speedup": 1.0,
+      "timeouts": 3,
+      "wall_seconds": 659.4102380000404
+    },
+    "originals": 16,
+    "regressions": [],
+    "threshold": 3
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        0.0,
+        0.0
+      ],
+      "speedup": [
+        1.0,
+        1.0
+      ]
+    },
+    "config": "C0",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 659.4102380000404,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 493.36774670000887,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 1.0,
+      "jointly_proven_material_losses": 0,
+      "jointly_proven_material_ties": 13,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 1,
+      "pi_routes": 2,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": 0.0,
+      "speedup": 1.0,
+      "timeouts": 3,
+      "wall_seconds": 659.4102380000404
+    },
+    "originals": 16,
+    "regressions": [],
+    "threshold": 5
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        0.0,
+        0.0009514966200482865
+      ],
+      "speedup": [
+        1.0,
+        1.0000095150567359
+      ]
+    },
+    "config": "C0",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 659.4080611000536,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 493.36556980002206,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 1.0,
+      "jointly_proven_material_losses": 0,
+      "jointly_proven_material_ties": 13,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 2,
+      "pi_routes": 1,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": 0.00033012832700470197,
+      "speedup": 1.0000033012941685,
+      "timeouts": 3,
+      "wall_seconds": 659.4080611000536
+    },
+    "originals": 16,
+    "regressions": [],
+    "threshold": 6
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        0.0,
+        0.0009514966200482865
+      ],
+      "speedup": [
+        1.0,
+        1.0000095150567359
+      ]
+    },
+    "config": "C0",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 659.4080611000536,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 493.36556980002206,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 1.0,
+      "jointly_proven_material_losses": 0,
+      "jointly_proven_material_ties": 13,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 2,
+      "pi_routes": 1,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": 0.00033012832700470197,
+      "speedup": 1.0000033012941685,
+      "timeouts": 3,
+      "wall_seconds": 659.4080611000536
+    },
+    "originals": 16,
+    "regressions": [],
+    "threshold": 7
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        0.0,
+        0.0009514966200482865
+      ],
+      "speedup": [
+        1.0,
+        1.0000095150567359
+      ]
+    },
+    "config": "C0",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 659.4080611000536,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 493.36556980002206,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 1.0,
+      "jointly_proven_material_losses": 0,
+      "jointly_proven_material_ties": 13,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 2,
+      "pi_routes": 1,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": 0.00033012832700470197,
+      "speedup": 1.0000033012941685,
+      "timeouts": 3,
+      "wall_seconds": 659.4080611000536
+    },
+    "originals": 16,
+    "regressions": [],
+    "threshold": 8
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        0.0,
+        0.0007732020723758004
+      ],
+      "speedup": [
+        1.0,
+        1.0000077320805083
+      ]
+    },
+    "config": "C0",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 659.407391900022,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 493.3649005999905,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 1.0,
+      "jointly_proven_material_losses": 0,
+      "jointly_proven_material_ties": 13,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 0,
+      "pi_routes": 3,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": 0.0004316129556908011,
+      "speedup": 1.000004316148186,
+      "timeouts": 3,
+      "wall_seconds": 659.407391900022
+    },
+    "originals": 16,
+    "regressions": [],
+    "threshold": "always_pi"
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        -3.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -81.14123904961922,
+        0.0008954831642821182
+      ],
+      "speedup": [
+        0.5520554071446198,
+        1.0000089549118325
+      ]
+    },
+    "config": "C0",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 706.0542944000335,
+      "exclusive_gains": 0,
+      "exclusive_losses": 1,
+      "final_seconds": 540.011803100002,
+      "jointly_proven": 12,
+      "jointly_proven_geometric_speedup": 1.0,
+      "jointly_proven_material_losses": 0,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 3,
+      "pi_routes": 0,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 75.0,
+      "proofs": 12,
+      "reduction_pct": -7.073602093510455,
+      "speedup": 0.9339370119692726,
+      "timeouts": 4,
+      "wall_seconds": 706.0542944000335
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 3.8564963742565643,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "TIME_LIMIT"
+      }
+    ],
+    "threshold": "always_pe"
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -7.881128974686829,
+        0.0
+      ],
+      "speedup": [
+        0.9269461764353735,
+        1.0
+      ]
+    },
+    "config": "C1",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 663.941147500067,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 497.8986562000355,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9813406076567887,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 1,
+      "pi_routes": 2,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.6871154311720487,
+      "speedup": 0.993175736257518,
+      "timeouts": 3,
+      "wall_seconds": 663.941147500067
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.2774472833410222,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      },
+      {
+        "baseline_status": "TIME_LIMIT",
+        "charged_ratio": 1.0000011189690308,
+        "original": "Yanasse__Tabela4__L13-6",
+        "proposed_status": "TIME_LIMIT"
+      }
+    ],
+    "threshold": 4
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -7.881128974686829,
+        0.0009098205666385749
+      ],
+      "speedup": [
+        0.9269461764353735,
+        1.0000090982884444
+      ]
+    },
+    "config": "C1",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 663.9376474000164,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 497.8951560999849,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9813406076567887,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 0,
+      "pi_routes": 3,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.686584638677652,
+      "speedup": 0.9931809720118969,
+      "timeouts": 3,
+      "wall_seconds": 663.9376474000164
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.2774472833410222,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      },
+      {
+        "baseline_status": "TIME_LIMIT",
+        "charged_ratio": 1.0000011189690308,
+        "original": "Yanasse__Tabela4__L13-6",
+        "proposed_status": "TIME_LIMIT"
+      }
+    ],
+    "threshold": 0
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -7.881128974686829,
+        0.0009098205666385749
+      ],
+      "speedup": [
+        0.9269461764353735,
+        1.0000090982884444
+      ]
+    },
+    "config": "C1",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 663.9376474000164,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 497.8951560999849,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9813406076567887,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 0,
+      "pi_routes": 3,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.686584638677652,
+      "speedup": 0.9931809720118969,
+      "timeouts": 3,
+      "wall_seconds": 663.9376474000164
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.2774472833410222,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      },
+      {
+        "baseline_status": "TIME_LIMIT",
+        "charged_ratio": 1.0000011189690308,
+        "original": "Yanasse__Tabela4__L13-6",
+        "proposed_status": "TIME_LIMIT"
+      }
+    ],
+    "threshold": 1
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -7.881128974686829,
+        0.0009098205666385749
+      ],
+      "speedup": [
+        0.9269461764353735,
+        1.0000090982884444
+      ]
+    },
+    "config": "C1",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 663.9376474000164,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 497.8951560999849,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9813406076567887,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 0,
+      "pi_routes": 3,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.686584638677652,
+      "speedup": 0.9931809720118969,
+      "timeouts": 3,
+      "wall_seconds": 663.9376474000164
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.2774472833410222,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      },
+      {
+        "baseline_status": "TIME_LIMIT",
+        "charged_ratio": 1.0000011189690308,
+        "original": "Yanasse__Tabela4__L13-6",
+        "proposed_status": "TIME_LIMIT"
+      }
+    ],
+    "threshold": 2
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -7.881128974686829,
+        0.0
+      ],
+      "speedup": [
+        0.9269461764353735,
+        1.0
+      ]
+    },
+    "config": "C1",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 663.941147500067,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 497.8986562000355,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9813406076567887,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 1,
+      "pi_routes": 2,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.6871154311720487,
+      "speedup": 0.993175736257518,
+      "timeouts": 3,
+      "wall_seconds": 663.941147500067
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.2774472833410222,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      },
+      {
+        "baseline_status": "TIME_LIMIT",
+        "charged_ratio": 1.0000011189690308,
+        "original": "Yanasse__Tabela4__L13-6",
+        "proposed_status": "TIME_LIMIT"
+      }
+    ],
+    "threshold": 3
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -7.881128974686829,
+        0.0
+      ],
+      "speedup": [
+        0.9269461764353735,
+        1.0
+      ]
+    },
+    "config": "C1",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 663.941147500067,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 497.8986562000355,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9813406076567887,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 1,
+      "pi_routes": 2,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.6871154311720487,
+      "speedup": 0.993175736257518,
+      "timeouts": 3,
+      "wall_seconds": 663.941147500067
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.2774472833410222,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      },
+      {
+        "baseline_status": "TIME_LIMIT",
+        "charged_ratio": 1.0000011189690308,
+        "original": "Yanasse__Tabela4__L13-6",
+        "proposed_status": "TIME_LIMIT"
+      }
+    ],
+    "threshold": 5
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -7.881128974686829,
+        0.0008954831642821182
+      ],
+      "speedup": [
+        0.9269461764353735,
+        1.0000089549118325
+      ]
+    },
+    "config": "C1",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 663.93874100002,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 497.8962496999884,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9813406076567887,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 2,
+      "pi_routes": 1,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.6867504838436038,
+      "speedup": 0.993179336103872,
+      "timeouts": 3,
+      "wall_seconds": 663.93874100002
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.2774472833410222,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      }
+    ],
+    "threshold": 6
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -7.881128974686829,
+        0.0008954831642821182
+      ],
+      "speedup": [
+        0.9269461764353735,
+        1.0000089549118325
+      ]
+    },
+    "config": "C1",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 663.93874100002,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 497.8962496999884,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9813406076567887,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 2,
+      "pi_routes": 1,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.6867504838436038,
+      "speedup": 0.993179336103872,
+      "timeouts": 3,
+      "wall_seconds": 663.93874100002
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.2774472833410222,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      }
+    ],
+    "threshold": 7
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -7.881128974686829,
+        0.0008954831642821182
+      ],
+      "speedup": [
+        0.9269461764353735,
+        1.0000089549118325
+      ]
+    },
+    "config": "C1",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 663.93874100002,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 497.8962496999884,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9813406076567887,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 2,
+      "pi_routes": 1,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.6867504838436038,
+      "speedup": 0.993179336103872,
+      "timeouts": 3,
+      "wall_seconds": 663.93874100002
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.2774472833410222,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      }
+    ],
+    "threshold": 8
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -7.881128974686829,
+        0.0009098205666385749
+      ],
+      "speedup": [
+        0.9269461764353735,
+        1.0000090982884444
+      ]
+    },
+    "config": "C1",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 663.9376474000164,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 497.8951560999849,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9813406076567887,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 0,
+      "pi_routes": 3,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.686584638677652,
+      "speedup": 0.9931809720118969,
+      "timeouts": 3,
+      "wall_seconds": 663.9376474000164
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.2774472833410222,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      },
+      {
+        "baseline_status": "TIME_LIMIT",
+        "charged_ratio": 1.0000011189690308,
+        "original": "Yanasse__Tabela4__L13-6",
+        "proposed_status": "TIME_LIMIT"
+      }
+    ],
+    "threshold": "always_pi"
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        -3.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -81.14123904961922,
+        0.0008954831642821182
+      ],
+      "speedup": [
+        0.5520554071446198,
+        1.0000089549118325
+      ]
+    },
+    "config": "C1",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 706.0542944000335,
+      "exclusive_gains": 0,
+      "exclusive_losses": 1,
+      "final_seconds": 540.011803100002,
+      "jointly_proven": 12,
+      "jointly_proven_geometric_speedup": 1.0,
+      "jointly_proven_material_losses": 0,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 3,
+      "pi_routes": 0,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 75.0,
+      "proofs": 12,
+      "reduction_pct": -7.073602093510455,
+      "speedup": 0.9339370119692726,
+      "timeouts": 4,
+      "wall_seconds": 706.0542944000335
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 3.8564963742565643,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "TIME_LIMIT"
+      }
+    ],
+    "threshold": "always_pe"
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -6.949968420302766,
+        0.0
+      ],
+      "speedup": [
+        0.9350166389670503,
+        1.0
+      ]
+    },
+    "config": "C2",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 663.4059108000365,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 497.36341950000497,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9833049495164978,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 1,
+      "pi_routes": 2,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.6059464305732929,
+      "speedup": 0.9939770316559623,
+      "timeouts": 3,
+      "wall_seconds": 663.4059108000365
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.2446667049495297,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      },
+      {
+        "baseline_status": "TIME_LIMIT",
+        "charged_ratio": 1.0000014411110627,
+        "original": "Yanasse__Tabela4__L13-6",
+        "proposed_status": "TIME_LIMIT"
+      }
+    ],
+    "threshold": 4
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -6.949968420302766,
+        0.0008021528611684702
+      ],
+      "speedup": [
+        0.9350166389670503,
+        1.000008021592957
+      ]
+    },
+    "config": "C2",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 663.4028249000548,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 497.3603336000233,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9833049495164978,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 0,
+      "pi_routes": 3,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.6054784517940993,
+      "speedup": 0.9939816552625986,
+      "timeouts": 3,
+      "wall_seconds": 663.4028249000548
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.2446667049495297,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      },
+      {
+        "baseline_status": "TIME_LIMIT",
+        "charged_ratio": 1.0000014411110627,
+        "original": "Yanasse__Tabela4__L13-6",
+        "proposed_status": "TIME_LIMIT"
+      }
+    ],
+    "threshold": 0
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -6.949968420302766,
+        0.0008021528611684702
+      ],
+      "speedup": [
+        0.9350166389670503,
+        1.000008021592957
+      ]
+    },
+    "config": "C2",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 663.4028249000548,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 497.3603336000233,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9833049495164978,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 0,
+      "pi_routes": 3,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.6054784517940993,
+      "speedup": 0.9939816552625986,
+      "timeouts": 3,
+      "wall_seconds": 663.4028249000548
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.2446667049495297,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      },
+      {
+        "baseline_status": "TIME_LIMIT",
+        "charged_ratio": 1.0000014411110627,
+        "original": "Yanasse__Tabela4__L13-6",
+        "proposed_status": "TIME_LIMIT"
+      }
+    ],
+    "threshold": 1
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -6.949968420302766,
+        0.0008021528611684702
+      ],
+      "speedup": [
+        0.9350166389670503,
+        1.000008021592957
+      ]
+    },
+    "config": "C2",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 663.4028249000548,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 497.3603336000233,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9833049495164978,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 0,
+      "pi_routes": 3,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.6054784517940993,
+      "speedup": 0.9939816552625986,
+      "timeouts": 3,
+      "wall_seconds": 663.4028249000548
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.2446667049495297,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      },
+      {
+        "baseline_status": "TIME_LIMIT",
+        "charged_ratio": 1.0000014411110627,
+        "original": "Yanasse__Tabela4__L13-6",
+        "proposed_status": "TIME_LIMIT"
+      }
+    ],
+    "threshold": 2
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -6.949968420302766,
+        0.0
+      ],
+      "speedup": [
+        0.9350166389670503,
+        1.0
+      ]
+    },
+    "config": "C2",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 663.4059108000365,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 497.36341950000497,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9833049495164978,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 1,
+      "pi_routes": 2,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.6059464305732929,
+      "speedup": 0.9939770316559623,
+      "timeouts": 3,
+      "wall_seconds": 663.4059108000365
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.2446667049495297,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      },
+      {
+        "baseline_status": "TIME_LIMIT",
+        "charged_ratio": 1.0000014411110627,
+        "original": "Yanasse__Tabela4__L13-6",
+        "proposed_status": "TIME_LIMIT"
+      }
+    ],
+    "threshold": 3
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -6.949968420302766,
+        0.0
+      ],
+      "speedup": [
+        0.9350166389670503,
+        1.0
+      ]
+    },
+    "config": "C2",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 663.4059108000365,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 497.36341950000497,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9833049495164978,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 1,
+      "pi_routes": 2,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.6059464305732929,
+      "speedup": 0.9939770316559623,
+      "timeouts": 3,
+      "wall_seconds": 663.4059108000365
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.2446667049495297,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      },
+      {
+        "baseline_status": "TIME_LIMIT",
+        "charged_ratio": 1.0000014411110627,
+        "original": "Yanasse__Tabela4__L13-6",
+        "proposed_status": "TIME_LIMIT"
+      }
+    ],
+    "threshold": 5
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -6.949968420302766,
+        0.0008954831642821182
+      ],
+      "speedup": [
+        0.9350166389670503,
+        1.0000089549118325
+      ]
+    },
+    "config": "C2",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 663.40343820001,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 497.36094689997844,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9833049495164978,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 2,
+      "pi_routes": 1,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.6055714591391185,
+      "speedup": 0.9939807363513156,
+      "timeouts": 3,
+      "wall_seconds": 663.40343820001
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.2446667049495297,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      }
+    ],
+    "threshold": 6
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -6.949968420302766,
+        0.0008954831642821182
+      ],
+      "speedup": [
+        0.9350166389670503,
+        1.0000089549118325
+      ]
+    },
+    "config": "C2",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 663.40343820001,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 497.36094689997844,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9833049495164978,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 2,
+      "pi_routes": 1,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.6055714591391185,
+      "speedup": 0.9939807363513156,
+      "timeouts": 3,
+      "wall_seconds": 663.40343820001
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.2446667049495297,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      }
+    ],
+    "threshold": 7
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -6.949968420302766,
+        0.0008954831642821182
+      ],
+      "speedup": [
+        0.9350166389670503,
+        1.0000089549118325
+      ]
+    },
+    "config": "C2",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 663.40343820001,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 497.36094689997844,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9833049495164978,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 2,
+      "pi_routes": 1,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.6055714591391185,
+      "speedup": 0.9939807363513156,
+      "timeouts": 3,
+      "wall_seconds": 663.40343820001
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.2446667049495297,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      }
+    ],
+    "threshold": 8
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -6.949968420302766,
+        0.0008021528611684702
+      ],
+      "speedup": [
+        0.9350166389670503,
+        1.000008021592957
+      ]
+    },
+    "config": "C2",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 663.4028249000548,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 497.3603336000233,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9833049495164978,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 0,
+      "pi_routes": 3,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.6054784517940993,
+      "speedup": 0.9939816552625986,
+      "timeouts": 3,
+      "wall_seconds": 663.4028249000548
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.2446667049495297,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      },
+      {
+        "baseline_status": "TIME_LIMIT",
+        "charged_ratio": 1.0000014411110627,
+        "original": "Yanasse__Tabela4__L13-6",
+        "proposed_status": "TIME_LIMIT"
+      }
+    ],
+    "threshold": "always_pi"
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        -3.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -81.14123904961922,
+        0.0008954831642821182
+      ],
+      "speedup": [
+        0.5520554071446198,
+        1.0000089549118325
+      ]
+    },
+    "config": "C2",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 706.0542944000335,
+      "exclusive_gains": 0,
+      "exclusive_losses": 1,
+      "final_seconds": 540.011803100002,
+      "jointly_proven": 12,
+      "jointly_proven_geometric_speedup": 1.0,
+      "jointly_proven_material_losses": 0,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 3,
+      "pi_routes": 0,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 75.0,
+      "proofs": 12,
+      "reduction_pct": -7.073602093510455,
+      "speedup": 0.9339370119692726,
+      "timeouts": 4,
+      "wall_seconds": 706.0542944000335
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 3.8564963742565643,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "TIME_LIMIT"
+      }
+    ],
+    "threshold": "always_pe"
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -8.823837390355788,
+        0.0005278944798292606
+      ],
+      "speedup": [
+        0.918916318460992,
+        1.0000052789726657
+      ]
+    },
+    "config": "C3",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 664.4815760001075,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 498.4390847000759,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9794064434994831,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 1,
+      "pi_routes": 2,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.7690717716861917,
+      "speedup": 0.9923679780098731,
+      "timeouts": 3,
+      "wall_seconds": 664.4815760001075
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.310634392668904,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      }
+    ],
+    "threshold": 4
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -8.823837390355788,
+        0.0005278944798292606
+      ],
+      "speedup": [
+        0.918916318460992,
+        1.0000052789726657
+      ]
+    },
+    "config": "C3",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 664.481522700109,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 498.4390314000775,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9794064434994831,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 0,
+      "pi_routes": 3,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.7690636887060789,
+      "speedup": 0.9923680576105991,
+      "timeouts": 3,
+      "wall_seconds": 664.481522700109
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.310634392668904,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      }
+    ],
+    "threshold": 0
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -8.823837390355788,
+        0.0005278944798292606
+      ],
+      "speedup": [
+        0.918916318460992,
+        1.0000052789726657
+      ]
+    },
+    "config": "C3",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 664.481522700109,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 498.4390314000775,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9794064434994831,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 0,
+      "pi_routes": 3,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.7690636887060789,
+      "speedup": 0.9923680576105991,
+      "timeouts": 3,
+      "wall_seconds": 664.481522700109
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.310634392668904,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      }
+    ],
+    "threshold": 1
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -8.823837390355788,
+        0.0005278944798292606
+      ],
+      "speedup": [
+        0.918916318460992,
+        1.0000052789726657
+      ]
+    },
+    "config": "C3",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 664.481522700109,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 498.4390314000775,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9794064434994831,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 0,
+      "pi_routes": 3,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.7690636887060789,
+      "speedup": 0.9923680576105991,
+      "timeouts": 3,
+      "wall_seconds": 664.481522700109
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.310634392668904,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      }
+    ],
+    "threshold": 2
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -8.823837390355788,
+        0.0005278944798292606
+      ],
+      "speedup": [
+        0.918916318460992,
+        1.0000052789726657
+      ]
+    },
+    "config": "C3",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 664.4815760001075,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 498.4390847000759,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9794064434994831,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 1,
+      "pi_routes": 2,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.7690717716861917,
+      "speedup": 0.9923679780098731,
+      "timeouts": 3,
+      "wall_seconds": 664.4815760001075
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.310634392668904,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      }
+    ],
+    "threshold": 3
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -8.823837390355788,
+        0.0005278944798292606
+      ],
+      "speedup": [
+        0.918916318460992,
+        1.0000052789726657
+      ]
+    },
+    "config": "C3",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 664.4815760001075,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 498.4390847000759,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9794064434994831,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 1,
+      "pi_routes": 2,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.7690717716861917,
+      "speedup": 0.9923679780098731,
+      "timeouts": 3,
+      "wall_seconds": 664.4815760001075
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.310634392668904,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      }
+    ],
+    "threshold": 5
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -8.823837390355788,
+        0.0008954831642821182
+      ],
+      "speedup": [
+        0.918916318460992,
+        1.0000089549118325
+      ]
+    },
+    "config": "C3",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 664.4806824000552,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 498.4381911000237,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9794064434994831,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 2,
+      "pi_routes": 1,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.7689362566455195,
+      "speedup": 0.9923693125559335,
+      "timeouts": 3,
+      "wall_seconds": 664.4806824000552
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.310634392668904,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      }
+    ],
+    "threshold": 6
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -8.823837390355788,
+        0.0008954831642821182
+      ],
+      "speedup": [
+        0.918916318460992,
+        1.0000089549118325
+      ]
+    },
+    "config": "C3",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 664.4806824000552,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 498.4381911000237,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9794064434994831,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 2,
+      "pi_routes": 1,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.7689362566455195,
+      "speedup": 0.9923693125559335,
+      "timeouts": 3,
+      "wall_seconds": 664.4806824000552
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.310634392668904,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      }
+    ],
+    "threshold": 7
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -8.823837390355788,
+        0.0008954831642821182
+      ],
+      "speedup": [
+        0.918916318460992,
+        1.0000089549118325
+      ]
+    },
+    "config": "C3",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 664.4806824000552,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 498.4381911000237,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9794064434994831,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 2,
+      "pi_routes": 1,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.7689362566455195,
+      "speedup": 0.9923693125559335,
+      "timeouts": 3,
+      "wall_seconds": 664.4806824000552
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.310634392668904,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      }
+    ],
+    "threshold": 8
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -8.823837390355788,
+        0.0005278944798292606
+      ],
+      "speedup": [
+        0.918916318460992,
+        1.0000052789726657
+      ]
+    },
+    "config": "C3",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 664.481522700109,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 498.4390314000775,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9794064434994831,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 0,
+      "pi_routes": 3,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.7690636887060789,
+      "speedup": 0.9923680576105991,
+      "timeouts": 3,
+      "wall_seconds": 664.481522700109
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.310634392668904,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      }
+    ],
+    "threshold": "always_pi"
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        -3.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -81.14123904961922,
+        0.0008954831642821182
+      ],
+      "speedup": [
+        0.5520554071446198,
+        1.0000089549118325
+      ]
+    },
+    "config": "C3",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 706.0542944000335,
+      "exclusive_gains": 0,
+      "exclusive_losses": 1,
+      "final_seconds": 540.011803100002,
+      "jointly_proven": 12,
+      "jointly_proven_geometric_speedup": 1.0,
+      "jointly_proven_material_losses": 0,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 3,
+      "pi_routes": 0,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 75.0,
+      "proofs": 12,
+      "reduction_pct": -7.073602093510455,
+      "speedup": 0.9339370119692726,
+      "timeouts": 4,
+      "wall_seconds": 706.0542944000335
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 3.8564963742565643,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "TIME_LIMIT"
+      }
+    ],
+    "threshold": "always_pe"
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -7.093543476984869,
+        0.0005094657111012757
+      ],
+      "speedup": [
+        0.9337631080613483,
+        1.0000050946830668
+      ]
+    },
+    "config": "C4",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 663.4869146000128,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 497.4444232999813,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9829984605596782,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 1,
+      "pi_routes": 2,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.6182307105720378,
+      "speedup": 0.9938556789738197,
+      "timeouts": 3,
+      "wall_seconds": 663.4869146000128
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.2497211215895734,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      }
+    ],
+    "threshold": 4
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -7.093543476984869,
+        0.0005588649148696723
+      ],
+      "speedup": [
+        0.9337631080613483,
+        1.0000055886803818
+      ]
+    },
+    "config": "C4",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 663.4849966000183,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 497.4425052999868,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9829984605596782,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 0,
+      "pi_routes": 3,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.6179398446006067,
+      "speedup": 0.9938585520081709,
+      "timeouts": 3,
+      "wall_seconds": 663.4849966000183
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.2497211215895734,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      }
+    ],
+    "threshold": 0
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -7.093543476984869,
+        0.0005588649148696723
+      ],
+      "speedup": [
+        0.9337631080613483,
+        1.0000055886803818
+      ]
+    },
+    "config": "C4",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 663.4849966000183,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 497.4425052999868,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9829984605596782,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 0,
+      "pi_routes": 3,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.6179398446006067,
+      "speedup": 0.9938585520081709,
+      "timeouts": 3,
+      "wall_seconds": 663.4849966000183
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.2497211215895734,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      }
+    ],
+    "threshold": 1
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -7.093543476984869,
+        0.0005588649148696723
+      ],
+      "speedup": [
+        0.9337631080613483,
+        1.0000055886803818
+      ]
+    },
+    "config": "C4",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 663.4849966000183,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 497.4425052999868,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9829984605596782,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 0,
+      "pi_routes": 3,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.6179398446006067,
+      "speedup": 0.9938585520081709,
+      "timeouts": 3,
+      "wall_seconds": 663.4849966000183
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.2497211215895734,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      }
+    ],
+    "threshold": 2
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -7.093543476984869,
+        0.0005094657111012757
+      ],
+      "speedup": [
+        0.9337631080613483,
+        1.0000050946830668
+      ]
+    },
+    "config": "C4",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 663.4869146000128,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 497.4444232999813,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9829984605596782,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 1,
+      "pi_routes": 2,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.6182307105720378,
+      "speedup": 0.9938556789738197,
+      "timeouts": 3,
+      "wall_seconds": 663.4869146000128
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.2497211215895734,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      }
+    ],
+    "threshold": 3
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -7.093543476984869,
+        0.0005094657111012757
+      ],
+      "speedup": [
+        0.9337631080613483,
+        1.0000050946830668
+      ]
+    },
+    "config": "C4",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 663.4869146000128,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 497.4444232999813,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9829984605596782,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 1,
+      "pi_routes": 2,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.6182307105720378,
+      "speedup": 0.9938556789738197,
+      "timeouts": 3,
+      "wall_seconds": 663.4869146000128
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.2497211215895734,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      }
+    ],
+    "threshold": 5
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -7.093543476984869,
+        0.0008954831642821182
+      ],
+      "speedup": [
+        0.9337631080613483,
+        1.0000089549118325
+      ]
+    },
+    "config": "C4",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 663.4859762000269,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 497.4434848999954,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9829984605596782,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 2,
+      "pi_routes": 1,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.6180884015917065,
+      "speedup": 0.9938570846314952,
+      "timeouts": 3,
+      "wall_seconds": 663.4859762000269
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.2497211215895734,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      }
+    ],
+    "threshold": 6
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -7.093543476984869,
+        0.0008954831642821182
+      ],
+      "speedup": [
+        0.9337631080613483,
+        1.0000089549118325
+      ]
+    },
+    "config": "C4",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 663.4859762000269,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 497.4434848999954,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9829984605596782,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 2,
+      "pi_routes": 1,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.6180884015917065,
+      "speedup": 0.9938570846314952,
+      "timeouts": 3,
+      "wall_seconds": 663.4859762000269
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.2497211215895734,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      }
+    ],
+    "threshold": 7
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -7.093543476984869,
+        0.0008954831642821182
+      ],
+      "speedup": [
+        0.9337631080613483,
+        1.0000089549118325
+      ]
+    },
+    "config": "C4",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 663.4859762000269,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 497.4434848999954,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9829984605596782,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 2,
+      "pi_routes": 1,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.6180884015917065,
+      "speedup": 0.9938570846314952,
+      "timeouts": 3,
+      "wall_seconds": 663.4859762000269
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.2497211215895734,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      }
+    ],
+    "threshold": 8
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        0.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -7.093543476984869,
+        0.0005588649148696723
+      ],
+      "speedup": [
+        0.9337631080613483,
+        1.0000055886803818
+      ]
+    },
+    "config": "C4",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 663.4849966000183,
+      "exclusive_gains": 0,
+      "exclusive_losses": 0,
+      "final_seconds": 497.4425052999868,
+      "jointly_proven": 13,
+      "jointly_proven_geometric_speedup": 0.9829984605596782,
+      "jointly_proven_material_losses": 1,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 0,
+      "pi_routes": 3,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 81.25,
+      "proofs": 13,
+      "reduction_pct": -0.6179398446006067,
+      "speedup": 0.9938585520081709,
+      "timeouts": 3,
+      "wall_seconds": 663.4849966000183
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 1.2497211215895734,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "PROVEN"
+      }
+    ],
+    "threshold": "always_pi"
+  },
+  {
+    "ci95": {
+      "proof_differences": [
+        -3.0,
+        0.0
+      ],
+      "reduction_pct": [
+        -81.14123904961922,
+        0.0008954831642821182
+      ],
+      "speedup": [
+        0.5520554071446198,
+        1.0000089549118325
+      ]
+    },
+    "config": "C4",
+    "estimates": {
+      "baseline_charged_seconds": 659.4102380000404,
+      "charged_seconds": 706.0542944000335,
+      "exclusive_gains": 0,
+      "exclusive_losses": 1,
+      "final_seconds": 540.011803100002,
+      "jointly_proven": 12,
+      "jointly_proven_geometric_speedup": 1.0,
+      "jointly_proven_material_losses": 0,
+      "jointly_proven_material_ties": 12,
+      "jointly_proven_material_wins": 0,
+      "jointly_proven_median_speedup": 1.0,
+      "memory_limits": 0,
+      "pe_routes": 3,
+      "pi_routes": 0,
+      "preprocessing_proofs": 12,
+      "preprocessing_seconds": 166.04248920007376,
+      "proof_pct": 75.0,
+      "proofs": 12,
+      "reduction_pct": -7.073602093510455,
+      "speedup": 0.9339370119692726,
+      "timeouts": 4,
+      "wall_seconds": 706.0542944000335
+    },
+    "originals": 16,
+    "regressions": [
+      {
+        "baseline_status": "PROVEN",
+        "charged_ratio": 3.8564963742565643,
+        "original": "Yanasse__Tabela3__L17-6",
+        "proposed_status": "TIME_LIMIT"
+      }
+    ],
+    "threshold": "always_pe"
+  }
+]

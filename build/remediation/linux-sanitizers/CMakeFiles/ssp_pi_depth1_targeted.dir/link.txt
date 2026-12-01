@@ -1,0 +1,1 @@
+/usr/bin/c++ -fsanitize=address,undefined -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -g -Wl,--dependency-file=CMakeFiles/ssp_pi_depth1_targeted.dir/link.d CMakeFiles/ssp_pi_depth1_targeted.dir/src/paper_ssp/targeted_depth1_main.cpp.o CMakeFiles/ssp_pi_depth1_targeted.dir/src/instance.cpp.o -o ssp_pi_depth1_targeted

@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "C:\Users\jawad\Desktop\Projects\tool_switching\results\deployment_aware_pi_v1\collection.py", line 288, in <module>
+    pilot(args.count, args.name)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jawad\Desktop\Projects\tool_switching\results\deployment_aware_pi_v1\collection.py", line 272, in pilot
+    reports = [future.result() for future in futures]
+               ~~~~~~~~~~~~~^^
+  File "C:\Users\jawad\AppData\Local\Programs\Python\Python313-arm64\Lib\concurrent\futures\_base.py", line 460, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\jawad\AppData\Local\Programs\Python\Python313-arm64\Lib\concurrent\futures\_base.py", line 402, in __get_result
+    raise self._exception
+  File "C:\Users\jawad\AppData\Local\Programs\Python\Python313-arm64\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "C:\Users\jawad\Desktop\Projects\tool_switching\results\deployment_aware_pi_v1\collection.py", line 184, in collect_original
+    events, diagnostics = stage(ROUTER_WORKER, request, parent / "raw/preprocess",
+                          ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                60., deadline, budget, memory=config["memory_bytes"])
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jawad\Desktop\Projects\tool_switching\results\deployment_aware_pi_v1\collection.py", line 125, in stage
+    raise BudgetExpired
+run_pi_depth1_targeted_11_13.BudgetExpired

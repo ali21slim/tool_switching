@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/ssp_pi_mlp.dir/link.d CMakeFiles/ssp_pi_mlp.dir/src/paper_ssp/mlp_main.cpp.o CMakeFiles/ssp_pi_mlp.dir/src/instance.cpp.o -o ssp_pi_mlp

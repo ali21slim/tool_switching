@@ -1,0 +1,8 @@
+{
+	"InstallScripts" : 
+	[
+		"/mnt/c/Users/jawad/Desktop/Projects/tool_switching/build/followup/linux-PE-B&B_fixed/cmake_install.cmake",
+		"/mnt/c/Users/jawad/Desktop/Projects/tool_switching/build/followup/linux-PE-B&B_fixed/shared/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

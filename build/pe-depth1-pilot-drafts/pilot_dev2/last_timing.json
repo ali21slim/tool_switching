@@ -1,0 +1,1 @@
+{"command": ["PI-B&B/scripts/run_pe_depth1.py", "resume", "--output-dir", "results/pe_depth1_dataset_v1/online/optimized_v1/pilot_dev2", "--workers", "2", "--stop-after", "16", "--parity"], "commit_wall_s": 0.04274249996524304, "invocation_id": "e3d1fd136e9f47e292ea941f8eed023d", "report_wall_s": 0.003468800015980378, "workers": 2}

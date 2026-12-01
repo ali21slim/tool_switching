@@ -1,0 +1,322 @@
+{
+  "all_vectors_match": true,
+  "combined_wall_speedup": 46.32342869934681,
+  "logical_cpus": 18,
+  "median_wall_speedup": 30.724569460935477,
+  "memory_available": 25810518016,
+  "memory_total": 51127103488,
+  "samples": [
+    {
+      "fixture": {
+        "original_seconds": 0.29210999998031184,
+        "path": "dataset/deployment_aware/train/Yanasse__Tabela3__L1-9/labels/a5f68c646a5b2e8297f1fd5c47262fd5e33e62a2773028cea12a55b66f885ff2.json",
+        "remaining": 10,
+        "sha256": "71a46886142b3ae8b3cbb44853371e0ce97a87fbc4b3743abd9fab362d7782fd"
+      },
+      "measurements": {
+        "legacy": {
+          "exit_code": 0,
+          "memory_bytes": 8589934592,
+          "peak_campaign_rss_bytes": 69857280,
+          "peak_tree_rss_bytes": 13799424,
+          "process_cap": 30.0,
+          "raw_dir": "verification\\collection-efficiency\\pilot\\raw\\legacy\\e3fea92c240d44cf8e1aabea627c23f8",
+          "requested_cap": 30.0,
+          "vector_seconds": 0.6915047,
+          "wall_seconds": 0.7619178000022657,
+          "watchdog": null
+        },
+        "optimized": {
+          "exit_code": 0,
+          "memory_bytes": 8589934592,
+          "peak_campaign_rss_bytes": 57090048,
+          "peak_tree_rss_bytes": 823296,
+          "process_cap": 30.0,
+          "raw_dir": "verification\\collection-efficiency\\pilot\\raw\\optimized\\9ed68a5f5e594760b29b6532f7e337e0",
+          "requested_cap": 30.0,
+          "vector_seconds": 0.0096888,
+          "wall_seconds": 0.08659080002689734,
+          "watchdog": null
+        }
+      },
+      "order": [
+        "optimized",
+        "legacy"
+      ],
+      "wall_speedup": 8.79906179138655
+    },
+    {
+      "fixture": {
+        "original_seconds": 13.373345100029837,
+        "path": "dataset/deployment_aware/train/Catanzaro__Tabela1__datB2/labels/c25e217490c694fdfd93e2aa66964db1318407396bcaa97d904c8c31f0517de5.json",
+        "remaining": 10,
+        "sha256": "703182af0623a0b6c35fe03f5c127f1f3345c594ef5dfa5f851476633b04e3cd"
+      },
+      "measurements": {
+        "legacy": {
+          "exit_code": 0,
+          "memory_bytes": 8589934592,
+          "peak_campaign_rss_bytes": 69857280,
+          "peak_tree_rss_bytes": 14143488,
+          "process_cap": 30.0,
+          "raw_dir": "verification\\collection-efficiency\\pilot\\raw\\legacy\\4d4da542b53a4653a0c62abf2cc02c65",
+          "requested_cap": 30.0,
+          "vector_seconds": 13.095693,
+          "wall_seconds": 13.15420799999265,
+          "watchdog": null
+        },
+        "optimized": {
+          "exit_code": 0,
+          "memory_bytes": 8589934592,
+          "peak_campaign_rss_bytes": 69857280,
+          "peak_tree_rss_bytes": 13971456,
+          "process_cap": 30.0,
+          "raw_dir": "verification\\collection-efficiency\\pilot\\raw\\optimized\\3f02309dd7c14bc0bf89f08646f4d7cf",
+          "requested_cap": 30.0,
+          "vector_seconds": 0.029038,
+          "wall_seconds": 0.0935637999791652,
+          "watchdog": null
+        }
+      },
+      "order": [
+        "optimized",
+        "legacy"
+      ],
+      "wall_speedup": 140.59078407377459
+    },
+    {
+      "fixture": {
+        "original_seconds": 1.5717686000280082,
+        "path": "dataset/deployment_aware/train/Crama__Tabela2__s2n003/labels/0ead32c74d5e52ef92c4b695bbb0bad87d70e879e5925a8b72a6720a5ea88421.json",
+        "remaining": 11,
+        "sha256": "1dfb283a704df2e18bc4b237615f580720cbace1ab711dab39ad701f0bd25249"
+      },
+      "measurements": {
+        "legacy": {
+          "exit_code": 0,
+          "memory_bytes": 8589934592,
+          "peak_campaign_rss_bytes": 69857280,
+          "peak_tree_rss_bytes": 13926400,
+          "process_cap": 45.0,
+          "raw_dir": "verification\\collection-efficiency\\pilot\\raw\\legacy\\36827bbfd8764eaca1281309e00cffcb",
+          "requested_cap": 45.0,
+          "vector_seconds": 3.877212,
+          "wall_seconds": 3.947851200005971,
+          "watchdog": null
+        },
+        "optimized": {
+          "exit_code": 0,
+          "memory_bytes": 8589934592,
+          "peak_campaign_rss_bytes": 69857280,
+          "peak_tree_rss_bytes": 2822144,
+          "process_cap": 45.0,
+          "raw_dir": "verification\\collection-efficiency\\pilot\\raw\\optimized\\8891d9a060b04f5491facd7b31b9ed1a",
+          "requested_cap": 45.0,
+          "vector_seconds": 0.0156971,
+          "wall_seconds": 0.0823069000034593,
+          "watchdog": null
+        }
+      },
+      "order": [
+        "legacy",
+        "optimized"
+      ],
+      "wall_speedup": 47.965009007021834
+    },
+    {
+      "fixture": {
+        "original_seconds": 14.515503900009207,
+        "path": "dataset/deployment_aware/train/Yanasse__Tabela3__L1-9/labels/79b9f696df25d248fdf929798c90a72b35a9302507a584806eeeb01fef344300.json",
+        "remaining": 11,
+        "sha256": "3e948a763bb75cf355bf197f4ea90d0a13f5c97783293458e10b32fc70e092b6"
+      },
+      "measurements": {
+        "legacy": {
+          "exit_code": 0,
+          "memory_bytes": 8589934592,
+          "peak_campaign_rss_bytes": 69857280,
+          "peak_tree_rss_bytes": 14110720,
+          "process_cap": 45.0,
+          "raw_dir": "verification\\collection-efficiency\\pilot\\raw\\legacy\\856d1585ef5c40da92ad544718325927",
+          "requested_cap": 45.0,
+          "vector_seconds": 6.4621361,
+          "wall_seconds": 6.519637199991848,
+          "watchdog": null
+        },
+        "optimized": {
+          "exit_code": 0,
+          "memory_bytes": 8589934592,
+          "peak_campaign_rss_bytes": 69857280,
+          "peak_tree_rss_bytes": 13930496,
+          "process_cap": 45.0,
+          "raw_dir": "verification\\collection-efficiency\\pilot\\raw\\optimized\\507e76516f42489194a21a227dd7f77a",
+          "requested_cap": 45.0,
+          "vector_seconds": 0.0621129,
+          "wall_seconds": 0.11841550003737211,
+          "watchdog": null
+        }
+      },
+      "order": [
+        "optimized",
+        "legacy"
+      ],
+      "wall_speedup": 55.057295691309335
+    },
+    {
+      "fixture": {
+        "original_seconds": 1.841095999989193,
+        "path": "dataset/deployment_aware/train/Yanasse__Tabela4__L10-2/labels/5d3e5c9764a0157df703102b45bdbb391d708cb73431adf6716a552e359cb62e.json",
+        "remaining": 12,
+        "sha256": "0a84241e02f2f8ea4c4e97df6fafd2451e82cab079c6aed9378167db690d49a8"
+      },
+      "measurements": {
+        "legacy": {
+          "exit_code": 0,
+          "memory_bytes": 8589934592,
+          "peak_campaign_rss_bytes": 69857280,
+          "peak_tree_rss_bytes": 13991936,
+          "process_cap": 120.0,
+          "raw_dir": "verification\\collection-efficiency\\pilot\\raw\\legacy\\63d2dc28eb874077aedb609b4e109e23",
+          "requested_cap": 120.0,
+          "vector_seconds": 1.358754,
+          "wall_seconds": 1.3970489000203088,
+          "watchdog": null
+        },
+        "optimized": {
+          "exit_code": 0,
+          "memory_bytes": 8589934592,
+          "peak_campaign_rss_bytes": 69857280,
+          "peak_tree_rss_bytes": 1413120,
+          "process_cap": 120.0,
+          "raw_dir": "verification\\collection-efficiency\\pilot\\raw\\optimized\\6feeb608bf544f92825eea9f22bf4ada",
+          "requested_cap": 120.0,
+          "vector_seconds": 0.0201208,
+          "wall_seconds": 0.10360690002562478,
+          "watchdog": null
+        }
+      },
+      "order": [
+        "optimized",
+        "legacy"
+      ],
+      "wall_speedup": 13.484129914849117
+    },
+    {
+      "fixture": {
+        "original_seconds": 14.756558599998243,
+        "path": "dataset/deployment_aware/train/Crama__Tabela2__s2n005/labels/9eb5cff12f81d9c77d81f12957b1cb5a844149884b308e7c2c0f1a7afa1ff861.json",
+        "remaining": 12,
+        "sha256": "54dcb3baae2f89b60fed7351cb7f2daf41085e2d2ea04c4496c0221ff3cd8711"
+      },
+      "measurements": {
+        "legacy": {
+          "exit_code": 0,
+          "memory_bytes": 8589934592,
+          "peak_campaign_rss_bytes": 69857280,
+          "peak_tree_rss_bytes": 14331904,
+          "process_cap": 120.0,
+          "raw_dir": "verification\\collection-efficiency\\pilot\\raw\\legacy\\57caa40113d34af9af4b2c39bcc95b59",
+          "requested_cap": 120.0,
+          "vector_seconds": 35.461711,
+          "wall_seconds": 35.50686359999236,
+          "watchdog": null
+        },
+        "optimized": {
+          "exit_code": 0,
+          "memory_bytes": 8589934592,
+          "peak_campaign_rss_bytes": 69857280,
+          "peak_tree_rss_bytes": 13950976,
+          "process_cap": 120.0,
+          "raw_dir": "verification\\collection-efficiency\\pilot\\raw\\optimized\\4c1ceae7c3b84e7db9088af4cf0cac15",
+          "requested_cap": 120.0,
+          "vector_seconds": 0.0503204,
+          "wall_seconds": 0.32378760003484786,
+          "watchdog": null
+        }
+      },
+      "order": [
+        "optimized",
+        "legacy"
+      ],
+      "wall_speedup": 109.6609740341227
+    },
+    {
+      "fixture": {
+        "original_seconds": 1.1549588999478146,
+        "path": "dataset/deployment_aware/train/Yanasse__Tabela4__L1-5/labels/a1462096b5004295aef62d20c0a65fd1c1337d14484dd9125125ac35e1ae656d.json",
+        "remaining": 13,
+        "sha256": "abee8a7869c3e848ed7cd20cbe3e6c7f30246b62666d2db9b6d2e0a84281f265"
+      },
+      "measurements": {
+        "legacy": {
+          "exit_code": 0,
+          "memory_bytes": 8589934592,
+          "peak_campaign_rss_bytes": 69857280,
+          "peak_tree_rss_bytes": 14172160,
+          "process_cap": 180.0,
+          "raw_dir": "verification\\collection-efficiency\\pilot\\raw\\legacy\\c94352572f1b4784ad61d5f1710cdeb4",
+          "requested_cap": 180.0,
+          "vector_seconds": 1.069929,
+          "wall_seconds": 1.1314366000005975,
+          "watchdog": null
+        },
+        "optimized": {
+          "exit_code": 0,
+          "memory_bytes": 8589934592,
+          "peak_campaign_rss_bytes": 69857280,
+          "peak_tree_rss_bytes": 1323008,
+          "process_cap": 180.0,
+          "raw_dir": "verification\\collection-efficiency\\pilot\\raw\\optimized\\4c9af9ba37624d8bae8b8578b1a137a3",
+          "requested_cap": 180.0,
+          "vector_seconds": 0.0186952,
+          "wall_seconds": 0.10702090000268072,
+          "watchdog": null
+        }
+      },
+      "order": [
+        "optimized",
+        "legacy"
+      ],
+      "wall_speedup": 10.572108812131619
+    },
+    {
+      "fixture": {
+        "original_seconds": 8.549407500016969,
+        "path": "dataset/deployment_aware/train/Yanasse__Tabela4__L10-2/labels/364bc3b915204d19364f79d00a45862a64d64030eb2767190a07361e365b0a8b.json",
+        "remaining": 13,
+        "sha256": "52058789a97a9a78ae500466b1f2f8c937953648224e5b9de56fa878179e4306"
+      },
+      "measurements": {
+        "legacy": {
+          "exit_code": 0,
+          "memory_bytes": 8589934592,
+          "peak_campaign_rss_bytes": 69857280,
+          "peak_tree_rss_bytes": 14049280,
+          "process_cap": 180.0,
+          "raw_dir": "verification\\collection-efficiency\\pilot\\raw\\legacy\\fe41279f3764405f93eb01947261aa85",
+          "requested_cap": 180.0,
+          "vector_seconds": 6.2530214,
+          "wall_seconds": 6.305183099990245,
+          "watchdog": null
+        },
+        "optimized": {
+          "exit_code": 0,
+          "memory_bytes": 8589934592,
+          "peak_campaign_rss_bytes": 69857280,
+          "peak_tree_rss_bytes": 13987840,
+          "process_cap": 180.0,
+          "raw_dir": "verification\\collection-efficiency\\pilot\\raw\\optimized\\d3a61c8746ef4b80830c5da353ccc30b",
+          "requested_cap": 180.0,
+          "vector_seconds": 0.0507216,
+          "wall_seconds": 0.5682797000044957,
+          "watchdog": null
+        }
+      },
+      "order": [
+        "optimized",
+        "legacy"
+      ],
+      "wall_speedup": 11.09521086172947
+    }
+  ]
+}

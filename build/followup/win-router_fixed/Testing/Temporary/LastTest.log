@@ -1,0 +1,33 @@
+Start testing: Nov 30 17:47 Middle East Standard Time
+----------------------------------------------------------
+1/2 Testing: ssp_router_stage_tests
+1/2 Test: ssp_router_stage_tests
+Command: "C:/Users/jawad/Desktop/Projects/tool_switching/build/followup/win-router_fixed/ssp_router_stage_tests.exe"
+Directory: C:/Users/jawad/Desktop/Projects/tool_switching/build/followup/win-router_fixed
+"ssp_router_stage_tests" start time: Nov 30 17:47 Middle East Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"ssp_router_stage_tests" end time: Nov 30 17:47 Middle East Standard Time
+"ssp_router_stage_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/2 Testing: ssp_router_hgs_tests
+2/2 Test: ssp_router_hgs_tests
+Command: "C:/Users/jawad/Desktop/Projects/tool_switching/build/followup/win-router_fixed/ssp_router_hgs_tests.exe"
+Directory: C:/Users/jawad/Desktop/Projects/tool_switching/build/followup/win-router_fixed
+"ssp_router_hgs_tests" start time: Nov 30 17:47 Middle East Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.10 sec
+----------------------------------------------------------
+Test Passed.
+"ssp_router_hgs_tests" end time: Nov 30 17:47 Middle East Standard Time
+"ssp_router_hgs_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 30 17:47 Middle East Standard Time

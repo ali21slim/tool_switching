@@ -1,0 +1,47 @@
+[1/9] Building CXX object shared/CMakeFiles/ssp_core.dir/src/mlsb_capture.cpp.obj
+[2/9] Building CXX object CMakeFiles/ssp_pe.dir/src/pe_bb_main.cpp.obj
+[3/9] Building CXX object shared/CMakeFiles/ssp_core.dir/src/lookahead_probe.cpp.obj
+C:/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/src/lookahead_probe.cpp: In function 'diagnostic_json::J probe_lookahead_state(const Instance&, const diagnostic_json::J&, const LookaheadSettings&, uint64_t&)':
+C:/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/src/lookahead_probe.cpp:93:29: warning: missing initializer for member '{anonymous}::Context::cache' [-Wmissing-field-initializers]
+   93 |     Context base{&in,&global};base.limit=settings.seconds;std::vector<Candidate> ranked;std::vector<Record> rs;
+      |                             ^
+In file included from C:/msys64/ucrt64/include/c++/16.2.0/x86_64-w64-mingw32/bits/c++allocator.h:33,
+                 from C:/msys64/ucrt64/include/c++/16.2.0/bits/allocator.h:46,
+                 from C:/msys64/ucrt64/include/c++/16.2.0/string:46,
+                 from C:/msys64/ucrt64/include/c++/16.2.0/bits/locale_classes.h:43,
+                 from C:/msys64/ucrt64/include/c++/16.2.0/bits/ios_base.h:43,
+                 from C:/msys64/ucrt64/include/c++/16.2.0/iomanip:47,
+                 from C:/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/src/diagnostic_json.hpp:6,
+                 from C:/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/src/lookahead_probe.hpp:2,
+                 from C:/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/src/lookahead_probe.cpp:1:
+In member function 'void std::__new_allocator<_Tp>::construct(_Up*, _Args&& ...) [with _Up = int; _Args = {int}; _Tp = int]',
+    inlined from 'static void std::allocator_traits<std::allocator<_CharT> >::construct(allocator_type&, _Up*, _Args&& ...) [with _Up = int; _Args = {int}; _Tp = int]' at C:/msys64/ucrt64/include/c++/16.2.0/bits/alloc_traits.h:714:17,
+    inlined from 'void std::vector<_Tp, _Alloc>::_M_insert_aux(iterator, _Arg&&) [with _Arg = int; _Tp = int; _Alloc = std::allocator<int>]' at C:/msys64/ucrt64/include/c++/16.2.0/bits/vector.tcc:434:31,
+    inlined from 'std::vector<_Tp, _Alloc>::iterator std::vector<_Tp, _Alloc>::insert(const_iterator, const value_type&) [with _Tp = int; _Alloc = std::allocator<int>]' at C:/msys64/ucrt64/include/c++/16.2.0/bits/vector.tcc:166:21,
+    inlined from 'std::vector<InsertionChild> {anonymous}::Context::children(const std::vector<int>&, int)' at C:/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/src/lookahead_probe.cpp:29:169:
+C:/msys64/ucrt64/include/c++/16.2.0/bits/new_allocator.h:203:11: warning: array subscript -1 is outside array bounds of 'int [2305843009213693951]' [-Warray-bounds=]
+  203 |         { ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In member function '_Tp* std::__new_allocator<_Tp>::allocate(size_type, const void*) [with _Tp = int]',
+    inlined from 'static _Tp* std::allocator_traits<std::allocator<_CharT> >::allocate(allocator_type&, size_type) [with _Tp = int]' at C:/msys64/ucrt64/include/c++/16.2.0/bits/alloc_traits.h:638:28,
+    inlined from 'std::_Vector_base<_Tp, _Alloc>::pointer std::_Vector_base<_Tp, _Alloc>::_M_allocate(std::size_t) [with _Tp = int; _Alloc = std::allocator<int>]' at C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_vector.h:389:33,
+    inlined from 'void std::_Vector_base<_Tp, _Alloc>::_M_create_storage(std::size_t) [with _Tp = int; _Alloc = std::allocator<int>]' at C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_vector.h:407:44,
+    inlined from 'std::_Vector_base<_Tp, _Alloc>::_Vector_base(std::size_t, const allocator_type&) [with _Tp = int; _Alloc = std::allocator<int>]' at C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_vector.h:341:26,
+    inlined from 'std::vector<_Tp, _Alloc>::vector(const std::vector<_Tp, _Alloc>&) [with _Tp = int; _Alloc = std::allocator<int>]' at C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_vector.h:623:61,
+    inlined from 'std::vector<InsertionChild> {anonymous}::Context::children(const std::vector<int>&, int)' at C:/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/src/lookahead_probe.cpp:29:159:
+C:/msys64/ucrt64/include/c++/16.2.0/bits/new_allocator.h:162:75: note: at offset -4 into object of size [0, 9223372036854775804] allocated by 'operator new'
+  162 |           return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+      |                                                                           ^
+[4/9] Linking CXX static library shared\libssp_core.a
+[5/9] Building CXX object CMakeFiles/ssp_pe_depth1.dir/src/pe_depth1_main.cpp.obj
+[6/9] Linking CXX executable ssp_pe.exe
+[7/9] Linking CXX executable ssp_pe_depth1.exe
+[8/9] Building CXX object CMakeFiles/ssp_pe_tests.dir/tests/test_pe_bb.cpp.obj
+[9/9] Linking CXX executable ssp_pe_tests.exe
+Test project C:/Users/jawad/Desktop/Projects/tool_switching/build/remediation/native-pe-fixxed
+    Start 1: ssp_pe_tests
+1/1 Test #1: ssp_pe_tests .....................   Passed    1.37 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   1.39 sec

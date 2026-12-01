@@ -1,0 +1,21 @@
+{
+  "arm": "PE",
+  "cap": 60.0,
+  "diagnostics": {
+    "exit_code": 137,
+    "memory_bytes": 8589934592,
+    "peak_campaign_rss_bytes": 62271488,
+    "peak_tree_rss_bytes": 14004224,
+    "process_cap": 60.0,
+    "raw_dir": "evaluation\\validation\\Crama__Tabela1__s2n009\\raw\\PE\\ca3d7bd7e8a449bfb24d4b840a221002",
+    "requested_cap": 60.0,
+    "wall_seconds": 60.00640019995626,
+    "watchdog": "STAGE_TIME_LIMIT"
+  },
+  "native": {
+    "failure_reason": "STAGE_TIME_LIMIT",
+    "status": "TIME_LIMIT",
+    "termination_reason": "STAGE_TIME_LIMIT"
+  },
+  "snapshot_id": "01471ef1617058bcd77830ba5cc5008f815aa228bf72eab5e7feb8f8f3a7ff8a"
+}

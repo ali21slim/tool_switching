@@ -1,0 +1,19 @@
+{
+  "diagnostics": {
+    "exit_code": 137,
+    "memory_bytes": 8589934592,
+    "peak_campaign_rss_bytes": 114372608,
+    "peak_tree_rss_bytes": 14516224,
+    "process_cap": 12.0,
+    "raw_dir": "dataset\\deployment_aware\\train\\Yanasse__Tabela4__L21-4\\raw\\discovery\\989164e1c146416ebd54149a926c17b0",
+    "requested_cap": 12.0,
+    "wall_seconds": 12.014548900013324,
+    "watchdog": "STAGE_TIME_LIMIT"
+  },
+  "result": {
+    "failure_reason": "STAGE_TIME_LIMIT",
+    "status": "CENSORED"
+  },
+  "snapshot_id": "da1f0cc1b3fe2f6a5c1b325f57547b40ca2927765db58cb17a616f770a08f562",
+  "states": []
+}

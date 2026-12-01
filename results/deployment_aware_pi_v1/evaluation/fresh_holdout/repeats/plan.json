@@ -1,0 +1,30 @@
+{
+  "flags": {
+    "Yanasse__Tabela3__L17-5": [
+      "proof_disagreement"
+    ],
+    "Yanasse__Tabela3__L28-5": [
+      "major_regression",
+      "proof_disagreement"
+    ],
+    "Yanasse__Tabela3__L31-7": [
+      "major_regression",
+      "proof_disagreement"
+    ],
+    "Yanasse__Tabela3__L4-10": [
+      "proof_disagreement"
+    ],
+    "Yanasse__Tabela3__L7-7": [
+      "major_regression",
+      "proof_disagreement"
+    ],
+    "Yanasse__Tabela4__L1-4": [
+      "major_regression"
+    ],
+    "Yanasse__Tabela4__L5-6": [
+      "major_regression",
+      "proof_disagreement"
+    ]
+  },
+  "primary_sha256": "c697463522c6a227556a3bf1faab40b5444ae0eca9d6df9d62d8565e937c49e0"
+}

@@ -1,0 +1,72 @@
+{
+  "candidates": [],
+  "diagnostics": {
+    "exit_code": 137,
+    "memory_bytes": 8589934592,
+    "peak_campaign_rss_bytes": 101584896,
+    "peak_tree_rss_bytes": 28622848,
+    "process_cap": 49.32814639998833,
+    "raw_dir": "verification\\pilot-v1\\Crama__Tabela2__s2n003\\raw\\teacher\\8ff1477e3fbf4664833e967d09203102",
+    "requested_cap": 120.0,
+    "wall_seconds": 49.331857900018804,
+    "watchdog": "GLOBAL_DEADLINE"
+  },
+  "instance_id": "Crama__Tabela2__s2n003",
+  "label": {
+    "failure_reason": "GLOBAL_DEADLINE",
+    "status": "CENSORED"
+  },
+  "snapshot_id": "2c5538819478e11f7a9f3df365b67586b7b1d965693cd402ae7d06537035ec8b",
+  "state": {
+    "PI_job": 3,
+    "U": 15,
+    "bounds": [
+      12,
+      6,
+      4,
+      12
+    ],
+    "depth": 1,
+    "event": "branching_state",
+    "incumbent_solution": [
+      9,
+      1,
+      5,
+      10,
+      4,
+      3,
+      8,
+      13,
+      14,
+      2,
+      7,
+      6,
+      0,
+      11,
+      12
+    ],
+    "prefix": [
+      8,
+      1,
+      10
+    ],
+    "remaining": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      11,
+      12,
+      13,
+      14
+    ],
+    "remaining_n": 12,
+    "state_visit_id": 2221,
+    "trajectory_policy": "published_PI"
+  },
+  "state_key": "94b97bbbda9cf141505228e225c2da680a1286a84d45d15d5ea64120429eaf35"
+}

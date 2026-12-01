@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/ssp_solver.dir/link.d CMakeFiles/ssp_solver.dir/src/main.cpp.o -o ssp_solver  libssp_core.a

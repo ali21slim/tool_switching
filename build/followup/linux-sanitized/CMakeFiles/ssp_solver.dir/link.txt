@@ -1,0 +1,1 @@
+/usr/bin/c++ -fsanitize=address,undefined -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -g -Wl,--dependency-file=CMakeFiles/ssp_solver.dir/link.d CMakeFiles/ssp_solver.dir/src/main.cpp.o -o ssp_solver  libssp_core.a

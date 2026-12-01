@@ -1,0 +1,45 @@
+{
+  "states": {
+    "2": {
+      "label_sha256": "b83ed466315c77488ffd02e806000666c4ab38903433fbacb1d381c48e3e2981",
+      "original": "Catanzaro__Tabela1__datA3",
+      "state_key": "04df612c1320823b92ca8674b35e805e366f2f14e6ee60ad37f75c69e5fd1fc8"
+    },
+    "3": {
+      "label_sha256": "d7d8cae01cabaece5862a249a9290d5418347952349e051d387d4337d2c71d7b",
+      "original": "Catanzaro__Tabela1__datA3",
+      "state_key": "8a4e4455f806b09b4f471166fd517bca2bd4798ca182266ce216d39c744a85f8"
+    },
+    "4": {
+      "label_sha256": "8daf4cc63c12f924e4d8b85ab2182b8f87cb1460f5c4b6d0949d7fe4f4d24b56",
+      "original": "Catanzaro__Tabela1__datA3",
+      "state_key": "64b163ada418d0a57f475cbd66e93562d5edff8d4b3bbf2221a313f11a9b3a3a"
+    },
+    "5": {
+      "label_sha256": "50acdf91caaefb31ec70dd7ba5b2590dd0de8a688dcbaf5c52701b0210df08fc",
+      "original": "Catanzaro__Tabela1__datA3",
+      "state_key": "4226c7a1b642de4b093e18ede39ff71ab0dc199f4e44db833f1ad05ba6e9c443"
+    },
+    "6": {
+      "label_sha256": "21376fad35b7bbc363b357285789a604bed811a23188c0aea3c8e1cc56d92dcb",
+      "original": "Catanzaro__Tabela1__datA3",
+      "state_key": "517560ae165471413fa8b912050b9aa0e728517bfe501037b923069326d09f57"
+    },
+    "7": {
+      "label_sha256": "9a83dfd0d9aff44d03512a5c71257982edfba30d1ef39cb2c261a5813e8ef1ee",
+      "original": "Catanzaro__Tabela1__datA3",
+      "state_key": "951bf57855703ebba66ffc5855fdbe2298d8d5f1fff6a4afaae91b670ac8ee37"
+    },
+    "8": {
+      "label_sha256": "b9a2cde8157e1eafa6272c24efda58735dc2c0fc9017a7cc25c6499cb8273562",
+      "original": "Catanzaro__Tabela1__datA3",
+      "state_key": "3ae145cdc09084c298cd53242ac6acb1751419451418f980b724af949c57a8e8"
+    },
+    "9": {
+      "label_sha256": "2679eaf92d83805e712ab4b9065c7f4d2783f08fe031681c659b2dab23ec9a54",
+      "original": "Catanzaro__Tabela1__datB9",
+      "state_key": "152c899aaab7fd675db58146c9632b0b70b5e38ceea3136cbf4241a076ccbc38"
+    }
+  },
+  "worker_sha256": "f80c1c7665295da06c01bdb8226ac48cbc4a0cef204c1903047d45f549f0b23f"
+}

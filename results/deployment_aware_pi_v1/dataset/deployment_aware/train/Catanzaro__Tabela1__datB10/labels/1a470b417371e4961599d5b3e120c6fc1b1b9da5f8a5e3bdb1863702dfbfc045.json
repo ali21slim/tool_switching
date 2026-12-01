@@ -1,0 +1,127 @@
+{
+  "candidates": [
+    {
+      "Q1": 4584,
+      "job": 0,
+      "probe_seconds": 15.053695,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 5116,
+      "job": 1,
+      "probe_seconds": 27.8527985,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 8053,
+      "job": 3,
+      "probe_seconds": 35.7668738,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 4584,
+      "job": 4,
+      "probe_seconds": 47.9627673,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 3725,
+      "job": 5,
+      "probe_seconds": 61.1153527,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 8654,
+      "job": 6,
+      "probe_seconds": 88.9405329,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 4614,
+      "job": 8,
+      "probe_seconds": 99.0368572,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 9778,
+      "job": 9,
+      "probe_seconds": 129.0749213,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 4584,
+      "job": 10,
+      "probe_seconds": 146.0100581,
+      "status": "CANDIDATE_COMPLETE"
+    }
+  ],
+  "diagnostics": {
+    "exit_code": 137,
+    "memory_bytes": 8589934592,
+    "peak_campaign_rss_bytes": 220057600,
+    "peak_tree_rss_bytes": 15261696,
+    "process_cap": 180.0,
+    "raw_dir": "dataset\\deployment_aware\\train\\Catanzaro__Tabela1__datB10\\raw\\teacher\\510ff8d3f9cd45f29603fa0ef1292dc2",
+    "requested_cap": 180.0,
+    "wall_seconds": 180.01584190002177,
+    "watchdog": "STAGE_TIME_LIMIT"
+  },
+  "instance_id": "Catanzaro__Tabela1__datB10",
+  "label": {
+    "failure_reason": "STAGE_TIME_LIMIT",
+    "status": "CENSORED"
+  },
+  "snapshot_id": "7eafc10106f44b8cabb509795d4b5ae2dc46b2f66427b33e1c9cbf569b8d7fbd",
+  "state": {
+    "PI_job": 4,
+    "U": 22,
+    "bounds": [
+      14,
+      6,
+      16,
+      16
+    ],
+    "depth": 0,
+    "event": "branching_state",
+    "incumbent_solution": [
+      7,
+      10,
+      6,
+      5,
+      4,
+      14,
+      8,
+      12,
+      3,
+      9,
+      13,
+      1,
+      11,
+      0,
+      2
+    ],
+    "prefix": [
+      2,
+      7
+    ],
+    "remaining": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "remaining_n": 13,
+    "state_visit_id": 1,
+    "trajectory_policy": "published_PI"
+  },
+  "state_key": "1a470b417371e4961599d5b3e120c6fc1b1b9da5f8a5e3bdb1863702dfbfc045"
+}

@@ -1,0 +1,78 @@
+[
+  {
+    "instance_id": "Catanzaro__Tabela2__datA1",
+    "labels": {
+      "4:COMPLETE": 2,
+      "5:COMPLETE": 2,
+      "6:COMPLETE": 2,
+      "7:COMPLETE": 2,
+      "8:COMPLETE": 1
+    },
+    "route": "PE",
+    "states": 9,
+    "status": "PROVEN"
+  },
+  {
+    "instance_id": "Crama__Tabela3__s1n004",
+    "labels": {},
+    "route": null,
+    "states": 0,
+    "status": "PREPROCESS_PROVEN"
+  },
+  {
+    "instance_id": "Yanasse__Tabela2__L13-1",
+    "labels": {
+      "2:COMPLETE": 2,
+      "3:COMPLETE": 2,
+      "4:COMPLETE": 2,
+      "5:COMPLETE": 2,
+      "6:COMPLETE": 2,
+      "7:COMPLETE": 1
+    },
+    "route": "PI",
+    "states": 11,
+    "status": "PROVEN"
+  },
+  {
+    "instance_id": "Catanzaro__Tabela4__datB10",
+    "labels": {},
+    "route": null,
+    "states": 0,
+    "status": "PREPROCESS_PROVEN"
+  },
+  {
+    "instance_id": "Crama__Tabela2__s2n010",
+    "labels": {
+      "10:COMPLETE": 2,
+      "11:COMPLETE": 2,
+      "12:CENSORED": 1,
+      "12:COMPLETE": 1,
+      "13:not_attempted": 1,
+      "5:COMPLETE": 2,
+      "6:COMPLETE": 2,
+      "7:COMPLETE": 2,
+      "8:COMPLETE": 2,
+      "9:COMPLETE": 2
+    },
+    "route": "PE",
+    "states": 17,
+    "status": "CENSORED"
+  },
+  {
+    "instance_id": "Yanasse__Tabela3__L8-2",
+    "labels": {
+      "10:COMPLETE": 2,
+      "11:CENSORED": 2,
+      "12:not_attempted": 1,
+      "13:not_attempted": 1,
+      "5:COMPLETE": 2,
+      "6:COMPLETE": 2,
+      "7:COMPLETE": 2,
+      "8:COMPLETE": 2,
+      "9:COMPLETE": 2
+    },
+    "route": "PI",
+    "states": 16,
+    "status": "CENSORED"
+  }
+]

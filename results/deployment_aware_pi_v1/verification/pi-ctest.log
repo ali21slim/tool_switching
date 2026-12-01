@@ -1,0 +1,11 @@
+Test project C:/Users/jawad/Desktop/Projects/tool_switching/results/deployment_aware_pi_v1/verification/build-pi
+    Start 1: ssp_tests
+1/3 Test #1: ssp_tests ........................   Passed    1.81 sec
+    Start 2: ssp_depth1_tests
+2/3 Test #2: ssp_depth1_tests .................   Passed    0.10 sec
+    Start 3: ssp_pi_depth1_online_tests
+3/3 Test #3: ssp_pi_depth1_online_tests .......   Passed    0.98 sec
+
+100% tests passed out of 3
+
+Total Test time (real) =   2.94 sec

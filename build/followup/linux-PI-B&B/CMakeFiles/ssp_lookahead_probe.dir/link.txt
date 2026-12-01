@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/ssp_lookahead_probe.dir/link.d CMakeFiles/ssp_lookahead_probe.dir/src/lookahead_probe_main.cpp.o -o ssp_lookahead_probe  libssp_core.a

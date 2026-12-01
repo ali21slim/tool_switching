@@ -1,0 +1,1 @@
+{'coverage': Counter({'CENSORED': 9, 'PREPROCESS_PROVEN': 8, 'PROVEN': 7}), 'routing': Counter({'PE': 11, 'PI': 5}), 'states': Counter({'7': 372, '9': 343, '8': 318, '6': 240, '4': 224, '5': 206, '3': 186, '10': 177, '2': 166, '12': 136, '11': 123, '13': 52}), 'profiles': 24}

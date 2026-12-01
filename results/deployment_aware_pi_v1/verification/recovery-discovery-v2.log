@@ -1,0 +1,1 @@
+{'stage': 'discovery', 'interrupted_raw': 'Yanasse__Tabela2__L13-1/raw/discovery/55402f8eba194286ab20632c5a82b3b6/stdout.jsonl', 'child_pids': [68024, 63864], 'orphan_count': 0, 'preserved': 6, 'completed_after_resume': 60, 'labels': 50, 'resumed_exit_code': 0, 'mode': 'nt'}

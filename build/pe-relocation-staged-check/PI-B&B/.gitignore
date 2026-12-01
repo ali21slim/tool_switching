@@ -1,0 +1,10 @@
+/build/
+/.tools/
+/data/raw/
+/data/normalized/
+/data/catalog.csv
+/data/source.lock.json
+/results/
+__pycache__/
+*.pyc
+/.campaign_deps/

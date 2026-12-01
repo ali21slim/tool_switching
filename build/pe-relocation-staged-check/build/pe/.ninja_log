@@ -1,0 +1,22 @@
+# ninja log v7
+33	599	8175910309514230	shared/CMakeFiles/ssp_core.dir/src/bounds.cpp.obj	f89af475a86fe8f7
+13	624	8175910309312998	shared/CMakeFiles/ssp_core.dir/src/instance.cpp.obj	16d42178d082d126
+25	882	8175910309440548	shared/CMakeFiles/ssp_core.dir/src/ktns.cpp.obj	8418b58fbc71977e
+624	1252	8175910315430782	shared/CMakeFiles/ssp_core.dir/src/initial_solution.cpp.obj	4212f5334121c206
+40	1499	8175910309597097	shared/CMakeFiles/ssp_core.dir/src/branching.cpp.obj	e04a02c7fec097eb
+603	1508	8175910315212333	shared/CMakeFiles/ssp_core.dir/src/solver.cpp.obj	aa92429a28cb3682
+1252	2063	8175910321700602	shared/CMakeFiles/ssp_core.dir/src/multistart.cpp.obj	f5e0cb95d03e8a5
+1508	2802	8175910324267865	shared/CMakeFiles/ssp_core.dir/src/mlsb_diagnostic.cpp.obj	57deec2c6e2a1fa0
+2067	3860	8175910329860528	shared/CMakeFiles/ssp_core.dir/src/mlsb_capture.cpp.obj	11c929da965c885e
+883	4720	8175910318005222	shared/CMakeFiles/ssp_core.dir/src/magazine_search.cpp.obj	b9b2f6d3c130847c
+1500	4946	8175910324188414	shared/CMakeFiles/ssp_core.dir/src/research_initializer.cpp.obj	7a00ba6db06eee1f
+2802	6201	8175910337210127	shared/CMakeFiles/ssp_core.dir/src/lookahead_probe.cpp.obj	df44d4d81675111d
+6201	6391	8175910371139934	shared/libssp_core.a	807d004b957f9ea0
+4720	6791	8175910356391020	CMakeFiles/ssp_pe.dir/src/pe_bb_main.cpp.obj	f766cb9be303d61e
+3860	8283	8175910347786800	CMakeFiles/ssp_pe_core.dir/src/pe_bb.cpp.obj	5b1defc974bc2e02
+8284	8403	8175910392026523	libssp_pe_core.a	8da6a1a758bb3e8a
+4946	8415	8175910358649829	CMakeFiles/ssp_pe_depth1.dir/src/pe_depth1_main.cpp.obj	3e4c90170f70e0dd
+8415	8608	8175910393319691	ssp_pe_depth1.exe	970bb388c98d3cbc
+8403	8617	8175910393158111	ssp_pe.exe	852da644dc635690
+6391	11990	8175910373093737	CMakeFiles/ssp_pe_tests.dir/tests/test_pe_bb.cpp.obj	70b64ae65e583f83
+11990	12167	8175910429092189	ssp_pe_tests.exe	b778f905321edffc

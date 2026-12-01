@@ -1,0 +1,18 @@
+{
+  "diagnostics": {
+    "exit_code": 137,
+    "memory_bytes": 8589934592,
+    "peak_campaign_rss_bytes": 110538752,
+    "peak_tree_rss_bytes": 28319744,
+    "process_cap": 60.0,
+    "raw_dir": "dataset\\deployment_aware\\train\\Crama__Tabela1__s3n007\\raw\\preprocess\\5fe42bc72bd5498ea65e2af8d9b76f1d",
+    "requested_cap": 60.0,
+    "wall_seconds": 60.01679139997577,
+    "watchdog": "STAGE_TIME_LIMIT"
+  },
+  "native": {
+    "failure_reason": "STAGE_TIME_LIMIT",
+    "status": "CENSORED"
+  },
+  "snapshot": null
+}

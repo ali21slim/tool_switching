@@ -1,0 +1,198 @@
+{
+  "flags": {
+    "Catanzaro__Tabela1__datA10": [
+      "short_measurement"
+    ],
+    "Catanzaro__Tabela1__datA7": [
+      "short_measurement"
+    ],
+    "Catanzaro__Tabela1__datA8": [
+      "short_measurement"
+    ],
+    "Catanzaro__Tabela1__datB4": [
+      "major_regression",
+      "proof_disagreement"
+    ],
+    "Catanzaro__Tabela1__datB5": [
+      "major_regression"
+    ],
+    "Catanzaro__Tabela1__datB7": [
+      "major_regression"
+    ],
+    "Crama__Tabela1__s1n005": [
+      "short_measurement"
+    ],
+    "Crama__Tabela1__s2n003": [
+      "major_regression",
+      "proof_disagreement"
+    ],
+    "Crama__Tabela3__s1n002": [
+      "short_measurement"
+    ],
+    "Crama__Tabela3__s1n008": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela1__L1-1": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela1__L10-10": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela1__L10-9": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela1__L11-9": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela1__L12-5": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela1__L13-1": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela1__L13-3": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela1__L13-8": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela1__L15-7": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela1__L17-6": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela1__L21-10": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela1__L21-7": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela1__L23-1": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela1__L24-9": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela1__L27-10": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela1__L27-5": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela1__L3-7": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela1__L4-4": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela1__L5-7": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela1__L6-5": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela1__L8-9": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela2__L1-10": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela2__L1-6": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela2__L10-8": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela2__L10-9": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela2__L11-2": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela2__L12-1": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela2__L12-9": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela2__L14-4": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela2__L15-1": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela2__L17-7": [
+      "major_regression"
+    ],
+    "Yanasse__Tabela2__L23-10": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela2__L23-5": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela2__L24-3": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela2__L25-1": [
+      "major_regression"
+    ],
+    "Yanasse__Tabela2__L25-10": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela2__L25-3": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela2__L27-8": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela2__L4-1": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela2__L4-10": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela2__L4-4": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela2__L8-2": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela2__L9-8": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela3__L1-1": [
+      "major_regression"
+    ],
+    "Yanasse__Tabela3__L1-4": [
+      "major_regression"
+    ],
+    "Yanasse__Tabela3__L1-5": [
+      "major_regression",
+      "proof_disagreement"
+    ],
+    "Yanasse__Tabela3__L1-8": [
+      "major_regression",
+      "proof_disagreement"
+    ],
+    "Yanasse__Tabela3__L3-1": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela5__L1-10": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela5__L1-2": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela5__L1-3": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela5__L2-2": [
+      "short_measurement"
+    ],
+    "Yanasse__Tabela5__L3-10": [
+      "short_measurement"
+    ]
+  },
+  "primary_sha256": "352ef8132e6428f6f2830d06223ffff4b6de4ecaa884f898ecb54d8c1f8e6284"
+}

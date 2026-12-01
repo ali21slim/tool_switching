@@ -1,0 +1,53 @@
+.................F..................................         [100%]
+================================== FAILURES ===================================
+_____________________ BalancedTests.test_legacy_read_only _____________________
+
+self = <test_pe_depth1_balanced.BalancedTests testMethod=test_legacy_read_only>
+
+    def test_legacy_read_only(self):
+        args = cli.parse(['--hours', '15'])
+        if not args.legacy_dir.exists():
+            self.skipTest('no historical archive available')
+        ledger = args.legacy_dir / CampaignStore.ledger
+        before = ledger.read_bytes()
+>       enrolled, parents, legacy = cli.enrollment(args)
+                                    ^^^^^^^^^^^^^^^^^^^^
+
+PE-B&B_fixxed\tests\test_pe_depth1_balanced.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+PE-B&B\scripts\run_pe_depth1_balanced.py:66: in enrollment
+    legacy = load(args.legacy_dir, enrolled['parents'], enrolled['inputs'], check)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('C:/Users/jawad/Desktop/Projects/tool_switching/PE-B&B_fixxed/results/pe_depth1_dataset_v1/online/expanded_train_v1')
+parents = [{'original_instance_id': 'Catanzaro__Tabela1__datA3', 'family': 'Catanzaro', 'n': 10, 'm': 10, ...}, {'original_insta...: 15, 'm': 20, ...}, {'original_instance_id': 'Crama__Tabela1__s3n001', 'family': 'Crama', 'n': 30, 'm': 40, ...}, ...]
+inputs = {'results/pi_depth1_students_v1/solver_benchmark_manifest.json': '7b3362e01363054949d35696d1d567fc0a8da092331525b19d9b...th1_cross_size_2h_v1/benchmark_manifest.json': '174e4ba6593a13faaa7b0665e0352b79554ceae9a189dcf6efe5c0ea2af0e32c', ...}
+check = <function <lambda> at 0x000001E9D319CE00>
+
+    def load(path, parents, inputs, check=lambda: None):
+        result = dict(target_counts=Counter(), cursors={}, proven=set(), keys=set(),
+                      target_keys=set(), manifest=None, excluded=0)
+        if not path.exists():
+            return result
+        if not (path / CampaignStore.ledger).is_file():
+            raise ValueError(f'Legacy directory has no committed journal: {path}')
+        manifest = data.a1.read(path / 'manifest.json')
+        cfg = manifest['config']
+        if (cfg['split'] != 'train' or cfg['trajectory_source'] != 'original_order' or
+                cfg['pipeline_variant'] != 'standalone_published_PE' or cfg['policy'] != data.POLICY or
+                cfg['schema_sha256'] != data.SCHEMA['sha256']):
+            raise ValueError('Legacy PE archive has incompatible provenance')
+        for key, value in manifest['enrollment']['inputs'].items():
+            if inputs.get(key) != value:
+                raise ValueError(f'Legacy frozen evidence differs: {key}')
+        source_hashes = manifest['solver_build']['source_sha256']
+        for name, sha in source_hashes.items():
+            if data.a1.sha(data.ROOT / name) != sha:
+>               raise ValueError(f'Legacy native source differs: {name}')
+E               ValueError: Legacy native source differs: PE-B&B/src/pe_bb.cpp
+
+PE-B&B\scripts\pe_balanced_legacy.py:28: ValueError
+=========================== short test summary info ===========================
+FAILED PE-B&B_fixxed/tests/test_pe_depth1_balanced.py::BalancedTests::test_legacy_read_only
+1 failed, 51 passed, 12 subtests passed in 34.17s

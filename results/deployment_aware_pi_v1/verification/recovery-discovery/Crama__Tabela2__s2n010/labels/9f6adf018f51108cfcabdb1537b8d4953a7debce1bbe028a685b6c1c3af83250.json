@@ -1,0 +1,97 @@
+{
+  "candidates": [
+    {
+      "Q1": 38035,
+      "job": 1,
+      "probe_seconds": 22.7480882,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 38335,
+      "job": 2,
+      "probe_seconds": 44.5257153,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 37975,
+      "job": 3,
+      "probe_seconds": 64.9634427,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 38455,
+      "job": 4,
+      "probe_seconds": 85.9996228,
+      "status": "CANDIDATE_COMPLETE"
+    }
+  ],
+  "diagnostics": {
+    "exit_code": 137,
+    "memory_bytes": 8589934592,
+    "peak_campaign_rss_bytes": 98791424,
+    "peak_tree_rss_bytes": 21516288,
+    "process_cap": 96.46615769999335,
+    "raw_dir": "verification\\recovery-discovery\\Crama__Tabela2__s2n010\\raw\\teacher\\0bca0d1e83274b5494b1d8288a939a75",
+    "requested_cap": 120.0,
+    "wall_seconds": 96.47343099996215,
+    "watchdog": "PARENT_TIME_LIMIT"
+  },
+  "instance_id": "Crama__Tabela2__s2n010",
+  "label": {
+    "failure_reason": "PARENT_TIME_LIMIT",
+    "status": "CENSORED"
+  },
+  "snapshot_id": "a747a3d4adccbf767b4ffe9a9c474b886829bbcb856fe70fc62532102c6cf210",
+  "state": {
+    "PI_job": 3,
+    "U": 13,
+    "bounds": [
+      12,
+      6,
+      5,
+      12
+    ],
+    "depth": 1,
+    "event": "branching_state",
+    "incumbent_solution": [
+      3,
+      5,
+      9,
+      2,
+      10,
+      0,
+      14,
+      11,
+      13,
+      8,
+      12,
+      7,
+      1,
+      4,
+      6
+    ],
+    "prefix": [
+      0,
+      8,
+      6
+    ],
+    "remaining": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "remaining_n": 12,
+    "state_visit_id": 130,
+    "trajectory_policy": "published_PI"
+  },
+  "state_key": "9f6adf018f51108cfcabdb1537b8d4953a7debce1bbe028a685b6c1c3af83250"
+}

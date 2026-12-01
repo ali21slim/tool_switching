@@ -1,0 +1,47 @@
+-- The CXX compiler identification is GNU 16.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/msys64/ucrt64/bin/g++.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (1.3s)
+-- Generating done (0.1s)
+-- Build files have been written to: C:/Users/jawad/Desktop/Projects/tool_switching/build/remediation/debug-pi
+[1/23] Building CXX object CMakeFiles/ssp_core.dir/src/bounds.cpp.obj
+[2/23] Building CXX object CMakeFiles/ssp_core.dir/src/instance.cpp.obj
+[3/23] Building CXX object CMakeFiles/ssp_core.dir/src/ktns.cpp.obj
+[4/23] Building CXX object CMakeFiles/ssp_core.dir/src/initial_solution.cpp.obj
+[5/23] Building CXX object CMakeFiles/ssp_core.dir/src/solver.cpp.obj
+[6/23] Building CXX object CMakeFiles/ssp_core.dir/src/branching.cpp.obj
+[7/23] Building CXX object CMakeFiles/ssp_core.dir/src/multistart.cpp.obj
+[8/23] Building CXX object CMakeFiles/ssp_core.dir/src/magazine_search.cpp.obj
+[9/23] Building CXX object CMakeFiles/ssp_core.dir/src/research_initializer.cpp.obj
+[10/23] Building CXX object CMakeFiles/ssp_core.dir/src/mlsb_diagnostic.cpp.obj
+[11/23] Building CXX object CMakeFiles/ssp_core.dir/src/mlsb_capture.cpp.obj
+[12/23] Building CXX object CMakeFiles/ssp_core.dir/src/lookahead_probe.cpp.obj
+C:/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/src/lookahead_probe.cpp: In function 'diagnostic_json::J probe_lookahead_state(const Instance&, const diagnostic_json::J&, const LookaheadSettings&, uint64_t&)':
+C:/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/src/lookahead_probe.cpp:93:29: warning: missing initializer for member '{anonymous}::Context::cache' [-Wmissing-field-initializers]
+   93 |     Context base{&in,&global};base.limit=settings.seconds;std::vector<Candidate> ranked;std::vector<Record> rs;
+      |                             ^
+[13/23] Linking CXX static library libssp_core.a
+[14/23] Building CXX object pe/CMakeFiles/ssp_pe_core.dir/src/pe_bb.cpp.obj
+[15/23] Building CXX object CMakeFiles/ssp_paper.dir/src/instance.cpp.obj
+[16/23] Building CXX object CMakeFiles/ssp_depth1_tests.dir/src/instance.cpp.obj
+[17/23] Linking CXX static library pe\libssp_pe_core.a
+[18/23] Building CXX object CMakeFiles/ssp_depth1_tests.dir/tests/test_pi_depth1_native.cpp.obj
+[19/23] Building CXX object CMakeFiles/ssp_paper.dir/src/paper_ssp/main.cpp.obj
+[20/23] Linking CXX executable ssp_depth1_tests.exe
+[21/23] Linking CXX executable ssp_paper.exe
+[22/23] Building CXX object pe/CMakeFiles/ssp_pe_tests.dir/tests/test_pe_bb.cpp.obj
+[23/23] Linking CXX executable ssp_pe_tests.exe
+Test project C:/Users/jawad/Desktop/Projects/tool_switching/build/remediation/debug-pi
+    Start 2: ssp_depth1_tests
+1/2 Test #2: ssp_depth1_tests .................   Passed    0.14 sec
+    Start 4: ssp_pe_tests
+2/2 Test #4: ssp_pe_tests .....................   Passed    9.46 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   9.63 sec
+......ss                      [100%]
+6 passed, 2 skipped, 43 subtests passed in 1.53s

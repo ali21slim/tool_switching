@@ -1,0 +1,103 @@
+{
+  "candidates": [
+    {
+      "Q1": 9006,
+      "job": 1,
+      "probe_seconds": 14.2524534,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 1990,
+      "job": 2,
+      "probe_seconds": 17.9651717,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 2439,
+      "job": 4,
+      "probe_seconds": 22.2750077,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 4714,
+      "job": 6,
+      "probe_seconds": 29.7339554,
+      "status": "CANDIDATE_COMPLETE"
+    },
+    {
+      "Q1": 1627,
+      "job": 7,
+      "probe_seconds": 32.6760764,
+      "status": "CANDIDATE_COMPLETE"
+    }
+  ],
+  "diagnostics": {
+    "exit_code": 137,
+    "memory_bytes": 8589934592,
+    "peak_campaign_rss_bytes": 98717696,
+    "peak_tree_rss_bytes": 15540224,
+    "process_cap": 42.00770619994728,
+    "raw_dir": "verification\\recovery-discovery-v2\\Yanasse__Tabela3__L8-2\\raw\\teacher\\43df6b006d9e49ddb40d72d3298a1902",
+    "requested_cap": 45.0,
+    "wall_seconds": 42.02310789999319,
+    "watchdog": "PARENT_TIME_LIMIT"
+  },
+  "instance_id": "Yanasse__Tabela3__L8-2",
+  "label": {
+    "failure_reason": "PARENT_TIME_LIMIT",
+    "status": "CENSORED"
+  },
+  "snapshot_id": "9a48d9def49158f5d3b102f52ddd99ed857e32e1e6c8bb8970a916210263aba1",
+  "state": {
+    "PI_job": 7,
+    "U": 28,
+    "bounds": [
+      18,
+      20,
+      22,
+      22
+    ],
+    "depth": 2,
+    "event": "branching_state",
+    "incumbent_solution": [
+      11,
+      12,
+      14,
+      8,
+      4,
+      3,
+      1,
+      7,
+      0,
+      2,
+      5,
+      13,
+      6,
+      10,
+      9
+    ],
+    "prefix": [
+      11,
+      0,
+      3,
+      5
+    ],
+    "remaining": [
+      1,
+      2,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14
+    ],
+    "remaining_n": 11,
+    "state_visit_id": 1270,
+    "trajectory_policy": "published_PI"
+  },
+  "state_key": "8147c9be97dc09a3f417daf88c3fe054aca4976e0ea3adcab469c39337bebf9e"
+}

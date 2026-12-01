@@ -1,0 +1,10 @@
+#include "depth1.hpp"
+#include <iostream>
+#include <cmath>
+using namespace paper_ssp;
+int main(int argc,char**argv){auto setup=depth1::Clock::now();try{std::map<std::string,std::string> args;for(int k=1;k<argc;++k){std::string key=argv[k];if(key=="--help"){std::cout<<"ssp_pi_depth1 --mode pi_depth1_root_only|pi_depth1_online|pi_depth1_q1 --instance FILE --instance-id ORIGINAL_ID --case-id CASE --U INTEGER --prefix '[0,1,...]' [--seconds 2700] [--memo-limit 10000000] [--decisions-jsonl FILE]\n";return 0;}if(k+1==argc)throw std::invalid_argument("missing flag value");if(args.count(key))throw std::invalid_argument("duplicate flag");args[key]=argv[++k];}
+ for(auto&[key,value]:args)if(key!="--mode"&&key!="--instance"&&key!="--instance-id"&&key!="--case-id"&&key!="--U"&&key!="--prefix"&&key!="--seconds"&&key!="--memo-limit"&&key!="--decisions-jsonl")throw std::invalid_argument("unknown flag "+key);
+ for(auto key:{"--mode","--instance","--instance-id","--U","--prefix"})if(!args.count(key)||args[key].empty())throw std::invalid_argument(std::string("required ")+key);
+ double limit=args.count("--seconds")?diagnostic_json::parse_seconds(args["--seconds"]):2700.;int u=diagnostic_json::parse(args["--U"]).i();std::size_t memo=args.count("--memo-limit")?diagnostic_json::parse(args["--memo-limit"]).u():10000000;auto in=load_instance(args["--instance"]);auto prefix=diagnostic_json::ints(diagnostic_json::parse(args["--prefix"]));
+ depth1::Context context(in,prefix,u,args["--instance-id"],args.count("--case-id")?args["--case-id"]:args["--instance-id"],args["--mode"],limit,memo,args.count("--decisions-jsonl")?args["--decisions-jsonl"]:"");double setup_time=depth1::seconds(setup);J result=context.run();result["setup_wall_seconds"]=depth1::real(setup_time);result["original_instance_path"]=args["--instance"];std::cout<<result.dump()<<'\n';return result.at("complete").b()?0:2;
+ }catch(const std::exception&ex){std::cout<<J::object({{"status","ERROR"},{"complete",false},{"error",ex.what()}}).dump()<<'\n';return 4;}}

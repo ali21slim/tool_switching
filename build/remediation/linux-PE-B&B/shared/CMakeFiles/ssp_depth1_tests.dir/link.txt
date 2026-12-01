@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/ssp_depth1_tests.dir/link.d CMakeFiles/ssp_depth1_tests.dir/tests/test_pi_depth1_native.cpp.o CMakeFiles/ssp_depth1_tests.dir/src/instance.cpp.o -o ssp_depth1_tests

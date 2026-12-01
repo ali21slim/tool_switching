@@ -1,0 +1,9 @@
+# ninja log v7
+22	761	8177553237029044	CMakeFiles/ssp_router.dir/C_/Users/jawad/Desktop/Projects/tool_switching/build/remediation/worker-invalidation/PI-B&B/src/instance.cpp.obj	15b722463d5e6075
+11	9212	8177553236885956	CMakeFiles/ssp_router.dir/native/main.cpp.obj	7ab6fac951bde36f
+9214	9422	8177553328940245	ssp_router.exe	2c36d4be418e4ef1
+18	33	8177553236549813	clean	f2cb98a703874e3
+25	43	8177553344760879	clean	f2cb98a703874e3
+23	817	8177553345299209	CMakeFiles/ssp_router.dir/C_/Users/jawad/Desktop/Projects/tool_switching/build/remediation/worker-invalidation/PI-B&B/src/instance.cpp.obj	15b722463d5e6075
+10	9551	8177553345132341	CMakeFiles/ssp_router.dir/native/main.cpp.obj	7ab6fac951bde36f
+9559	9760	8177553440658809	ssp_router.exe	2c36d4be418e4ef1

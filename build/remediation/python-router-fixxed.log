@@ -1,0 +1,105 @@
+..................EEE.....s..................F...ss.... [100%]
+=================================== ERRORS ====================================
+__ ERROR at setup of NativeTests.test_exact_stage_timeout_and_forged_witness __
+
+cls = <class 'test_router.NativeTests'>
+
+    @classmethod
+    def setUpClass(cls):
+>       cls.worker = router.worker_at(ROOT / "build")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+router_fixxed\tests\test_router.py:129: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+build = WindowsPath('C:/Users/jawad/Desktop/Projects/tool_switching/router_fixxed/build')
+
+    def worker_at(build):
+        name = "ssp_router.exe" if os.name == "nt" else "ssp_router"
+        path = build / name
+        if not path.is_file():
+            path = build / "Release" / name
+        if not path.is_file():
+>           raise ValueError("Router worker missing. Run the smoke command to build it or supply --worker.")
+E           ValueError: Router worker missing. Run the smoke command to build it or supply --worker.
+
+router_fixxed\run_cbb.py:406: ValueError
+___ ERROR at setup of NativeTests.test_preprocessing_proof_cannot_be_routed ___
+
+cls = <class 'test_router.NativeTests'>
+
+    @classmethod
+    def setUpClass(cls):
+>       cls.worker = router.worker_at(ROOT / "build")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+router_fixxed\tests\test_router.py:129: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+build = WindowsPath('C:/Users/jawad/Desktop/Projects/tool_switching/router_fixxed/build')
+
+    def worker_at(build):
+        name = "ssp_router.exe" if os.name == "nt" else "ssp_router"
+        path = build / name
+        if not path.is_file():
+            path = build / "Release" / name
+        if not path.is_file():
+>           raise ValueError("Router worker missing. Run the smoke command to build it or supply --worker.")
+E           ValueError: Router worker missing. Run the smoke command to build it or supply --worker.
+
+router_fixxed\run_cbb.py:406: ValueError
+___ ERROR at setup of NativeTests.test_small_oracle_and_exact_replay_order ____
+
+cls = <class 'test_router.NativeTests'>
+
+    @classmethod
+    def setUpClass(cls):
+>       cls.worker = router.worker_at(ROOT / "build")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+router_fixxed\tests\test_router.py:129: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+build = WindowsPath('C:/Users/jawad/Desktop/Projects/tool_switching/router_fixxed/build')
+
+    def worker_at(build):
+        name = "ssp_router.exe" if os.name == "nt" else "ssp_router"
+        path = build / name
+        if not path.is_file():
+            path = build / "Release" / name
+        if not path.is_file():
+>           raise ValueError("Router worker missing. Run the smoke command to build it or supply --worker.")
+E           ValueError: Router worker missing. Run the smoke command to build it or supply --worker.
+
+router_fixxed\run_cbb.py:406: ValueError
+================================== FAILURES ===================================
+_ EscalationTests.test_native_diagnostic_snapshot_skips_hgs_and_replays_both_routes _
+
+self = <test_router_readiness.EscalationTests testMethod=test_native_diagnostic_snapshot_skips_hgs_and_replays_both_routes>
+
+    def test_native_diagnostic_snapshot_skips_hgs_and_replays_both_routes(self):
+        cbb = campaign.base.router
+>       worker = cbb.worker_at(ROOT / "build")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+router_fixxed\tests\test_router_readiness.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+build = WindowsPath('C:/Users/jawad/Desktop/Projects/tool_switching/router_fixxed/build')
+
+    def worker_at(build):
+        name = "ssp_router.exe" if os.name == "nt" else "ssp_router"
+        path = build / name
+        if not path.is_file():
+            path = build / "Release" / name
+        if not path.is_file():
+>           raise ValueError("Router worker missing. Run the smoke command to build it or supply --worker.")
+E           ValueError: Router worker missing. Run the smoke command to build it or supply --worker.
+
+router_fixxed\run_cbb.py:406: ValueError
+=========================== short test summary info ===========================
+FAILED router_fixxed/tests/test_router_readiness.py::EscalationTests::test_native_diagnostic_snapshot_skips_hgs_and_replays_both_routes
+ERROR router_fixxed/tests/test_router.py::NativeTests::test_exact_stage_timeout_and_forged_witness
+ERROR router_fixxed/tests/test_router.py::NativeTests::test_preprocessing_proof_cannot_be_routed
+ERROR router_fixxed/tests/test_router.py::NativeTests::test_small_oracle_and_exact_replay_order
+1 failed, 48 passed, 3 skipped, 3 errors, 17 subtests passed in 2.79s

@@ -1,0 +1,19 @@
+{
+  "flags": {
+    "Yanasse__Tabela4__L12-5": [
+      "major_regression",
+      "proof_disagreement"
+    ],
+    "Yanasse__Tabela4__L18-3": [
+      "major_regression"
+    ],
+    "Yanasse__Tabela4__L18-7": [
+      "major_regression",
+      "proof_disagreement"
+    ],
+    "Yanasse__Tabela4__L7-8": [
+      "major_regression"
+    ]
+  },
+  "primary_sha256": "36ab78ad60ba61838a3d25cd025e1ef43dd0885f27731ecafb4a03b32740c0fc"
+}

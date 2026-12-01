@@ -16,3 +16,4 @@
 /PI-B&B/**/label_commit.json -text
 /artifacts/recovered_pi/pi-completed-verified.jsonl -text
 /docs/solver_remediation/evidence/** -text -whitespace
+/results/pi_depth1_dataset_v1/online/generation_12h_v1/completed_labels.jsonl filter=lfs diff=lfs merge=lfs -text

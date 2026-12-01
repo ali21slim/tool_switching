@@ -1,0 +1,346 @@
+{
+  "diagnostics": {
+    "exit_code": 0,
+    "memory_bytes": 8589934592,
+    "peak_campaign_rss_bytes": 56217600,
+    "peak_tree_rss_bytes": 823296,
+    "process_cap": 60.0,
+    "raw_dir": "evaluation\\independent_holdout\\Catanzaro__Tabela4__datA2\\raw\\preprocess\\4e09d1d3697e4e05930645950b578a15",
+    "requested_cap": 60.0,
+    "wall_seconds": 0.03627900005085394,
+    "watchdog": null
+  },
+  "native": {
+    "LB": 3,
+    "PIH_NONEXACT_RULE_USED": false,
+    "PIH_TIMED_OUT": false,
+    "UB": 3,
+    "event": "result",
+    "instance_loading_seconds": 1.85e-05,
+    "native_preprocess_seconds": 0.0006838,
+    "proving_stage": "PE_short",
+    "root_L3_empty": 0,
+    "stages": {
+      "HGS": {
+        "status": "NOT_REQUIRED",
+        "wall_seconds": 0.0
+      },
+      "PE_short": {
+        "UB": 3,
+        "certified_LB": 3,
+        "cpu_seconds": 0,
+        "first_candidate": {
+          "UB": 3,
+          "policy": "PE_INPUT_ORDER",
+          "wall_seconds": 3.56e-05
+        },
+        "nodes": 0,
+        "nonexact_prunes": 0,
+        "proves_optimality": true,
+        "root_LB": 3,
+        "status": "TREE_COMPLETE",
+        "termination_reason": "TREE_COMPLETE",
+        "valid_LB_promoted": true,
+        "wall_seconds": 7.31e-05,
+        "witness": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "PIH_short": {
+        "status": "NOT_RUN",
+        "wall_seconds": 0.0
+      }
+    },
+    "status": "PREPROCESS_PROVEN",
+    "total_wall_seconds": 0.0006914,
+    "witness": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "original_load_seconds": 0.004074199998285621,
+  "snapshot": {
+    "LB": 3,
+    "PIH_NONEXACT_RULE_USED": false,
+    "PIH_TIMED_OUT": false,
+    "UB": 3,
+    "author_parity_verified": false,
+    "baseline_route": null,
+    "config": {
+      "HGS": "independent HGS, IGA scalar and partial trace",
+      "PE": "paper_ssp Engine",
+      "PE_first_candidate": "PE_INPUT_ORDER",
+      "PIH": "paper_ssp PI-H DFS",
+      "hgs": {
+        "closest": 3,
+        "elite": 10,
+        "no_improvement": 0,
+        "offspring_batch": 40,
+        "population": 20,
+        "seed": 42
+      },
+      "memo_limit": 10000000,
+      "source_sha256": {
+        "PI-B&B/src/diagnostic_json.hpp": "34a86f58377361644df760afc3ad7207bd71e78ff5c23e0d92ac7d0f3a81c6cd",
+        "PI-B&B/src/instance.cpp": "74147d7c84c0801b1e1f6c43fa4532d2e244ee3bf8d6b94fb07672d23d9d7481",
+        "PI-B&B/src/instance.hpp": "06d8007ae3c529c14efcc5c870f5d1c18ba051ce640244cf041aa865088e7341",
+        "PI-B&B/src/paper_ssp/core.hpp": "5d40958a645bd27a911d584054a36e90f901c3514f08516674fbe4d25bf9c229",
+        "router/native/cbb.hpp": "04c43e67c05d7b4be4bd818aac5b72e5d8ab481fa5f9b1b67b056ea0ea5fcbcc",
+        "router/native/enriched_hgs.hpp": "72d0de2b7e42fa2a30db18b7b75a9cc05182189ec24cd17b4a3bacd2aa60440c",
+        "router/native/main.cpp": "b5c2228966b801fa8d7b8be18abb4915664511ab17f0244af1664e1f446cfbe8",
+        "router/run_cbb.py": "c164925f9628071258068ea93380767809148a490f02ab7cf2d53d37c03a0f86"
+      },
+      "t_max": 0.001
+    },
+    "feature_names": [
+      "n",
+      "m",
+      "c",
+      "requirements_sha256",
+      "UB",
+      "LB",
+      "gap",
+      "preprocessing_wall_seconds",
+      "PE_short_status",
+      "PE_short_wall_seconds",
+      "PIH_short_status",
+      "PIH_short_wall_seconds",
+      "PIH_NONEXACT_RULE_USED",
+      "HGS_status",
+      "HGS_wall_seconds"
+    ],
+    "features": {
+      "HGS_status": "NOT_REQUIRED",
+      "HGS_wall_seconds": 0.0,
+      "LB": 3,
+      "PE_short_status": "TREE_COMPLETE",
+      "PE_short_wall_seconds": 7.31e-05,
+      "PIH_NONEXACT_RULE_USED": false,
+      "PIH_short_status": "NOT_RUN",
+      "PIH_short_wall_seconds": 0.0,
+      "UB": 3,
+      "c": 7,
+      "gap": 0,
+      "m": 10,
+      "n": 10,
+      "preprocessing_wall_seconds": 0.03627900005085394,
+      "requirements_sha256": "51265bce48d33717d7f4ba13448e076e65483d72d7361b1aa20ddec1f6c52b15"
+    },
+    "fidelity_reasons": [
+      "Section 7 and Algorithm 2 define the reproduced stage order, proof rules and threshold.",
+      "PE evaluates the input-order first candidate inside its short stage when no incumbent exists.",
+      "Unspecified HGS conventions: raw IGA matrix for 0-blocks, 20n consecutive non-improving offspring, seed 42.",
+      "PI-H uses positional DFS after the preferred child and reports certified root bounds on timeout."
+    ],
+    "gap": 0,
+    "instance": {
+      "c": 7,
+      "family": "Catanzaro",
+      "fingerprint": "ff4507042d641d7b3c3a44484e0c1a94571529eaa4a714dd65bc3b3963f62a12",
+      "instance_id": "Catanzaro__Tabela4__datA2",
+      "m": 10,
+      "n": 10,
+      "requirements": [
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "requirements_sha256": "51265bce48d33717d7f4ba13448e076e65483d72d7361b1aa20ddec1f6c52b15"
+    },
+    "preprocessing_wall_seconds": 0.03627900005085394,
+    "proving_stage": "PE_short",
+    "published_fidelity": true,
+    "root_L3_empty": 0,
+    "schema_version": 2,
+    "sha256": "a04a0f7c8522f204b8404f4c59b94ec84f6b0f4a4cd7362641c35a461efccf4f",
+    "stages": {
+      "HGS": {
+        "status": "NOT_REQUIRED",
+        "wall_seconds": 0.0
+      },
+      "PE_short": {
+        "UB": 3,
+        "certified_LB": 3,
+        "cpu_seconds": 0,
+        "first_candidate": {
+          "UB": 3,
+          "policy": "PE_INPUT_ORDER",
+          "wall_seconds": 3.56e-05
+        },
+        "nodes": 0,
+        "nonexact_prunes": 0,
+        "proves_optimality": true,
+        "root_LB": 3,
+        "status": "TREE_COMPLETE",
+        "termination_reason": "TREE_COMPLETE",
+        "valid_LB_promoted": true,
+        "wall_seconds": 7.31e-05,
+        "witness": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "PIH_short": {
+        "status": "NOT_RUN",
+        "wall_seconds": 0.0
+      }
+    },
+    "status": "PREPROCESS_PROVEN",
+    "variant": "CBB_independent_enriched_HGS",
+    "witness": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "snapshot_verification_seconds": 0.00023439998039975762
+}

@@ -1,0 +1,24 @@
+[1/9] Building CXX object CMakeFiles/ssp_core.dir/src/mlsb_capture.cpp.obj
+[2/9] Building CXX object CMakeFiles/ssp_core.dir/src/lookahead_probe.cpp.obj
+C:/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/src/lookahead_probe.cpp: In function 'diagnostic_json::J probe_lookahead_state(const Instance&, const diagnostic_json::J&, const LookaheadSettings&, uint64_t&)':
+C:/Users/jawad/Desktop/Projects/tool_switching/PI-B&B/src/lookahead_probe.cpp:93:29: warning: missing initializer for member '{anonymous}::Context::cache' [-Wmissing-field-initializers]
+   93 |     Context base{&in,&global};base.limit=settings.seconds;std::vector<Candidate> ranked;std::vector<Record> rs;
+      |                             ^
+[3/9] Linking CXX static library libssp_core.a
+[4/9] Building CXX object CMakeFiles/ssp_depth1_tests.dir/tests/test_pi_depth1_native.cpp.obj
+[5/9] Linking CXX executable ssp_depth1_tests.exe
+[6/9] Building CXX object CMakeFiles/ssp_paper.dir/src/paper_ssp/main.cpp.obj
+[7/9] Linking CXX executable ssp_paper.exe
+[8/9] Building CXX object pe/CMakeFiles/ssp_pe_tests.dir/tests/test_pe_bb.cpp.obj
+[9/9] Linking CXX executable ssp_pe_tests.exe
+Test project C:/Users/jawad/Desktop/Projects/tool_switching/build/remediation/debug-pi
+    Start 2: ssp_depth1_tests
+1/2 Test #2: ssp_depth1_tests .................   Passed    0.17 sec
+    Start 4: ssp_pe_tests
+2/2 Test #4: ssp_pe_tests .....................   Passed   20.95 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =  21.12 sec
+......ss                      [100%]
+6 passed, 2 skipped, 43 subtests passed in 1.28s
